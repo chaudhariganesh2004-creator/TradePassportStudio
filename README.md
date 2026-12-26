@@ -17,20 +17,30 @@ See [the editable Figma screens](https://www.figma.com/design/dFqQXoDrBti7fqIRGp
 
 ## Using the portal
 
-- **Home** lets you check a company or search by product. Select Global importer to open the product catalogue.
+- **Home** links directly to the export deal simulator, buyer negotiation copilot and reusable trade passport. Choose **For importers** for the product catalogue.
 - **For exporters** lets visitors preview a fictional report for free. Enter an overseas buyer’s legal name and select **Check importer** to see the ₹499 report, ₹999 assisted order and ₹5,999 six-month buyer discovery options. Continue to a local draft or change the service without losing the buyer’s name.
 - **For importers** opens a dedicated sourcing catalogue. Choose a sample product or enter a product and optional destination. Filter examples by order quantity and maximum lead time. Select quality checks to include in a local sourcing brief. Other products open a custom brief.
 - **Trade finance** includes a gross advance estimator, a provider directory and an invoice workspace. Add a USD invoice, compare shipment fields, check provider requirements, then compare two to twenty written quotes. Select a quote to review and prepare an application draft.
 - **My requests** lists service requests and application drafts in this browser. You can review, download or delete each draft. No payment or application is transmitted.
 - **My workspace** holds saved invoice cases. Use New bill and Add invoice to try the sample PDF. Upload labelled text PDFs or TXT up to 5 MB. Extraction covers the first three PDF pages. Enter scanned or complex records manually. Use consistent units and review the extracted values.
 
-## Try an export deal in My workspace
+## Try an export deal from Home or My workspace
 
 1. Open **Deal simulator**. The editable example compares a $14,000 order with and without a deposit. Under the example terms, a 20% deposit reduces the potential advance to $8,960, below the assumed $10,000 minimum. Change the minimum to see how the cash comparison changes.
 2. Choose **Discuss B**. The negotiation tool turns outstanding checks into questions. Check a completed item to remove its question. Review the message before copying or downloading it. **Start invoice review** carries the proposed unpaid balance and payment period into an editable form. Confirm them against the actual invoice.
 3. Open **Trade passport** to save a self-reviewed exporter profile. For a user-entered bill, complete the document, transport, buyer, acknowledgement and prior financing checks to unlock reuse of the shipment summary. Select profile and shipment details separately on each application.
 
-The simulator and negotiation worksheet reset on reload. The exporter profile and saved drafts stay in this browser. Removing the profile leaves earlier drafts intact. Delete those separately in **My requests**. Use fictional or redacted examples.
+The simulator and negotiation worksheet reset on reload. Both passport profiles and saved drafts stay in this browser. Removing the profile leaves earlier drafts intact. Delete those separately in **My requests**. Use fictional or redacted examples.
+
+## Create and reuse a trade passport
+
+Choose **Reusable trade passport** on Home, select Exporter or Importer, then **Create passport**. Use sample details. The app compares the two entered legal names after normalising case, whitespace and Unicode. You confirm the record yourself. No registry, identity service or credit bureau is connected.
+
+One ID per role is stored in the current browser and origin. Updating a profile keeps the same ID, country and registration. Removing it or clearing browser storage loses that ID. A previous exporter profile can still be used for financing and receives an ID when updated.
+
+The optional credit self check counts payments due less those late or overdue over 12 months. It divides available cash by payments due in the next 30 days. Missing inputs or a zero denominator leave that measure unassessed. These descriptive checks do not predict default or decide access.
+
+Each service draft has its own opt in. Buyer services use the exporter ID, sourcing briefs use the importer ID and financing drafts can include exporter registration and separately selected shipment evidence. Financial self check inputs stay out of drafts.
 
 ## Scope and privacy
 

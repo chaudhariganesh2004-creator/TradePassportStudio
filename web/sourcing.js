@@ -25,6 +25,7 @@ function importerPage(){
     <h1>Source from <em>India.</em></h1>
     <p>Find suppliers who can meet your order size, schedule and quality requirements.</p>
     ${buyingSearch()}
+    <div><a class="text" href="#importer-passport">${icon('ShieldCheck',17)} My importer passport ${icon('ArrowUpRight',16)}</a></div>
     <button class="briefLink" onclick="sourceBrief(true)">Already have specifications? <b>Start a sourcing brief ${icon('ArrowUpRight',16)}</b></button>
   </section>
   <section class="catalog bound">

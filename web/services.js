@@ -109,12 +109,15 @@ function serviceRequest(planIndex,quality='',company='',previous={}){
   const subject=importer||discovery?'Product or HS category':'Company legal name';
   const country=importer?'Delivery country':discovery?'Target market':'Country of registration';
   const details=importer?'Quantity, grade, inspection & timeline requirements':discovery?'Ideal buyers, order size and monthly export capacity':planIndex===1?'Order details and assistance needed':'Company website or registration number (optional)';
+  const profile=readPassport(importer?'importer':'exporter');
   const initSub=previous.subject??(importer?queries.importers:(discovery?'':company));
   modal(name,`<p>${price} ${unit}</p>
     <form id="serviceForm">
     ${field('subject',subject,initSub)}
     ${field('country',country,previous.country||'')}
     <label>${details}<textarea name="details" rows="3" maxlength="1200" ${planIndex?'required':''}>${e(previous.details??quality)}</textarea></label>
+    ${profile?.id?`<fieldset class="reuseChoices"><legend>${importer?'Importer':'Exporter'} passport</legend>
+    <label class="check"><input type="checkbox" name="useIdentity"><span>Include ${e(profile.business)} and ${e(profile.email)}<small>Passport ID · ${e(profile.id)}</small></span></label></fieldset>`:''}
     <p class="muted">Saves a local request draft in this browser. No payment is charged and no external request is sent.</p>
     <div class="planActions">
       ${importer?'':'<button id="backToPlans" type="button" class="light">Change service</button>'}
@@ -126,6 +129,9 @@ function serviceRequest(planIndex,quality='',company='',previous={}){
         const subVal=data.get('subject').trim();
         if(!importer&&!discovery&&subVal)queries.exporters=subVal;
         const lines=[name,price+' '+unit,subject+' — '+subVal,country+' — '+data.get('country').trim(),details+' — '+(data.get('details')||'Unspecified')];
+        if(profile?.id && data.has('useIdentity')){
+          lines.push(`${importer?'Importer':'Exporter'} · ${profile.business} · ${profile.email} · ${profile.id}`);
+        }
         saveRequest(name,subVal,lines);
       };
       $('v-subject').maxLength=120;

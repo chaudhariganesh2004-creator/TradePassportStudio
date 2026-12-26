@@ -1,7 +1,7 @@
 /* Sourcing catalogue */
-.buying{--pine:#074f46;--ink:#172e2c;--dim:#516461;--rule:#d9dfd9;--paper:#f8f8f3;color:var(--ink);background:var(--paper)}
+.buying{color:var(--ink);background:var(--paper)}
 .buying .bound{width:min(90%,1220px)}
-.buying .sitehead{color:var(--ink);background:#f8f8f3ed;border-color:var(--rule);backdrop-filter:blur(16px)}
+.buying .sitehead{color:var(--ink);background:#f8faf7f5;border-color:var(--rule);backdrop-filter:blur(16px)}
 .buying .sitehead.scrolled{box-shadow:0 3px 18px #143c3010}
 .buying .brand,.buying .brand:hover,.buying .sitehead nav a,.buying .navToggle{color:var(--ink)}
 .buying .sitehead nav a:hover,.buying .sitehead nav a[aria-current],.buying a:hover{color:var(--pine);text-decoration-color:var(--pine)}

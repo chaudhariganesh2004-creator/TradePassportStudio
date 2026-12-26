@@ -25,7 +25,7 @@ function portal(){
       set hash(value){hash=value && !value.startsWith('#')?'#'+value:value},
       protocol:'file:'
     },scrollTo(){},
-    localStorage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)},
+    localStorage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)},
     FormData:class extends Map{
       constructor(form){super(form?.entriesForTest ?? [['subject','Blue & Co'],['country','Italy'],['details','New order']])}
     },
@@ -56,7 +56,11 @@ test('Exporter home shows a static sample and keeps the buyer form and assistant
     run("siteScreen('"+key+"')");
     assert.doesNotMatch(root.innerHTML,/trade-photo-orbit|exportStage/);
     assert.match(root.innerHTML,/Fictional buyer report/);
-    assert.match(root.innerHTML,/port-view\.jpg/);
+    assert.match(root.innerHTML,/assets\/ship\.webp/);
+    assert.match(root.innerHTML,/assets\/ship\.png/);
+    for(const route of ['simulator','negotiation','passport','importer-passport']){
+      assert.ok(root.innerHTML.includes('href="#'+route+'"'));
+    }
     assert.match(root.innerHTML,/openExportHelp\(\)/);
     assert.match(root.innerHTML,/searchTrade\(event\)/);
   }
@@ -284,12 +288,87 @@ test('Finance drafts use only the exporter and shipment details selected for thi
 
 test('Planning screens render and their controls compile',()=>{
   const {run,location,root}=portal();
-  for(const page of ['simulator','negotiation','passport']){
+  for(const page of ['simulator','negotiation','passport','importer-passport']){
     location.hash='#'+page;
     run('render()');
     assert.doesNotMatch(root.innerHTML,/undefined|NaN/);
     for(const [,handler] of root.innerHTML.matchAll(/on\w+="([^"]+)"/g)){
       new vm.Script('(function(){'+handler+'})');
     }
+  }
+});
+
+function submitProfile(app,role,overrides={}){
+  app.run(`editPassport('${role}')`);
+  const form=app.element('identityForm');
+  form.entriesForTest=Object.entries({
+    business:'Example & Co',recordName:'  EXAMPLE   & Co ',person:'Sample Trader',
+    email:role+'@example.org',country:'India',iec:'DEMO-123',evidence:'Sample licence',
+    due:'12',late:'1',cash:'7321',bills:'10000',consent:'on',...overrides
+  }).filter(([,value])=>value!==undefined);
+  form.onsubmit({target:form,preventDefault(){}});
+}
+
+test('Passport rejects mismatched names, missing consent and incomplete or impossible numbers',()=>{
+  const app=portal();
+  for(const change of [{recordName:'Wrong Co'},{consent:undefined},{due:'0'},{cash:''},{late:'-1'},{due:'1.1'},{cash:'Infinity'}]){
+    submitProfile(app,'exporter',change);
+    assert.equal(app.run('readExporter()'),null);
+    assert.ok(app.element('profileError').textContent);
+  }
+});
+
+test('Each role retains a distinct ID across edits and can be removed separately',()=>{
+  const app=portal();
+  submitProfile(app,'importer');
+  const id=app.run("readPassport('importer').id");
+  assert.match(id,/^TP-IM-[A-F0-9]{12}$/);
+  assert.match(app.root.innerHTML,/11 of 12 on time/);
+  assert.match(app.root.innerHTML,/0.73×/);
+  assert.match(app.root.innerHTML,/Example &amp; Co/);
+  assert.doesNotMatch(app.root.innerHTML,/Shipment evidence/);
+  submitProfile(app,'exporter');
+  const ex=app.run('readExporter().id');
+  assert.match(ex,/^TP-EX-[A-F0-9]{12}$/);
+  submitProfile(app,'exporter',{iec:'OTHER'});
+  assert.equal(app.run('readExporter().iec'),'DEMO-123');
+  submitProfile(app,'exporter',{cash:'10500',late:'0'});
+  assert.match(app.root.innerHTML,/On time and covered/);
+  assert.equal(app.run('readExporter().id'),ex);
+  app.run("deletePassport('exporter')");
+  assert.ok(app.run('readExporter()'));
+  app.element('removeProfile').onclick();
+  assert.equal(app.run('readExporter()'),null);
+  assert.equal(app.run("readPassport('importer').id"),id);
+});
+
+test('Unknown payment history and zero amounts due do not imply missed payments',()=>{
+  const app=portal();
+  for(const val of ['','0']){
+    submitProfile(app,'exporter',{due:val,late:val,cash:val,bills:val});
+    assert.match(app.root.innerHTML,/Limited information/);
+    assert.match(app.root.innerHTML,/Payment history is unassessed/);
+    assert.doesNotMatch(app.root.innerHTML,/Items to review|On time and covered|NaN|Infinity/);
+  }
+  assert.equal(app.run('creditReview({due:1,late:0,cash:999,bills:1000}).coverage'),'<1.00×');
+});
+
+test('Service drafts reuse only the selected role and omit self check data',()=>{
+  const app=portal();
+  submitProfile(app,'importer');
+  submitProfile(app,'exporter');
+  for(const index of [0,1,2,3])for(const optIn of [false,true]){
+    const role=index===3?'importer':'exporter';
+    app.run(`serviceRequest(${index})`);
+    assert.match(app.dialog.innerHTML,/name="useIdentity">/);
+    const form=app.element('serviceForm');
+    form.entriesForTest=[['subject','Sample'],['country','Example'],['details','Test']];
+    if(optIn)form.entriesForTest.push(['useIdentity','on']);
+    form.onsubmit({preventDefault(){},target:form});
+    const lines=app.run('drafts()[0].lines.join(" ")');
+    assert.equal(lines.includes(app.run(`readPassport('${role}').id`)),optIn);
+    assert.equal(lines.includes(role+'@example.org'),optIn);
+    assert.doesNotMatch(lines,/7321|10000|DEMO-123|Sample Trader|Sample licence/);
+    assert.doesNotMatch(lines,index===3?/TP-EX-/:/TP-IM-/);
   }
 });

@@ -12,12 +12,13 @@ function navigate(page){
 }
 function openApp(){navigate('overview')}
 function render(){
- closeModal();scrollTo(0,0);
+ closeModal();scrollTo({top:0,left:0,behavior:'instant'});
  const key=location.hash.replace(/^#/,'');
  if(key==='pricing'){if(typeof history!=='undefined')history.replaceState(null,'','#exporters');return siteScreen('exporters');}
  if(key==='simulator')return dealScreen();
  if(key==='negotiation')return negotiationScreen();
  if(key==='passport')return passportScreen();
+ if(key==='importer-passport')return passportScreen('importer');
  if(key==='workspace'&&s)return workspace();
  if(['overview','workspace','invoices','providers'].includes(key))return dashboard(key==='workspace'?'overview':key);
  const sections={workflow:'journey',financing:'estimator',positioning:'discovery',faq:'faq',estimator:'estimator',discovery:'discovery',sourcing:'sourcing',documents:'documents',why:'why'};

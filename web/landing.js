@@ -29,7 +29,7 @@ function siteScreen(key){
   const pages={home,exporters:home,importers:importerPage,finance:financePage,about:aboutPage,
     report:companyReport,results:supplierResults,requests:requestList};
   $('root').innerHTML=siteHeader(exporterHome ? 'exporters' : key)+`<main id="main">${pages[key]()}</main>
-    <footer class="bound sitefoot">${brand}<a href="#about">About us</a><a href="#requests">My requests</a>
+    <footer class="bound sitefoot">${brand}<a href="#about">About us</a><a href="#${audience==='importers'?'importer-passport':'passport'}">Trade passport</a><a href="#requests">My requests</a>
     ${audience==='importers'?'<a href="#importers">Supplier search</a>':`<a href="#overview">Invoice workspace ${icon('ArrowUpRight',16)}</a>`}</footer>
     ${audience==='exporters' ? exportHelpLauncher() : ''}`;
   $('siteHead')?.classList?.toggle('scrolled',(window.scrollY||0)>16);
@@ -108,17 +108,28 @@ function answers(){
     <div>${questions.map(([q,a])=>`<details><summary>${q} ${icon('Plus',18)}</summary><p>${a}</p></details>`).join('')}</div></div></section>`;
 }
 
+function tradeShortcuts(){
+  const tools=[
+    ['simulator','Calculator','Export deal simulator','Compare terms, fees and profit.'],
+    ['negotiation','FilePenLine','Buyer negotiation copilot','Draft questions and buyer replies.'],
+    ['passport','ShieldCheck','Reusable trade passport','Create an ID and review payments.']
+  ];
+  return `<nav class="tradeShortcuts" aria-label="Trade tools">${tools.map(([page,ic,title,detail])=>`
+    <a href="#${page}"><span class="toolIcon">${icon(ic,24)}</span>
+      <span><strong>${title}</strong><small>${detail}</small></span>${icon('ArrowUpRight',19)}</a>`).join('')}</nav>`;
+}
+
 function home(){
   return `<section id="home" class="bound exportHero">
     <div class="exportLead">
       <h1>Know your buyer<br><em>before you ship.</em></h1>
-      <p>TradePassport helps Indian exporters check a buyer’s payment history, spot errors in shipping documents and compare invoice financing offers.</p>
+      <p>Research overseas buyers, negotiate payment terms and compare financing for your next export order.</p>
       <form novalidate onsubmit="searchTrade(event)">
         <div class="buyerField">
           ${icon('Search',21)}
           <label for="lookup">Overseas buyer
             <input id="lookup" maxlength="120" value="${e(queries.exporters)}"
-              placeholder="Enter the legal company name" aria-describedby="searchErr"
+              placeholder="Legal company name" aria-describedby="searchErr"
               oninput="queries.exporters=this.value;$('searchErr').hidden=true">
           </label>
           <button type="submit" class="sourceAction">Check importer ${icon('ArrowRight',17)}</button>
@@ -130,26 +141,41 @@ function home(){
       </div>
     </div>
     <aside class="buyerSample" aria-label="Fictional sample buyer report">
-      <img src="assets/export/port-view.jpg" alt="Container ship alongside cranes at a cargo terminal" fetchpriority="high">
-      <div class="reportPreview">
-        <span>Fictional buyer report</span>
+      <img src="assets/ship.webp" alt="A loaded container ship crossing deep teal waters" fetchpriority="high"
+        onerror="this.onerror=null;this.src='assets/ship.png'">
+      <a href="#report" class="reportPreview">
+        <span class="row">Fictional buyer report ${icon('ArrowUpRight',18)}</span>
         <h2>Harbourline Distribution Ltd</h2>
         <dl>
           <div><dt>Agreed terms</dt><dd>45 days</dd></div>
           <div><dt>Average payment</dt><dd>52 days</dd></div>
           <div><dt>Disputed invoices</dt><dd>1</dd></div>
         </dl>
-        <a href="#report">View sample report ${icon('ArrowUpRight',16)}</a>
-      </div>
+        <span class="sr">View sample report</span>
+      </a>
     </aside>
+    ${tradeShortcuts()}
+  </section>
+  <section class="identityStory">
+    <div class="bound homeSplit">
+      <img src="assets/export/textile-team.png" alt="Two exporters reviewing a textile shipment in a warehouse" width="1536" height="1024" loading="lazy">
+      <div>
+        <div class="kicker">Trade passport</div>
+        <h2>One profile for your next order.</h2>
+        <p>Check your details against a business record and get a reusable TradePassport ID. Add payment history and available cash for a credit self check in this browser.</p>
+        <p>Choose when to include your details in a sourcing brief, buyer enquiry or financing draft. Your financial figures stay out of those drafts.</p>
+        <div class="actions"><a class="solid" href="#passport">Exporter passport ${icon('ArrowRight',16)}</a>
+          <a class="text" href="#importer-passport">Importer passport ${icon('ArrowRight',16)}</a></div>
+      </div>
+    </div>
   </section>
   <section class="bound exportFlow" id="journey">
-    <h2 id="why">From first enquiry to payment</h2>
+    <h2 id="why">From enquiry to payment</h2>
     <div class="tradeTasks">
       <article id="discovery">
         ${icon('FileSearch',26)}
         <h3>Agree on payment terms</h3>
-        <p>Review the buyer’s identity, trade references and any disputes. Get help following up on missing records and negotiating the order.</p>
+        <p>A buyer asks for 60 days to pay. Look at recent payment dates, ask for trade references and agree on a deposit in writing.</p>
         <button onclick="chooseService(queries.exporters,1)">Get export assistance ${icon('ArrowRight',16)}</button>
       </article>
       <article id="documents">
@@ -166,8 +192,22 @@ function home(){
       </article>
     </div>
   </section>
+  <section class="bound sourcingStory homeSplit">
+    <div>
+      <div class="kicker">For importers</div>
+      <h2>Find the right supplier in India.</h2>
+      <p>Compare sample suppliers by minimum order, dispatch time and inspection records. Add your delivery country and quality requirements to a sourcing brief.</p>
+      <div class="actions"><a href="#importers" class="solid">Explore suppliers ${icon('ArrowRight',16)}</a>
+        <a href="#importer-passport" class="text">My importer passport ${icon('ArrowUpRight',16)}</a></div>
+    </div>
+    <img src="assets/port.webp" loading="lazy" alt="Shipping containers being moved at a freight terminal" width="960" height="960" onerror="this.onerror=null;this.src='assets/port.png'">
+  </section>
   <section id="faq" class="bound exportQuestions">
     <h2>Before you start</h2>
+    <details><summary>How does the passport assess my credit profile? ${icon('Plus',18)}</summary>
+      <p>It compares payments made on time with payments due and checks whether available cash covers your next 30 days of bills. Missing records stay unknown. The results use only your entries and cannot verify your identity, produce a bureau score or approve credit.</p></details>
+    <details><summary>Where is my passport stored? ${icon('Plus',18)}</summary>
+      <p>Your ID and self check stay in this browser on this device. Use sample data because other people using this browser can see it. Removing the passport or clearing site data deletes the ID. Existing drafts keep copies you chose to include.</p></details>
     <details><summary>What happens when I enter a buyer’s name? ${icon('Plus',18)}</summary>
       <p>Choose a report or personal assistance, then add the buyer’s country and any registration details. This prototype saves a request draft locally. The sample report uses fictional data. A real credit assessment requires independent research.</p></details>
     <details><summary>How can I explore financing through GIFT City? ${icon('Plus',18)}</summary>

@@ -9,7 +9,7 @@ const index=read('web/index.html');
 const tags=[...index.matchAll(/<script src="([^"]+)"/g)].map(m=>'web/'+m[1]);
 if(!tags.includes('web/router.js'))throw Error('Missing router');
 new vm.Script(tags.map(read).join('\n'));
-for(const item of ['styles.css','studio.css','assets/instrument-sans/font.css','assets/instrument-sans/latin.woff2','assets/instrument-sans/OFL.txt','assets/ship.png','assets/port.png','portal.css','sourcing.css','controls.css','exporter.css','export-help.css','deal-tools.css','assets/export/port-view.jpg','assets/products.png','examples/ST-2048.pdf']){
+for(const item of ['styles.css','studio.css','assets/instrument-sans/font.css','assets/instrument-sans/latin.woff2','assets/instrument-sans/OFL.txt','assets/ship.png','assets/port.png','portal.css','sourcing.css','controls.css','exporter.css','export-help.css','deal-tools.css','assets/ship.webp','assets/port.webp','assets/export/textile-team.png','assets/tradepassport.svg','assets/products.png','examples/ST-2048.pdf']){
  if(!fs.statSync(path.join(root,'web',item)).size)throw Error('Missing '+item);
 }
 const dist=path.join(root,'dist');
