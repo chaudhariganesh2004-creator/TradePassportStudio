@@ -1,7 +1,8 @@
 'use strict';
-// Keep the hit area stable. Only the reflected light follows the pointer.
+// Batch pointer updates into one paint, including on dynamically rendered controls.
 (()=>{
-  const selector='button:is(.solid,.dark,.accent,.light,.mint,.sourceAction):enabled,a.solid';
+  const selector=':is(button:enabled,a[href]):is(.solid,.dark,.accent,.light,.mint,.sourceAction,.askExport,'+
+    '.tradeShortcuts a,.toolLinks a,.reportPreview,.exampleOptions button,.passportRoles a)';
   const motion=window.matchMedia?.('(prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine)');
   let frame=0,target=null,x=0,y=0;
   function paint(){

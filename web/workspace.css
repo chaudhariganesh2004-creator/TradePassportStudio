@@ -1,0 +1,203 @@
+/* Workspace surfaces */
+body.studio{background:linear-gradient(135deg,#edf2ff 0,transparent 54%) no-repeat 0 0/100% 550px,var(--paper)}
+.studio .desk{padding-block:clamp(22px,2.3vw,35px) 102px}
+.studio .desk h1{font:400 clamp(36px,3.7vw,54px)/1.08 Georgia,serif;letter-spacing:-.05em}
+.studio .desk h1 em{color:var(--primary)}
+.studio .top{background:linear-gradient(176deg,white,#fbfcff);box-shadow:0 2px 12px #11295406}
+.studio .top .dark{border-radius:40px;background:var(--navy);border-color:var(--navy);padding-inline:17px}
+.studio .top .crumb:hover{color:var(--primary)}
+.studio .top .langbtn{min-height:32px}
+#side{background:linear-gradient(165deg,#183567,#102448 44%,#0b1d3e)}
+#side .logobox{background:none}
+#side .navitem.current,.langpick .on{background:linear-gradient(174deg,#507bee,var(--primary) 52%,#1e46b3);box-shadow:inset 0 1px 1px #ffffff6b,0 3px 9px #0a225829}
+#side .navitem:not(.current):hover{background:#d4e8ff1a}
+.studio .panel,.studio .stats,.routeSheet,.providerList{background:linear-gradient(165deg,#fff 56%,#fafbff);border:1px solid #dbe2f1;box-shadow:inset 0 1px white,0 2px 4px #16336e05,0 9px 24px #16336e08;border-radius:19px}
+.studio .panel.chosen{border-color:var(--primary);box-shadow:0 0 0 1px var(--primary)}
+.studio .desk :is(.dealFinding,.passportIdentity,.steps){box-shadow:inset 0 1px 1px #ffffff70,0 4px 12px #132b5c0d}
+.studio .steps .now{background:linear-gradient(white,#e4ecff);color:var(--primary-dark)}
+.studio .steps button:hover{background-color:#eaf0ff}
+.studio .desk input:not([type=checkbox],[type=range],[type=file]),.studio .desk select{box-shadow:inset 0 2px 4px #133d8308;transition:border-color .2s}
+.studio .desk input:hover,.studio .desk select:hover{border-color:#86a3ec}
+.studio .desk .dashTitle,.studio .desk .toolTitle{margin:0 0 24px;flex-wrap:wrap}
+.studio .desk :is(.dashTitle,.toolTitle)>p,.studio .desk :is(.dashTitle,.toolTitle)>div>p{max-width:74ch;margin-top:8px;font-size:16px}
+.deskCover{border-radius:22px;overflow:hidden;box-shadow:inset 0 1px 1px #ffffff8c,0 7px 18px #13275312;padding:clamp(23px,3vw,44px);background:linear-gradient(96deg,#0c2043 4%,#0e2650f5 28%,#0e2650aa 48%,#153f6c00 77%),url("assets/export/harbour-sunset.png") center 51%/cover}
+.deskCover .tradeLabel{margin-bottom:13px;color:#ffd09f}
+.deskCover .tradeLabel:after{background:#ffd09f}
+.deskCover h1{color:white}
+.deskCover p{max-width:42ch;margin:10px 0 21px;color:#e6edff}
+.deskCover .mint{display:inline-flex;align-items:center;gap:12px;background:#ffc58c;color:var(--navy);font-size:15px;font-weight:620;padding:12px 18px;border-radius:12px}
+.deskCover .mint:hover{background:#ffdaaf}
+.studio .tradeShortcuts{margin-top:22px}
+.studio .stats{gap:0;overflow:hidden}
+.stats>div{border:0;border-radius:0;background:transparent;padding:19px 24px}
+.stats>div+div{border-left:1px solid var(--mist)}
+.stats span{font-weight:540}
+.stats svg{width:28px;height:28px;border-radius:9px;background:#e8efff;padding:5px}
+.stats>div:nth-child(2) svg{background:#def4ee;color:var(--teal)}
+.stats>div:nth-child(3) svg{background:#ffecdf;color:#b54914}
+.studio .queue>.row{flex-wrap:wrap}
+.studio .queue .find{max-width:100%}
+.studio .find input[type=search]{box-shadow:none;max-width:100%}
+.studio .queue th{background:#eff3fc}
+.studio .queue .empty{max-width:none}
+.studio .queue .seeall{margin-block:0 10px}
+.studio .desk .offergrid .panel{margin-top:0}
+.studio .desk .offergrid .cash{font-variant-numeric:tabular-nums}
+.studio .barfill{background:linear-gradient(#779bfb,#4268dc)}
+.studio .barfill.hit{background:linear-gradient(#36aa92,#047c70)}
+
+/* Financing comparison */
+.portal .financeDesk{padding-block:45px}
+.financeDesk .dashTitle{gap:10px}
+.financeDesk .dashTitle a.text{display:inline-flex;align-items:center;gap:8px}
+.routeSheet{display:grid;grid-template-columns:minmax(260px,32%) minmax(0,1fr);margin:22px 0 32px;overflow:hidden}
+.invoiceScene{display:flex;flex-direction:column;padding:clamp(23px,2.35vw,36px);color:white;position:relative;isolation:isolate;background:var(--navy)}
+.invoiceScene:before,.invoiceScene:after{content:"";position:absolute;inset:0;z-index:-1}
+.invoiceScene:before{top:24%;background:url("assets/export/finance-desk.png") center/cover}
+.invoiceScene:after{background:linear-gradient(180deg,#153268,#102448 25%,#102448c9 52%,#0c1f4417 84%,#06163445)}
+.invoiceScene .tradeLabel{color:#ffcb94;margin:0 0 14px}
+.invoiceScene .tradeLabel:after{background:#ffcb94}
+.financeDesk .invoiceScene h2{font:400 clamp(41px,4vw,61px)/1.1 Georgia,serif;letter-spacing:-.045em;color:white}
+.invoiceScene h2 small{font:600 15px "Instrument Sans",sans-serif;letter-spacing:.04em;color:#ccdafc}
+.financeDesk .invoiceScene p{color:#e0e9fc;margin:5px 0 0;font-size:15px}
+.invoiceFacts{margin:22px 0 0;border-top:1px solid #ffffff42;padding-top:12px}
+.invoiceFacts .pair{gap:6px;padding:5px 0;font-size:14px}
+.invoiceFacts .pair span{color:#dbe6ff}
+.invoiceFacts .pair b{color:white}
+.termPeriod{margin-top:auto;padding-top:40px;font-size:14px}
+.termPeriod>b{text-shadow:0 1px 5px #051636,0 1px 10px #051636}
+.termPeriod .exampleOptions{margin-top:9px;background:#f2f6fff5;box-shadow:0 3px 12px #0b1e4840}
+.termPeriod button{color:var(--ink);white-space:nowrap;min-height:40px;padding-inline:4px}
+.termPeriod button:not([aria-pressed=true]):hover{background:#dbe6ff}
+.routeFigures{padding:clamp(16px,2vw,28px) clamp(18px,2.5vw,38px) 12px;min-width:0}
+.routeFigures table{table-layout:fixed}
+.routeFigures :is(td,th){width:33.33%;white-space:normal;text-align:right;padding:7px 10px;border-top:0;line-height:1.32;font-size:15px}
+.routeFigures th{background:transparent;color:var(--slate);text-align:left;font-weight:500}
+.routeFigures td{font-weight:580}
+.routeFigures thead th{font-size:15px;font-weight:630}
+.routeFigures thead th:not(:first-child){text-align:right;color:var(--primary-dark);background:#ecf1ff}
+.routeFigures thead th:nth-child(3){color:#056855;background:#e2f6f0}
+.routeFigures thead th{border:0;padding-top:12px}
+.routeFigures .netCash td{background:linear-gradient(#ecf1ff,#ecf1ff44);color:var(--primary);padding-top:2px}
+.routeFigures .netCash td:last-child{background:linear-gradient(#e2f6f0,#e2f6f044);color:var(--teal)}
+.routeFigures .netCash strong{font-size:clamp(20px,2vw,30px);letter-spacing:-.04em}
+.routeFigures .netCash th,.routeFigures .costLine th{font-weight:640;color:var(--ink)}
+.payoutBar,.payoutBar i{display:block;height:6px;border-radius:4px}
+.payoutBar{margin-block:7px 4px;background:#142e5b13}
+.payoutBar i{background:currentColor;box-shadow:inset 0 1px 2px #ffffff69}
+.routeFigures .targetDelta td{font-size:14px;color:#a54114}
+.routeFigures .targetDelta td:last-child{color:var(--teal)}
+.routeFigures .costLine td{font-weight:690}
+.routeFigures td small{display:inline;font-size:.9em}
+.financeDesk .routeDelta{margin:14px 0 4px;background:linear-gradient(110deg,#fff2e7,#ffebdc);padding:11px 15px;border-radius:12px;color:#74300e;max-width:none;font-size:15px}
+.routeFigures details{border:0;padding:0}
+.routeFigures summary{min-height:35px;color:var(--primary-dark);font-size:14px;font-weight:580;padding-block:5px}
+.routeFigures details p,.financeDesk .routeApply p{font-size:14px;margin:4px 0 0}
+.routeApply{grid-column:1/-1;background:linear-gradient(170deg,#fff,#f1f5ff);border-top:1px solid var(--mist);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px clamp(21px,2.35vw,36px)}
+.routeApply b{font-size:18px;letter-spacing:-.025em}
+.routeApply button{flex:none}
+#trialApplication{margin-top:22px;border-top:1px solid var(--mist);padding-top:19px}
+#trialApplication label,#trialApplication button{margin-top:14px}
+.providerList{padding:clamp(19px,2.5vw,36px)}
+.providerList>.row{flex-wrap:wrap;margin-bottom:12px}
+.providerList article{border-top:1px solid var(--mist);display:grid;grid-template-columns:auto minmax(160px,1fr) 2fr 74px;gap:20px;align-items:center;padding-block:18px}
+.providerList .routeicon{background:#e9efff;border-color:#dde6ff}
+.providerList article:nth-of-type(even) .routeicon{background:#fff0e6;color:#ab471e;border-color:#ffdfc9}
+.providerList article:last-of-type .routeicon{background:#def5ee;color:var(--teal);border-color:#ceeddf}
+.providerList article small{display:block;margin-top:4px}
+.providerList>p{max-width:none;border-top:1px solid var(--mist);padding-top:18px}
+
+@media(min-width:1011px) and (max-height:810px){
+ .studio .desk.financeDesk{padding-top:18px}
+ .studio .financeDesk .dashTitle{margin-bottom:15px}
+ .studio .financeDesk .routeSheet{margin-top:15px}
+ .studio .financeDesk .dashTitle h1{font-size:40px}
+ .routeFigures{padding-block:16px 6px}
+ .routeFigures :is(td,th){padding-block:5px}
+ .financeDesk .routeDelta{margin-top:10px;padding-block:9px}
+ .routeApply{padding-block:15px;padding-right:58px}
+}
+@media(max-width:1010px){
+ .routeSheet{grid-template-columns:minmax(0,1fr)}
+ .invoiceScene{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;align-items:center}
+ .invoiceScene:before{top:0;left:34%;background-position:50% 50%}
+ .invoiceScene:after{background:linear-gradient(100deg,#112956 14%,#102448ef 45%,#0c1f4470)}
+ .invoiceScene .tradeLabel{margin:0}
+ .invoiceFacts{grid-column:2;grid-row:1/4;margin:0;padding:0;border:none}
+ .invoiceFacts .pair span{color:white}
+ .termPeriod{padding-top:16px;grid-column:1/-1;display:flex;gap:14px;align-items:center}
+ .termPeriod .exampleOptions{margin:0;width:min(56%,340px)}
+ .routeApply{flex-wrap:wrap}
+ .providerList article{grid-template-columns:auto 1fr auto;gap:10px 15px}
+ .providerList article p{grid-column:2/-1}
+ .providerList article a{grid-area:1/3}
+ .stats>div{padding:15px}
+}
+@media(max-width:800px){
+ .stats>div:nth-child(3){border-left:0}
+ .stats>div:nth-child(n+3){border-top:1px solid var(--mist)}
+ .deskCover{background-image:linear-gradient(98deg,#0c2043f5,#0e2650bf 50%,#0e265030),url("assets/export/harbour-sunset.png")}
+}
+@media(max-width:620px){
+ .studio .top .langpick{display:none}
+ .studio .desk h1{font-size:34px}
+ .studio .desk .deskhead h1{font-size:30px}
+ .studio .desk .panel:not(.queue,.outcome){padding:17px}
+ .deskCover{background-image:linear-gradient(100deg,#0c2043e8,#0e2650a8),url("assets/export/harbour-sunset.png")}
+ .stats>div{padding:13px 10px}
+ .stats span{font-size:13px;gap:6px}
+ .invoiceScene{display:block;padding:20px}
+ .invoiceScene .tradeLabel{margin-bottom:9px}
+ .invoiceFacts{margin-top:12px}
+ .invoiceFacts .pair{padding:3px 0}
+ .termPeriod{display:block}
+ .termPeriod .exampleOptions{width:100%;margin-top:7px}
+ .routeFigures{padding:15px 10px}
+ .routeFigures :is(th,td),.routeFigures thead th,.routeFigures .targetDelta td{font-size:clamp(12px,3.35vw,14px);padding:8px 5px}
+ .routeFigures .netCash strong{font-size:clamp(15px,4.3vw,21px)}
+ .routeFigures td small{display:block}
+ .financeDesk .routeDelta,.routeFigures summary{font-size:13px}
+ .routeApply{padding:18px;gap:12px}
+ .routeApply button{width:100%;font-size:15px}
+ .providerList article p{grid-column:1/-1}
+ .providerList .routeicon{width:36px;height:36px}
+ .providerList article{gap:10px}
+ .providerList article h3{font-size:15px}
+ .providerList article small{font-size:13px}
+}
+@media print{.askExport{display:none!important}}
+
+/* Buyer correspondence */
+.negotiationDesk .termsReview,.negotiationDesk #discussionDraft{overflow:hidden}
+.orderSummary,.letterHeader{margin:-22px -22px 20px;padding:22px 24px 20px}
+.orderSummary{background:linear-gradient(146deg,#fff8f2 8%,#ffebd9 60%,#ffdec7);border-bottom:1px solid #ffdbc0}
+.orderSummary .tradeLabel{margin:0 0 4px;color:#9d3b14}
+.orderSummary .toolArt{width:70px}
+.studio .desk .orderSummary h2{font:400 40px/1.1 Georgia,serif;letter-spacing:-.04em}
+.studio .desk .orderSummary p{margin:4px 0 15px;color:#744023}
+.paymentFacts{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:8px;border-top:1px solid #f2c9ab;padding-top:13px}
+.paymentFacts span{color:#724a35;font-size:13px}
+.paymentFacts b{display:block;color:var(--ink);font-size:17px}
+.negotiationDesk .checkHead{margin-top:20px}
+.negotiationDesk .checkHead h3{margin:0}
+.checkHead b{color:var(--teal);font-size:14px}
+#confirmedProgress{display:block;width:100%;height:6px;appearance:none;border:none;background:#e6edfa;accent-color:var(--teal);border-radius:4px;margin:13px 0}
+#confirmedProgress::-webkit-progress-bar{border-radius:4px;background:#e6edfa}
+#confirmedProgress::-webkit-progress-value{border-radius:4px;background:linear-gradient(90deg,#0b7971,#4cb99c)}
+.termsReview .check{align-items:center;margin:0;padding:11px 5px;border-bottom:1px solid #ebeff6;font-size:14px}
+.termsReview .check:hover{background:#f2f7ff}
+.termsReview .check:has(:checked){color:#056454;background:#f1fcf8}
+.termsReview .check input{accent-color:var(--teal);margin:0}
+.letterHeader{background:linear-gradient(135deg,#f7faff,#e7efff);border-bottom:1px solid #d3dff6}
+.letterHeader .tradeLabel{margin:0}
+.letterHeader .tag{background:#fff9;box-shadow:0 1px 3px #254fce12}
+.studio .desk .letterHeader h2{font-size:24px;letter-spacing:-.035em;margin:14px 0 0}
+.studio .desk .letterHeader p{margin-top:6px}
+.dealLetter{background:none;border:0;border-radius:0;font-size:15px;line-height:1.65;margin:0;padding:0 0 22px;border-top:0;border-bottom:1px solid var(--mist)}
+#discussionDraft .actions,.negotiationDesk .dealLayout>div>.actions{margin-top:16px}
+@media(max-width:620px){
+ .orderSummary,.letterHeader{margin:-17px -17px 15px;padding:17px}
+ .dealLetter{font-size:14px}
+ .paymentFacts b{font-size:15px}
+ #discussionDraft .actions button{padding-inline:11px;font-size:14px}
+}

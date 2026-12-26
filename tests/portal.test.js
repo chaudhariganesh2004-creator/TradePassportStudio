@@ -70,6 +70,34 @@ test('Exporter home shows a static sample and keeps the buyer form and assistant
   }
 });
 
+test('Control reflections follow the latest pointer position and respect motion preferences',()=>{
+  const motion={matches:true},frames=[],styles=new Map();
+  const target={
+    isConnected:true,closest:()=>target,style:{setProperty:(k,v)=>styles.set(k,v)},
+    getBoundingClientRect:()=>({left:20,top:15})
+  };
+  let move;
+  vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../web/controls.js'),'utf8'),{
+    window:{matchMedia:()=>motion,addEventListener(type,fn){if(type==='pointermove')move=fn}},
+    requestAnimationFrame:fn=>frames.push(fn)
+  });
+  const point={target,clientX:40,clientY:45,pointerType:'mouse'};
+  move(point);
+  move({...point,clientX:70});
+  assert.equal(frames.length,1);
+  frames.shift()();
+  assert.equal(styles.get('--gx'),'50px');
+  assert.equal(styles.get('--gy'),'30px');
+  move({...point,pointerType:'touch'});
+  assert.equal(frames.length,0);
+  move(point);
+  motion.matches=false;
+  frames.shift()();
+  assert.equal(styles.get('--gx'),'50px');
+  move(point);
+  assert.equal(frames.length,0);
+});
+
 test('Export help covers user questions, follows context and declines unsupported lookups',()=>{
   const {run}=portal();
   const answer=run('exportGuide.answer');
@@ -398,4 +426,74 @@ test('Workspace navigation exposes accessible controls and active routes',()=>{
    assert.match(root.innerHTML,/aria-controls="side" aria-expanded="false"/);
    assert.ok(root.innerHTML.includes(`aria-current="page" href="#${key}"`));
  }
+});
+
+test('Every page has one accessible chat launcher, including all four bill steps',()=>{
+  const {run,root,location}=portal();
+  for (const route of [...run('Object.keys(publicPages)'),'overview','negotiation','simulator','passport','importer-passport','providers','invoices']){
+    location.hash=route;
+    run('render()');
+    assert.equal(root.innerHTML.split(run('exportHelpLauncher()')).length,2,route);
+  }
+  run('s=routeCase()');
+  for (let i=0;i<4;i++){
+    run(`step=${i};workspace()`);
+    assert.equal(root.innerHTML.split(run('exportHelpLauncher()')).length,2);
+  }
+});
+
+test('Financing estimates reconcile at each term without modifying the working invoice',()=>{
+  const {run,root,location}=portal();
+  run('s=seed(true);s.credit=19500;step=1');
+  const before=run('snapshot()');
+  for(const days of [30,60,90]){
+    run(`exampleDays=${days}`);
+    const [bank,factor]=run('routeQuotes(routeCase())');
+    assert.equal(bank.cash,246000);
+    assert.equal(factor.cash,279000);
+    assert.equal(factor.interest,76.5*days);
+    assert.equal(bank.interest,Math.round(272000*8*days/360)/100);
+    for(const q of [bank,factor]){
+      assert.equal(q.cash+q.later+q.cost+25000,340000);
+    }
+    for(const page of ['providers','finance']){
+      location.hash=page;
+      run('render()');
+      assert.ok(root.innerHTML.includes('Interest · '+days+' days'));
+      assert.ok(root.innerHTML.includes(run('inr('+factor.cost+')')));
+      assert.ok(root.innerHTML.indexOf('Apply for trade finance')>root.innerHTML.indexOf('Paid later'));
+    }
+    assert.equal(run('snapshot()'),before);
+  }
+});
+
+test('Application review carries the selected sample, keeps consent off and protects unsaved bills',()=>{
+  const {run,dialog,root}=portal();
+  run("exampleDays=60;routeApplication()");
+  assert.match(dialog.innerHTML,/ST-2048 · \$4,000 · 60 days/);
+  run("openRouteExample(3,1,'exim');render()");
+  assert.equal(run('step'),3);
+  assert.equal(run('s.consent || s.include'),false);
+  assert.equal(run('s.percent'),90);
+  assert.equal(run('s.route'),'exim');
+  assert.equal(run('Finance.issues(s.docs).length'),0);
+  assert.equal(run('selected().cost'),6590);
+  assert.match(root.innerHTML,/Export factoring \(sample\)/);
+  assert.match(root.innerHTML,/Withheld until consent/);
+  assert.match(root.innerHTML,/disabled onclick="applyForFinance\(\)"/);
+  run('s.need=345678;openRouteExample(3,0)');
+  assert.match(dialog.innerHTML,/Leave this bill/);
+  assert.equal(run('s.need'),345678);
+  assert.equal(run('s.chosen'),1);
+});
+
+test('Negotiation checklist updates the draft and progress while preserving shipment issues',()=>{
+  const {run,element}=portal();
+  run("s=seed(true);negotiateBill();negotiationScreen();confirmDetail('references',true)");
+  assert.equal(element('confirmedProgress').value,1);
+  assert.doesNotMatch(element('discussionDraft').innerHTML,/supplier references/);
+  assert.match(element('discussionDraft').innerHTML,/90 days/);
+  run("confirmDetail('references',false)");
+  assert.match(element('discussionDraft').innerHTML,/supplier references/);
+  assert.equal(element('confirmedProgress').value,0);
 });

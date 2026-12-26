@@ -52,9 +52,7 @@
   gap:6px;
   font-size:15px;
 }
-.exporting #main :is(a.text,.exportFlow a,.exportQuestions a,button:not(.sourceAction)):hover {text-decoration:underline;text-underline-offset:4px}
-.exporting :is(.sourceAction,.sitehead a.solid):is(:hover,:active),
-.exporting .sourceAction:hover svg:last-child {transform:none!important;translate:none}
+.exporting #main :is(a.text,.exportFlow a,.exportQuestions a,.exportLinks button):hover {text-decoration:underline;text-underline-offset:4px}
 .buyerSample {
   position:relative;
   isolation:isolate;
@@ -69,29 +67,29 @@
 .buyerSample img {position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;object-position:84% 50%}
 .exporting .reportPreview {
   display:block;width:100%;max-width:400px;padding:16px 20px 17px;
-  background:#fffffff2;border:1px solid #fff;border-radius:17px;
-  box-shadow:0 5px 24px #05282138;backdrop-filter:blur(14px)
+  background:#ffffffdd;border:1px solid #fff;border-radius:17px;
+  backdrop-filter:blur(14px)
 }
-.exporting #main .reportPreview:hover {text-decoration:none;background:white;color:var(--ink)}
+.exporting #main .reportPreview:hover {text-decoration:none;background:#fffffff0;color:var(--ink)}
 .reportPreview>.row {font-size:11px;font-weight:680;letter-spacing:.1em;text-transform:uppercase;color:var(--primary)}
 .exporting .reportPreview h2 {font-size:clamp(19px,1.6vw,23px);margin-top:4px;line-height:1.16}
 .reportPreview dl {display:flex;justify-content:space-between;gap:8px;margin:13px 0 0;padding-top:12px;border-top:1px solid #c7d8d2}
 .reportPreview dt {font-size:13px;color:var(--dim);line-height:1.3}
 .reportPreview dd {font-size:18px;line-height:1.25;letter-spacing:-.025em;font-weight:640;margin:4px 0 0}
 .tradeShortcuts {grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.exporting .tradeShortcuts a {display:grid;grid-template-columns:auto 1fr auto;gap:13px;height:100%;background:white;
-  padding:22px 19px;border-radius:17px;border:1px solid #ccded6;box-shadow:0 3px 9px #183c3105;transition:.18s}
-.exporting #main .tradeShortcuts a:hover {text-decoration:none;border-color:var(--primary);box-shadow:0 6px 16px #183c3110}
+.tradeShortcuts a {display:grid;align-items:center;grid-template-columns:auto 1fr auto;gap:13px;height:100%;background:white;
+  padding:22px 19px;border-radius:17px;border:1px solid #ccded6;}
+#main .tradeShortcuts a:hover {text-decoration:none;border-color:var(--primary);}
 .tradeShortcuts strong {display:block;font-size:clamp(17px,1.34vw,20px);line-height:1.24;letter-spacing:-.025em}
 .tradeShortcuts small {display:block;margin-top:6px;line-height:1.4;color:var(--dim);font-size:14px}
 .toolArt{width:clamp(54px,5.1vw,74px);height:auto;filter:drop-shadow(0 4px 5px #071f5015)}
-.exporting .tradeShortcuts a{position:relative;padding:24px 16px;gap:13px;background:#e6eeff;border-color:#d3e0ff}
-.exporting .tradeShortcuts a:nth-child(2){background:#ffecdf;border-color:#ffe0c9}
-.exporting .tradeShortcuts a:nth-child(3){background:#def4ee;border-color:#cce9e3}
-.exporting .tradeShortcuts a>svg:last-child{color:var(--ink);align-self:start}
-@media(hover:hover) and (prefers-reduced-motion:no-preference){
+.tradeShortcuts a{position:relative;padding:24px 16px;gap:13px;background:#e6eeff;border-color:#d3e0ff}
+.tradeShortcuts a:nth-child(2){background:#ffecdf;border-color:#ffe0c9}
+.tradeShortcuts a:nth-child(3){background:#def4ee;border-color:#cce9e3}
+.tradeShortcuts a>svg:last-child{color:var(--ink);align-self:start}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
  .toolArt{transition:transform .28s ease}
- .tradeShortcuts a:hover .toolArt{transform:translateY(-4px) rotate(-5deg)}
+ .tradeShortcuts a:hover .toolArt{transform:rotate(-3deg)}
 }
 .tradeLabel{color:var(--primary);font-size:12px;font-weight:670;letter-spacing:.11em;text-transform:uppercase;display:flex;align-items:center;gap:9px;margin-bottom:20px}
 .tradeLabel:after{content:"";width:45px;height:2px;background:#ef8246}
@@ -149,7 +147,7 @@
 .sourcingStory {border-top:1px solid var(--rule)}
 .sourcingStory img {aspect-ratio:1.8;object-position:50% 42%}
 @media(max-width:1120px) and (min-width:881px){
-  .exporting .tradeShortcuts a {grid-template-columns:1fr auto;padding:16px}
+  .tradeShortcuts a {grid-template-columns:1fr auto;padding:16px}
   .tradeShortcuts a>span:nth-child(2){grid-column:1/-1;grid-row:2}
   .tradeShortcuts a>svg:last-child{grid-row:1;grid-column:2}
 }
@@ -180,9 +178,9 @@
   .exportHero {grid-template-columns:100%;gap:26px}
   .exportLead {max-width:620px}
   .tradeShortcuts {grid-row:2;gap:10px;grid-template-columns:1fr}
-  .exporting .tradeShortcuts a {padding:14px;gap:14px}
+  .tradeShortcuts a {padding:14px;gap:14px}
   .tradeShortcuts small {margin-top:3px}
-  .exporting .tradeShortcuts a>svg:last-child {align-self:center}
+  .tradeShortcuts a>svg:last-child {align-self:center}
   .homeSplit {grid-template-columns:1fr;gap:28px}
   .homeSplit img {max-height:340px}
   .sourcingStory img {grid-row:1}
@@ -208,7 +206,7 @@
   .buyerSample {padding:12px;min-height:375px;border-radius:20px}
   .exporting .reportPreview {padding:14px}
   .tradeShortcuts .toolArt{width:44px}
-  .exporting .tradeShortcuts a {padding:12px;gap:10px}
+  .tradeShortcuts a {padding:12px;gap:10px}
   .tradeShortcuts strong {font-size:16px}
   .tradeShortcuts small {font-size:13px}
   .homeSplit p {font-size:16px}
@@ -247,10 +245,10 @@
  .reportPreview dt{font-size:11px;min-height:29px}
  .reportPreview dd{font-size:16px}
  .reportPreview dl{gap:5px;margin-top:10px;padding-top:10px}
- .exporting .tradeShortcuts{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
- .exporting .tradeShortcuts a{display:flex;flex-direction:column;align-items:start;gap:9px;padding:14px}
- .exporting .tradeShortcuts .toolArt{width:47px}
- .exporting .tradeShortcuts a>svg:last-child{position:absolute;top:15px;right:12px}
+ .tradeShortcuts{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+ .tradeShortcuts a{display:flex;flex-direction:column;align-items:start;gap:9px;padding:14px}
+ .tradeShortcuts .toolArt{width:47px}
+ .tradeShortcuts a>svg:last-child{position:absolute;top:15px;right:12px}
  .tradeShortcuts strong{font-size:16px}
  .tradeShortcuts small{font-size:13px}
 }

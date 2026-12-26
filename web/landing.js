@@ -31,7 +31,7 @@ function siteScreen(key){
   $('root').innerHTML=siteHeader(exporterHome ? 'exporters' : key)+`<main id="main">${pages[key]()}</main>
     <footer class="bound sitefoot">${brand}<a href="#about">About us</a><a href="#${audience==='importers'?'importer-passport':'passport'}">Trade passport</a><a href="#requests">My requests</a>
     ${audience==='importers'?'<a href="#importers">Supplier search</a>':`<a href="#overview">Invoice workspace ${icon('ArrowUpRight',16)}</a>`}</footer>
-    ${audience==='exporters' ? exportHelpLauncher() : ''}`;
+    ${exportHelpLauncher()}`;
   $('siteHead')?.classList?.toggle('scrolled',(window.scrollY||0)>16);
   revealObserver?.disconnect();
   if(!exporterHome && 'IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
@@ -303,20 +303,10 @@ function financePage(){
   <a class="text" href="#providers">Financing providers ${icon('ArrowUpRight',16)}</a></div>
   <img class="financePhoto" src="assets/export/finance-desk.png" alt="An exporter reviewing shipment paperwork overlooking a container terminal"></div>
   <div>${calculatorLanding()}</div></section>
-  <section class="band"><div class="bound calloutRow"><div><h2>Compare cash after deductions</h2><p>Review fees, interest and packing credit deductions across written quotes from banks and factors.</p></div>
-  ${s?.docs[0]?btn('Compare quotes','go(2)','solid','Scale'):btn('Compare sample quotes','startComparison()','solid','Scale')}</div></section>
+  <section class="band"><div class="bound financeDesk"><h2>Bank discounting or factoring?</h2>
+  ${routeExample()}
+  ${s?.docs[0]?btn('Compare current quotes','go(2)','light','Scale'):btn('Edit example quotes','openRouteExample(2)','light','Scale')}</div></section>
   ${documentSection()}${answers()}`;
-}
-function startComparison(){
-  switchBill(()=>{
-    s=seed(true);
-    meta={};
-    s.docs[1].days=s.docs[0].days;
-    s.docs[2].qty=s.docs[0].qty;
-    step=2;
-    meta.snapshot=snapshot();
-    navigate('workspace');
-  })
 }
 function guide(){
   modal('Invoice workspace',`<p>Enter your USD invoice and review the fields against the purchase order, packing list and shipping bill. Record the transport reference and confirm any prior assignment.</p><p>Select a route and compare written quotes for the same invoice. Review the cash available today, then prepare an application draft to share with your chosen provider.</p>`);

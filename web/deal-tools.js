@@ -30,7 +30,7 @@ function dealInput(key,title,min=0,max=100000000,increment=.01){
 }
 function dealScreen(){
   shell('simulator',`<main class="wrap desk tools" id="main">
-    <div class="row toolTitle"><div><h1>Export deal simulator</h1>
+    <div class="row toolTitle"><div><h1>Export deal <em>simulator</em></h1>
       <p>Compare two sets of buyer terms before you sign. Use USD for all amounts.</p></div>
       ${btn('Reset example','resetDeal()','light small','RotateCcw')}</div>
     <div class="dealLayout">
@@ -169,7 +169,12 @@ function saveNegotiation(){
 }
 function discussionDraft(){
   const d=currentDiscussion();
-  return `<div class="row"><h2>Message to the buyer</h2>${tag(negotiationQuestions(d).length+' questions','blue')}</div>
+  const count=negotiationQuestions(d).length;
+  return `<header class="letterHeader">
+      <div class="row"><span class="tradeLabel">Buyer message</span>${tag(count===1?'1 question':count+' questions','blue')}</div>
+      <h2>Confirming ${d.order?'order terms':'invoice '+e(d.ref)}</h2>
+      <p>To &nbsp; <b>${e((d.order?.buyer??d.buyer).trim()||'Purchasing team')}</b></p>
+    </header>
     <pre class="dealLetter">${e(discussionMessage(d))}</pre>
     <div class="actions">${btn('Copy message','copyNegotiation()','dark','ClipboardCheck')}
     ${btn('Download','saveNegotiation()','light','Download')}</div>`;
@@ -182,19 +187,28 @@ function negotiationScreen(){
   const d=currentDiscussion(), p=d.order?modelDeal(d.order,d.side):null;
   const stale=d.records&&JSON.stringify(d.records)!==JSON.stringify(s?.docs);
   const controls=applicableQuestions(d);
-  shell('negotiation',`<main class="wrap desk tools" id="main">
-    <div class="toolTitle"><h1>Buyer negotiation copilot</h1>
-      <p>Turn missing evidence and conflicting terms into questions. Review the draft before sharing it.</p></div>
+  const confirmed=controls.filter(([key])=>d.checks[key]).length;
+  shell('negotiation',`<main class="wrap desk tools negotiationDesk" id="main">
+    <div class="toolTitle"><h1>Buyer negotiation <em>copilot</em></h1>
+      <p>Tick confirmed details to remove those questions from the draft.</p></div>
     <div class="dealLayout">
-      <div><section class="panel">
-        <h2>${p?'Option '+d.side+' · '+usd(d.order.value):'Invoice '+e(d.ref)}</h2>
-        <p>${e((d.order?d.order.buyer:d.buyer)||'Buyer name not entered')}</p>
-        ${p?pair('Buyer deposit',p.deposit+'%')+pair('Balance',usd(p.unpaid))+
-        (p.gap<0?note(usd(-p.gap)+' cash shortfall','Adjust terms before confirming. Internal costs stay out of the message.','warn'):''):
+      <div><section class="panel termsReview">
+        <header class="orderSummary">
+          <div class="row"><div><div class="tradeLabel">${p?'Option '+d.side:'Invoice '+e(d.ref)}</div>
+          <h2>${usd(p?d.order.value:d.value)}</h2></div>${toolArtwork('negotiation')}</div>
+          <p>${e((d.order?d.order.buyer:d.buyer)||'Buyer name not entered')}</p>
+          <div class="paymentFacts">
+            <span>${p?'Deposit':'Discrepancies'}<b>${p?p.deposit+'%':d.issues.length}</b></span>
+            <span>${p?'Balance':'Quantity'}<b>${p?usd(p.unpaid):e(d.records[0].qty)}</b></span>
+            <span>Terms<b>${p&&!p.unpaid?'Prepaid':(p?p.days:d.days)+' days'}</b></span>
+          </div>
+        </header>
+        ${p?(p.gap<0?note(usd(-p.gap)+' cash shortfall','Your costs stay out of the message. Review the terms before confirming.','warn'):''):
         note(stale?'Previous invoice snapshot':d.issues.length+' discrepancies',stale?'Select the current bill below to refresh the questions.':'Questions use your recorded fields and buyer checks.',stale||d.issues.length?'warn':'green')}
-        <h3>What have you confirmed?</h3>
-        ${controls.map(([key,title])=>`<label class="check"><input type="checkbox" ${d.checks[key]?'checked':''} onchange="discussion.checks['${key}']=this.checked;$('discussionDraft').innerHTML=discussionDraft()">${title}</label>`).join('')}
-        <p class="muted">These checks only change the questions in this draft.</p>
+        <div class="row checkHead"><h3>Confirmed details</h3><b id="confirmedCount">${confirmed} of ${controls.length}</b></div>
+        <progress id="confirmedProgress" aria-label="Confirmed details" value="${confirmed}" max="${controls.length}"></progress>
+        ${controls.map(([key,title])=>`<label class="check"><input type="checkbox" ${d.checks[key]?'checked':''} onchange="confirmDetail('${key}',this.checked)">${title}</label>`).join('')}
+        <p class="muted">These checks only change this draft.</p>
       </section>
       <div class="actions">${btn('Edit deal',"navigate('simulator')",'text','Calculator')}
         ${s?.docs[0]?btn('Use current bill','negotiateBill()','text','FileText'):''}</div></div>
@@ -204,6 +218,14 @@ function negotiationScreen(){
       ${btn('Trade passport',"navigate('passport')",'light','ShieldCheck')}</div></div>
     </div>
   </main>`);
+}
+function confirmDetail(key,checked){
+  const d=currentDiscussion(),controls=applicableQuestions(d);
+  d.checks[key]=checked;
+  const count=controls.filter(([k])=>d.checks[k]).length;
+  $('confirmedProgress').value=count;
+  $('confirmedCount').textContent=count+' of '+controls.length;
+  $('discussionDraft').innerHTML=discussionDraft();
 }
 function billFromDeal(){
   const {order,side}=discussion, plan=modelDeal(order,side);

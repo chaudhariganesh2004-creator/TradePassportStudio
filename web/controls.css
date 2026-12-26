@@ -1,29 +1,10 @@
-/* One light source, a soft inset lip and a short spring on release. */
-:root{--glass-spring:cubic-bezier(.25,1.62,.45,1)}
-body :is(button,a):is(.solid,.dark,.accent,.light,.mint,.sourceAction){
-  position:relative;isolation:isolate;overflow:hidden;justify-content:center;
-  --reflection:.15;
-  transition:transform .42s var(--glass-spring),filter .24s ease,box-shadow .26s ease;
-  box-shadow:inset 0 1px 1px #ffffff5c,inset 0 -2px 3px #09172724,0 1px 2px #0a22261c,0 4px 10px #0a222612;
-}
-body :is(button,a):is(.solid,.dark,.accent,.light,.mint,.sourceAction)::before{
-  content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;border-radius:inherit;
-  background:radial-gradient(95% 95% at 50% 0%,#ffffff30,transparent 62%),linear-gradient(180deg,#ffffff0a 43%,transparent 51%);
-}
-body :is(button,a):is(.solid,.dark,.accent,.light,.mint,.sourceAction)::after{
-  content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;border-radius:inherit;
-  background:radial-gradient(90px 55px at var(--gx,50%) var(--gy,40%),white,transparent);
-  opacity:0;transition:opacity .25s ease;transform:none;
-}
+/* Shared action sizing */
+:root{--glass-spring:cubic-bezier(.22,.88,.32,1.08)}
 body button.sourceAction,body.buying #serviceForm .dark{
-  background:linear-gradient(#106457,#04493f);border:1px solid #07483e;border-radius:15px;
-  color:white;font-size:16px;padding:13px 23px;min-height:50px;white-space:nowrap;
+  font-size:16px;padding:13px 23px;min-height:50px;white-space:nowrap;
 }
-body .light{--reflection:.6;background:linear-gradient(#fff,#f1f5f8)}
-.portal .accent,.portal .accent:hover,#planPicker .dark{background:linear-gradient(var(--accent-hi),var(--primary))}
 .portal .sitefoot .brand:hover{color:var(--ink)}
 .portal .sitehead a.solid:hover,.portal a.solid:hover{color:white}
-.buying .sitehead a.solid:hover{color:var(--primary)}
 .portal .look>div:focus-within{outline:3px solid var(--primary);outline-offset:4px}
 .portal .sitehead .solid,.portal .look .accent,.portal .solid,body button.dark{min-height:44px}
 .portal .look .accent{min-height:49px}
@@ -34,21 +15,8 @@ body .light{--reflection:.6;background:linear-gradient(#fff,#f1f5f8)}
 .portal .planChoice:focus-within{outline:2px solid var(--accent);outline-offset:3px}
 .portal #dialogTitle{min-width:0;overflow-wrap:anywhere}
 .portal .contexts button{transition:color .22s,transform .36s var(--glass-spring)}
-.portal .contexts button:active{transform:scale(.95)}
-.portal .contexts::before{transition:transform .48s var(--glass-spring)}
-@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
-  body :is(button,a):is(.solid,.dark,.accent,.light,.mint,.sourceAction):not(:disabled):hover{
-    transform:translateY(-2px) scale(1.022);filter:saturate(1.06);
-    box-shadow:inset 0 1px 1px #ffffff75,inset 0 -2px 3px #09172726,0 2px 3px #0a22261c,0 8px 19px #0a222620;
-  }
-  body :is(button,a):is(.solid,.dark,.accent,.light,.mint,.sourceAction):not(:disabled):hover::after{opacity:var(--reflection)}
-  :is(.sourceAction,.solid,.dark,.accent,.briefLink) svg:last-child{transition:translate .42s var(--glass-spring)}
-  :is(.sourceAction,.solid,.dark,.accent,.briefLink):hover svg:last-child{translate:2px 0}
-}
 @media(prefers-reduced-motion:no-preference){
-  body :is(button,a):is(.solid,.dark,.accent,.light,.mint,.sourceAction):not(:disabled):is(:active,:hover:active){
-    transform:translateY(1px) scale(.966);transition:transform .085s ease-out;box-shadow:inset 0 2px 5px #0a222634,0 1px 2px #0a222617
-  }
+  .portal .contexts::before{transition:transform .36s var(--glass-spring)}
   .buyIntro,.catalog,.buyingResults{animation:arrive .44s var(--ease-out) backwards}
   .catalog{animation-delay:75ms}
   .sampleProduct:active{transform:scale(.982)}
@@ -64,11 +32,6 @@ body .light{--reflection:.6;background:linear-gradient(#fff,#f1f5f8)}
   .portal .look input:focus{outline:3px solid var(--primary);outline-offset:2px}
   .portal .sitehead>.bound{gap:5px}
 }
-@media(prefers-reduced-motion:reduce){
-  body :is(button,a):is(.solid,.dark,.accent,.light,.mint,.sourceAction),.portal .sampleProduct :is(.glassArrow,.sampleImage),.portal .contexts button{transform:none!important;transition:none!important}
-  body :is(.solid,.dark,.accent,.light,.mint,.sourceAction)::after{display:none}
-}
-
 /* Shared public pages, workspace and service forms */
 body.portal{background:var(--paper)}
 .portal .sitehead,.portal .sitehead.scrolled{background:#fbfcfff5;border-color:var(--mist);box-shadow:none;color:var(--ink)}
@@ -76,18 +39,14 @@ body.portal{background:var(--paper)}
 .portal .sitehead nav a:is(:hover,[aria-current]){color:var(--primary);text-decoration-color:var(--primary)}
 .portal .sitehead .solid,.portal .solid,.portal .accent,body button.dark,
 body button.sourceAction,#planPicker .dark,body.buying #serviceForm .dark,.banner .mint{
- background:var(--primary);border:1px solid var(--primary);color:white;border-radius:11px;box-shadow:0 2px 4px #10244812
+ background:var(--primary);border:1px solid var(--primary);color:white;border-radius:11px
 }
 body #myDesk{border-radius:30px}
-body #myDesk:hover,.portal .solid:hover,body button.dark:enabled:hover,.portal button.sourceAction:hover{background:var(--primary-dark);color:white}
-body :is(button,a):is(.solid,.dark,.accent,.light,.mint,.sourceAction)::before{display:none}
-body :is(button,a):is(.solid,.dark,.accent,.light,.mint,.sourceAction):not(:disabled):hover{transform:none;box-shadow:0 2px 6px #10244820}
-body .light{background:white}
+.portal #myDesk:hover,.portal .solid:hover,body button.dark:enabled:hover,.portal button.sourceAction:hover{background:var(--primary-dark);color:white}
 body .brand svg{width:1.65em;height:1.65em}
 .logobox .brand svg{outline:1px solid #809fff;border-radius:9px}
 .portal .sitefoot{flex-wrap:wrap}
 .portal input[type=checkbox]{min-height:18px;accent-color:var(--primary)}
-.portal .planChoice:has(:checked){background:var(--teal-bg);border-color:var(--primary)}
 @media(max-width:540px){.portal #myDesk{font-size:13px;padding:8px 12px;min-height:40px}}
 @media(max-width:375px){.portal #myDesk{padding-inline:9px}.portal #myDesk svg{display:none}}
 
@@ -102,3 +61,70 @@ body .brand svg{width:1.65em;height:1.65em}
 .buying .buyIntro{background:radial-gradient(ellipse at 50% 0,#e9eeff,transparent 70%)}
 .portal .sitefoot{gap:14px 24px}
 @media(max-width:940px){.portal .financeIntro{gap:32px}}
+
+/* The reflection sits behind the label. Keep the chat launcher fixed. */
+body :is(button,a):is(.solid,.dark,.accent,.light,.mint,.sourceAction),
+body :is(.tradeShortcuts a,.toolLinks a,.reportPreview,.exampleOptions button,.passportRoles a){
+  position:relative;
+}
+body :is(button,a):is(.solid,.dark,.accent,.light,.mint,.sourceAction,.askExport){
+  justify-content:center;
+  --gloss:linear-gradient(175deg,#ffffff35,#ffffff0d 46%,transparent 48%,#0a22571c);
+  --rim:inset 0 1px 1px #ffffff82,inset 0 -2px 3px #06194029;
+}
+body button.askExport{--rest:0 5px 18px #13388d47}
+body :is(.tradeShortcuts a,.toolLinks a,.reportPreview,.light,.exampleOptions button,.passportRoles a){
+  --gloss:linear-gradient(155deg,#ffffff94,transparent 54%),linear-gradient(180deg,#ffffff28,transparent 66%,#16399009);
+  --rim:inset 0 1px 1px white,inset 0 -1px 2px #143b750d;
+  --shine:.64;
+  --spot:160px 115px;
+  --press:.99;
+}
+body a.reportPreview{--rest:0 5px 24px #081d4238;--gloss:linear-gradient(130deg,#fff9,#fff1 65%)}
+body :is(.exampleOptions button,.passportRoles a){--rest:0 0 transparent}
+body :is(.exampleOptions button[aria-pressed=true],.passportRoles a[aria-current]){
+  --gloss:linear-gradient(#ffffff2e,transparent 55%);--shine:.12;
+}
+
+/* Use the same surface on dynamically rendered pages and dialogs. */
+body :is(button,a):is(.solid,.dark,.accent,.light,.mint,.sourceAction,.askExport,
+    .tradeShortcuts a,.toolLinks a,.reportPreview,.exampleOptions button,.passportRoles a){
+  isolation:isolate;
+  box-shadow:var(--rim),var(--rest,0 3px 9px #102e6615);
+  transition:transform .23s var(--glass-spring),box-shadow .22s ease,border-color .2s,background-color .2s,color .18s;
+  &::before,&::after{
+    content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;
+  }
+  &::before{background:var(--gloss)}
+  &::after{
+    background:radial-gradient(var(--spot,94px 60px) at var(--gx,50%) var(--gy,30%),white,transparent);
+    opacity:0;transition:opacity .18s ease;
+  }
+  @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+    &:not(:disabled):hover{
+      transform:translateY(-2px);
+      box-shadow:var(--rim),0 7px 17px #13357824,0 2px 4px #1024480d;
+    }
+    &:not(:disabled):hover::after{opacity:var(--shine,.14)}
+  }
+  @media (prefers-reduced-motion:no-preference){
+    &:not(:disabled):active{
+      transform:scale(var(--press,.98));
+      transition-duration:80ms;
+      box-shadow:inset 0 2px 5px #0a22572e,0 1px 2px #12346a14;
+    }
+  }
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  :is(.sourceAction,.solid,.tradeShortcuts a,.reportPreview .row,.briefLink)>svg:last-child{transition:translate .22s var(--ease-out)}
+  :is(.sourceAction,.solid,.briefLink):hover>svg:last-child{translate:2px 0}
+  :is(.tradeShortcuts a,.reportPreview):hover svg:last-child{translate:2px -2px}
+  :is(.buyerField,.buyFields){transition:border-color .2s,box-shadow .2s}
+  :is(.buyerField,.buyFields):hover{border-color:#97aff1;box-shadow:inset 0 1px white,0 6px 20px #254fce18}
+}
+@media(prefers-reduced-motion:reduce){
+  body :is(button,a):is(.solid,.dark,.accent,.light,.mint,.sourceAction,.askExport,.tradeShortcuts a,.toolLinks a,.reportPreview,.exampleOptions button,.passportRoles a),
+  .portal button:active,.portal .sampleProduct :is(.glassArrow,.sampleImage),#side .navitem:hover span{
+    transform:none!important;transition:none!important;
+  }
+}

@@ -183,7 +183,7 @@ function passportScreen(role='exporter'){
   const p=readPassport(role), invoice=s?.docs[0], exporting=role==='exporter';
   const checks=invoice?shipmentChecks(s):[];
   shell('passport',`<main class="wrap desk tools" id="main">
-    <div class="toolTitle"><h1>Trade passport</h1>
+    <div class="toolTitle"><h1>Trade <em>passport</em></h1>
       <p>Save one profile per role in this browser. You choose what to reuse each time.</p>
     </div>
     <nav class="passportRoles" aria-label="Passport role">

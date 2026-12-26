@@ -199,14 +199,15 @@ function applyForFinance(){
     <button class="dark">Save application draft</button></form>`,()=>{
       const form=$('applyForm');
       connectPassport(form,profile);
-      form.elements.product.selectedIndex=({lc:2,bill_of_exchange:3})[s.instrument]??(s.route==='bank'?1:0);
+      const exampleProduct=s.demo&&s.sampleTerms&&quote?({'Bank discounting':1,'Export factoring':0})[quote.name]:undefined;
+      form.elements.product.selectedIndex=({lc:2,bill_of_exchange:3})[s.instrument]??exampleProduct??(s.route==='bank'?1:0);
       form.onsubmit=ev=>{
         ev.preventDefault();
         const f=new FormData(form);
         saveRequest(f.get('product'),invoice.ref,[
           f.get('product')+' · '+f.get('institution'),
           f.get('business')+' · '+f.get('contact'),
-          'Invoice '+invoice.ref+' · '+usd(invoice.value)+' · '+invoice.days+' days',
+          (s.demo?'Sample invoice ':'Invoice ')+invoice.ref+' · '+usd(invoice.value)+' · '+invoice.days+' days',
           'Buyer — '+(s.include?invoice.buyer:'Withheld'),
           ...passportLines(f,profile,s),
           'Prior assignment — '+s.assigned,

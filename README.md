@@ -24,6 +24,14 @@ See [the editable Figma screens](https://www.figma.com/design/dFqQXoDrBti7fqIRGp
 - **My requests** lists service requests and application drafts in this browser. You can review, download or delete each draft. No payment or application is transmitted.
 - **My workspace** holds saved invoice cases. Use New bill and Add invoice to try the sample PDF. Upload labelled text PDFs or TXT up to 5 MB. Extraction covers the first three PDF pages. Enter scanned or complex records manually. Use consistent units and review the extracted values.
 
+## Compare financing routes
+
+Open **My workspace** and choose **Compare financing routes**. Change the payment period on the $4,000 sample invoice to see how interest affects the final payment. The comparison uses fictional terms for bank discounting and export factoring. Changing the period leaves the working invoice unchanged.
+
+Select **Apply for trade finance** below the comparison. Enter a new invoice, review the current bill if available, or choose a sample scenario and an enquiry destination. Review the figures, then choose **Prepare application** to complete the local draft. Saved drafts appear in **My requests**. Nothing is sent to a provider.
+
+The round chat button is available throughout the portal. The conversation stays in the current tab as you navigate and resets on reload.
+
 ## Try an export deal from Home or My workspace
 
 1. Open **Deal simulator**. The editable example compares a $14,000 order with and without a deposit. Under the example terms, a 20% deposit reduces the potential advance to $8,960, below the assumed $10,000 minimum. Change the minimum to see how the cash comparison changes.

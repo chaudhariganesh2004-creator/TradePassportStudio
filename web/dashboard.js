@@ -14,15 +14,14 @@ function shell(page,content){
  <a class="navitem" href="#requests">${icon('ClipboardList')}<span>My requests</span></a>
  <a class="navitem" href="#exporters">${icon('Globe2')}<span>Buyer reports</span></a>
  <a class="navitem" href="#importers">${icon('Package')}<span>Find suppliers</span></a>
- <button class="navitem" onclick="toggleSide(false);openExportHelp()" aria-haspopup="dialog">${icon('CircleHelp')}<span>Ask about exports</span></button>
  <button class="navitem" onclick="toggleSide(false);glossary()">${icon('Languages')}<span>Plain-terms guide</span></button>
  <div class="sidebottom"><a class="navitem" href="#home">${icon('ArrowUpRight')}<span>Home</span></a>
  <div class="local">${icon('Database',17)}<div><b>${online?'Local database':'Storage unavailable'}</b><small>${online?'Private to this computer':'Launch with Node.js'}</small></div></div></div>
  </aside>
- <div class="working">
- <header class="top row"><div class="row"> <button id="openSidebar" class="hamb" aria-controls="side" aria-expanded="false" aria-label="Menu" onclick="toggleSide(true)">${icon('Menu')}</button><span class="crumb">Export desk ${icon('ChevronRight',15)}</span> <b>${pageTitle}</b></div>
+ <div class="working" data-page="${page}">
+ <header class="top row"><div class="row"> <button id="openSidebar" class="hamb" aria-controls="side" aria-expanded="false" aria-label="Menu" onclick="toggleSide(true)">${icon('Menu')}</button><a href="#overview" class="crumb">My workspace ${icon('ChevronRight',15)}</a> <b>${pageTitle}</b></div>
  <div class="row">${langPicker()}${page==='workspace'?btn('Guide','guide()','text','BookOpen'):''}${btn('New bill','restart(false)','dark small','Plus')}</div></header>
- ${content}</div></div>`;
+ ${content}${exportHelpLauncher()}</div></div>`;
 }
 function toggleSide(open){
  const side=$('side');
@@ -63,14 +62,15 @@ function dashboard(page){
  const count=items.filter(({data})=>statusFor(data)[1]==='amber').length;
  const stats=[['Files','Invoices',items.length],['Wallet','Invoice value',usd(items.reduce((a,x)=>a+x.data.docs[0].value,0))],['TriangleAlert','Needs attention',count],['FileText','Drafts',items.filter(x=>statusFor(x.data)[0]==='Draft prepared').length]];
  shell(page,`<main id="main" class="wrap desk board">
- <div class="row dashTitle"><div><h1>${overview?'Exporter overview':'Invoices'}</h1><p>${overview?'Plan an order, prepare buyer questions and reuse reviewed records.':'Manage saved invoices, document checks and financing quotes.'}</p></div></div>
- ${overview?`<div class="toolLinks">
-   <a href="#simulator">${icon('Calculator',23)}<b>Export deal simulator</b><span>Compare deposits, cash and profit.</span></a>
-   <a href="#negotiation">${icon('FilePenLine',23)}<b>Buyer negotiation copilot</b><span>Draft questions for your buyer.</span></a>
-   <a href="#passport">${icon('ShieldCheck',23)}<b>Trade passport</b><span>Reuse checked records with consent.</span></a>
- </div><div class="stats">${stats.map(([ic,t,v])=>`<div><span>${icon(ic,18)}${t}</span><b>${v}</b></div>`).join('')}</div>
- <section class="banner"><div class="eyebrow">Trade finance</div><h2>How much cash will your invoice release?</h2>
- ${btn('Compare quotes',s?.docs[0]?'go(2)':'startComparison()','mint small','Scale')}</section>`:''}
+ ${overview?`<header class="deskCover">
+   <div class="tradeLabel">My workspace</div>
+   <h1>Exporter overview</h1>
+   <p>Compare the cash you could receive today against the cost of financing your invoice.</p>
+   <a class="mint" href="#providers">Compare financing routes ${icon('ArrowRight',17)}</a>
+ </header>
+ ${tradeShortcuts()}
+ <div class="stats">${stats.map(([ic,t,v])=>`<div><span>${icon(ic,18)}${t}</span><b>${v}</b></div>`).join('')}</div>`:
+ `<div class="dashTitle"><h1>Invoices</h1><p>Open a saved bill to check shipment documents, compare offers or prepare an application.</p></div>`}
  <section class="panel queue"><div class="row"><h2>${overview?'Recent invoices':'All invoices'}</h2>
  <label class="find">${icon('Search',17)}<input type="search" placeholder="Search invoices or buyers" aria-label="Search invoices" oninput="filterCases(this.value)"></label></div>
  <div class="scrolltable"><table><thead><tr><th>Invoice</th><th>Buyer</th><th>Value</th><th>Terms</th><th>Status</th><th>Actions</th></tr></thead><tbody>
@@ -89,8 +89,20 @@ function filterCases(query){
  $('nothing').hidden=rows.some(row=>!row.hidden)
 }
 function providerDirectory(){
- return `<main id="main" class="wrap desk board"><h1>Financing routes & public rules</h1><p class="intro">Use these questions to prepare an enquiry. Regulated institutions determine final eligibility, pricing and onboarding.</p>
- <div class="directory">${Object.entries(routes).map(([k,r])=>`<section class="panel"><div class="row"><span class="routeicon">${icon(r.icon,25)}</span>${tag(r.type,'blue')}</div><h2>${r.label}</h2><p>${r.ask}</p>
- <div class="row">${btn(s?.docs[0]?'Check current bill':'Start a bill',s?.docs[0]?'go(1)' :'restart(false)','text','FileSearch')}${r.link?link('Source',r.link):''}</div></section>`).join('')}</div>
- ${note('Independent reference directory','No commercial partnership is implied. Confirm eligibility, recourse, documentation and pricing directly with each institution.')}</main>`;
+ const hasBill=!!s?.docs[0];
+ return `<main id="main" class="wrap desk board financeDesk">
+  <header class="row dashTitle"><div><h1>Financing <em>routes</em></h1>
+    <p>Compare upfront cash, fees and final payment on the same invoice.</p></div>
+    ${hasBill?btn('Compare current bill','go(2)','light small','Scale'):'<a href="#invoices" class="text">Saved invoices '+icon('ArrowUpRight',16)+'</a>'}
+  </header>
+  ${routeExample()}
+  <section class="providerList">
+    <div class="row"><h2>Questions for providers</h2>
+      ${btn(hasBill?'Check current bill':'Start a bill',hasBill?'go(1)':'restart(false)','text','FileSearch')}</div>
+    ${Object.values(routes).map(r=>`<article>
+      <span class="routeicon">${icon(r.icon,22)}</span><div><h3>${r.label}</h3><small>${r.type}</small></div>
+      <p>${r.ask}</p>${r.link?link('Source',r.link):''}</article>`).join('')}
+    <p class="muted">Independent directory. Confirm eligibility and pricing with each provider. TradePassport has no commercial affiliation with these institutions.</p>
+  </section>
+ </main>`;
 }
