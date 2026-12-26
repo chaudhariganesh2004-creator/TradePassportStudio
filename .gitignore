@@ -1,0 +1,9 @@
+data/
+dist/
+node_modules/
+taste-26/
+.taste-skill/
+.backup-pre-redesign/
+.vercel/
+*.log
+.DS_Store

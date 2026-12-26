@@ -1,0 +1,147 @@
+/* Exporter home */
+.exportHero {
+  display:grid;
+  grid-template-columns:minmax(0,1.13fr) minmax(0,1fr);
+  gap:5%;
+  align-items:center;
+  padding-block:clamp(44px,5.4vw,86px);
+}
+.exporting .exportLead h1 {
+  font:400 clamp(52px,5.9vw,83px)/1.015 Georgia,"Times New Roman",serif;
+  letter-spacing:-.056em;
+}
+.exportLead em {color:var(--pine)}
+.exportLead>p {
+  font-size:clamp(17px,1.32vw,19px);
+  color:var(--dim);
+  max-width:49ch;
+  margin:22px 0 30px;
+}
+.buyerField {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:9px 9px 9px 19px;
+  border-radius:22px;
+  border:1px solid #c0cec4;
+  background:linear-gradient(white,#fdfefc);
+  box-shadow:inset 0 1px white,0 2px 3px #214e3815,0 10px 23px #214e380d;
+}
+.buyerField:focus-within {outline:3px solid #39826e55}
+.buyerField>svg {color:var(--pine)}
+.buyerField label {flex:1;min-width:0;font-size:14px;font-weight:600}
+.exporting .buyerField input {
+  display:block;
+  border:none;
+  outline:none;
+  box-shadow:none;
+  min-height:25px;
+  background:none;
+  margin:0;
+  padding:0;
+  width:100%;
+  font-size:16px;
+  font-weight:400;
+}
+.exporting .buyerField button {padding-inline:18px;min-height:54px}
+.exportLinks {display:flex;align-items:center;flex-wrap:wrap;column-gap:5px;margin-top:10px;font-size:15px;color:var(--dim)}
+.exporting #main :is(.exportLinks,.exportFlow,.exportQuestions) :is(a,button) {
+  color:var(--pine);
+  font-weight:640;
+  padding:0;
+  gap:6px;
+  font-size:15px;
+}
+.exporting #main :is(a,button:not(.sourceAction)):hover {text-decoration:underline;text-underline-offset:4px}
+.exporting :is(.sourceAction,.sitehead a.solid):is(:hover,:active),
+.exporting .sourceAction:hover svg:last-child {transform:none!important;translate:none}
+.buyerSample {
+  position:relative;
+  isolation:isolate;
+  border-radius:26px;
+  overflow:hidden;
+  background:#13443e;
+  padding:clamp(16px,2vw,28px);
+  display:flex;
+  align-items:end;
+  min-height:clamp(420px,35vw,495px);
+}
+.buyerSample img {position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;object-position:65% 50%}
+.reportPreview {
+  width:100%;
+  padding:19px 23px 6px;
+  background:linear-gradient(115deg,#fffffff5,#f6fbf5e3);
+  border:1px solid #ffffffba;
+  border-radius:17px;
+  box-shadow:0 4px 23px #001a2040;
+  backdrop-filter:blur(16px);
+}
+.reportPreview>span {font-size:12px;font-weight:650;letter-spacing:.07em;text-transform:uppercase;color:var(--pine)}
+.exporting .reportPreview h2 {font-size:clamp(20px,1.7vw,25px);margin-top:5px;line-height:1.16}
+.reportPreview dl {display:flex;justify-content:space-between;gap:8px;margin:19px 0 0;padding-bottom:14px;border-bottom:1px solid #bdcfc7}
+.reportPreview dt {font-size:13px;color:var(--dim);line-height:1.3}
+.reportPreview dd {font-size:19px;letter-spacing:-.03em;font-weight:620;margin:4px 0 0}
+.reportPreview a {font-weight:620;font-size:14px;color:var(--pine)}
+.exportFlow,.exportQuestions {padding-block:44px 54px;border-top:1px solid var(--rule)}
+.exporting :is(.exportFlow,.exportQuestions) h2 {font-size:clamp(28px,2.5vw,38px);margin-bottom:32px}
+.tradeTasks {display:grid;grid-template-columns:repeat(3,1fr)}
+.tradeTasks article {display:flex;align-items:start;flex-direction:column;padding-right:clamp(18px,3.3vw,45px)}
+.tradeTasks article+article {padding-left:clamp(18px,3.3vw,45px);border-left:1px solid var(--rule)}
+.tradeTasks article:last-child {padding-right:0}
+.tradeTasks article>svg {color:var(--pine)}
+.tradeTasks h3 {margin:18px 0 10px;line-height:1.24}
+.tradeTasks article p {color:var(--dim);margin-bottom:9px;flex:1}
+.exportQuestions {padding-bottom:90px}
+.exportQuestions summary {display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:580;list-style:none;padding:18px 0}
+.exportQuestions details {border-bottom:1px solid var(--rule)}
+.exportQuestions details[open] summary svg {transform:rotate(45deg)}
+.exportQuestions details p {margin-bottom:12px;max-width:80ch}
+@media(max-width:1050px) {
+  .exportHero {grid-template-columns:1.12fr 1fr;gap:3.5%}
+  .buyerField {padding-left:12px;gap:7px}
+  .exporting .buyerField button {padding-inline:12px;font-size:14px}
+  .reportPreview {padding-inline:16px}
+  .buyerField>svg {display:none}
+  .reportPreview dl {display:grid;grid-template-columns:repeat(3,1fr)}
+  .reportPreview dt {min-height:34px}
+}
+@media(max-width:880px) {
+  .exportHero {grid-template-columns:100%;gap:26px}
+  .exportLead {max-width:620px}
+  .buyerField>svg {display:block}
+  .buyerSample {min-height:355px}
+  .reportPreview {max-width:450px}
+  .reportPreview dt {min-height:auto}
+  .tradeTasks {display:block}
+  .tradeTasks article,.tradeTasks article+article {padding:20px 0 9px;border:0}
+  .tradeTasks article+article {border-top:1px solid var(--rule)}
+  .tradeTasks h3 {margin:10px 0}
+  .tradeTasks article p {margin-bottom:0}
+  .exporting .exportFlow h2 {margin-bottom:6px}
+}
+@media(max-width:540px) {
+  .exportHero {padding-block:36px}
+  .exporting .exportLead h1 {font-size:clamp(39px,12vw,58px)}
+  .exportLead>p {margin:16px 0 19px;font-size:16px}
+  .buyerField {display:grid;grid-template-columns:auto 1fr;gap:10px;padding:11px}
+  .exporting .buyerField button {grid-column:1/-1;min-height:46px;font-size:16px}
+  .exporting #main .exportLinks,.exporting #main .exportLinks button {font-size:14px}
+  .buyerSample {padding:12px;min-height:350px;border-radius:20px}
+  .reportPreview {padding:13px 14px 4px}
+  .reportPreview dl {gap:5px;margin-top:14px}
+  .reportPreview dd {font-size:16px}
+  .reportPreview dt {font-size:12px;min-height:32px}
+  .exporting .reportPreview h2 {font-size:19px}
+  .exportFlow,.exportQuestions {padding-block:32px}
+  .exporting .sitefoot {padding-bottom:90px}
+}
+
+@media(max-width:350px) {
+  .exporting .sitehead>.bound {width:95%;gap:2px}
+  .exporting .sitehead .brand {font-size:15px}
+  .exporting #myDesk {font-size:12px;padding-inline:8px}
+  .exporting .sitehead .navToggle {width:36px;padding:4px}
+  .exporting .buyerField input {font-size:16px}
+  .exporting .buyerField>svg {display:none}
+  .exporting .buyerField label {grid-column:1/-1}
+}

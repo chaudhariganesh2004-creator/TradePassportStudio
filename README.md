@@ -1,0 +1,55 @@
+# TradePassport Studio
+
+A local Node.js and SQLite portal for Indian exporters and international importers.
+
+## Launch on Windows
+
+1. Extract all files from the ZIP. Keep the folders together.
+2. Double-click **Install-GIFT.cmd** to copy the project into your Desktop folder under Project → GIFT Young Builder and launch it. Existing project files are never replaced. No administrator permission is requested.
+3. For subsequent launches, double-click **Start.cmd** in the installed folder. You can also run Start.cmd directly from the extracted project if you prefer to leave the Desktop untouched.
+4. Leave the terminal open. The launcher opens http://127.0.0.1:4388/ in your default browser. Press Ctrl+C in the terminal to stop the server.
+
+Use Node.js 22.13 or later with built-in SQLite support. No npm install, keys, subscriptions or internet access are required. External reference links need a connection. Opening web/index.html directly cannot start the API.
+
+## Design files
+
+See [the editable Figma screens](https://www.figma.com/design/dFqQXoDrBti7fqIRGpm5ww/TradePassport?node-id=1-2) for the original design study, mobile view and exporter service dialog. The new importer catalogue is in web/sourcing.js and web/sourcing.css. The full working pages are in web/. See DESIGN.md for the colour, type, layout and motion decisions.
+
+## Using the portal
+
+- **Home** lets you check a company or search by product. Select Global importer to open the product catalogue.
+- **For exporters** lets visitors preview a fictional report for free. Enter an overseas buyer’s legal name and select **Check importer** to see the ₹499 report, ₹999 assisted order and ₹5,999 six-month buyer discovery options. Continue to a local draft or change the service without losing the buyer’s name.
+- **For importers** opens a dedicated sourcing catalogue. Choose a sample product or enter a product and optional destination. Filter examples by order quantity and maximum lead time. Select quality checks to include in a local sourcing brief. Other products open a custom brief.
+- **Trade finance** includes a gross advance estimator, a provider directory and an invoice workspace. Add a USD invoice, compare shipment fields, check provider requirements, then compare two to twenty written quotes. Select a quote to review and prepare an application draft.
+- **My requests** lists service requests and application drafts in this browser. You can review, download or delete each draft. No payment or application is transmitted.
+- **My workspace** holds saved invoice cases. Use New bill and Add invoice to try the sample PDF. Upload labelled text PDFs or TXT up to 5 MB. Extraction covers the first three PDF pages. Enter scanned or complex records manually. Use consistent units and review the extracted values.
+
+## Try an export deal in My workspace
+
+1. Open **Deal simulator**. The editable example compares a $14,000 order with and without a deposit. Under the example terms, a 20% deposit reduces the potential advance to $8,960, below the assumed $10,000 minimum. Change the minimum to see how the cash comparison changes.
+2. Choose **Discuss B**. The negotiation tool turns outstanding checks into questions. Check a completed item to remove its question. Review the message before copying or downloading it. **Start invoice review** carries the proposed unpaid balance and payment period into an editable form. Confirm them against the actual invoice.
+3. Open **Trade passport** to save a self-reviewed exporter profile. For a user-entered bill, complete the document, transport, buyer, acknowledgement and prior financing checks to unlock reuse of the shipment summary. Select profile and shipment details separately on each application.
+
+The simulator and negotiation worksheet reset on reload. The exporter profile and saved drafts stay in this browser. Removing the profile leaves earlier drafts intact. Delete those separately in **My requests**. Use fictional or redacted examples.
+
+## Scope and privacy
+
+This is a single-user prototype. Service and application drafts use local browser storage on the current origin. Original uploaded documents stay in browser memory. Confirmed fields, including buyer name, are saved only on request to unencrypted data/tradepassport.sqlite in the current project. Other local users or applications may have access. Use fictional or redacted inputs. Each installation has a separate database. The installer and release omit personal data.
+
+The prototype has no live banking connections, independent buyer verification, automated underwriting, sanction checks or external submissions. All example companies and quotes are fictional. The comparison models factoring advances and is separate from provider screening. A provider must confirm product fit, amounts, recourse and final terms.
+
+## Development
+
+Run commands from the project root.
+
+- npm start launches the local service at http://127.0.0.1:4387/
+- npm run dev restarts Node on server changes. Reload the browser to see web changes.
+- npm test runs the Node tests for finance, case validation, API, persistence and installer behavior.
+- npm run build checks the scripts and assembles the app under dist.
+- Open /tests/checks.html on the running service to run the browser PDF, text and finance checks.
+
+The Windows launcher uses 4388 so a development instance on 4387 can remain open independently. If a port is busy, stop the other server or set TP_PORT to a free local port.
+
+The server folder contains the HTTP app and database layer. The web folder contains browser components, financial formulas, PDF.js, the icon library, imagery and examples. The scripts folder contains the installer and build tools. See THIRD-PARTY.txt for licence details.
+
+Reference links are available in Financing routes. Check current requirements directly with Vayana TradeXchange, M1NXT, India Exim Finserve and the relevant bank. No affiliation is implied.

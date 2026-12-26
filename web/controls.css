@@ -1,0 +1,70 @@
+/* One light source, a soft inset lip and a short spring on release. */
+:root{--glass-spring:cubic-bezier(.25,1.62,.45,1)}
+body :is(button,a):is(.solid,.dark,.accent,.light,.mint,.sourceAction){
+  position:relative;isolation:isolate;overflow:hidden;justify-content:center;
+  --reflection:.15;
+  transition:transform .42s var(--glass-spring),filter .24s ease,box-shadow .26s ease;
+  box-shadow:inset 0 1px 1px #ffffff5c,inset 0 -2px 3px #09172724,0 1px 2px #0a22261c,0 4px 10px #0a222612;
+}
+body :is(button,a):is(.solid,.dark,.accent,.light,.mint,.sourceAction)::before{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;border-radius:inherit;
+  background:radial-gradient(95% 95% at 50% 0%,#ffffff30,transparent 62%),linear-gradient(180deg,#ffffff0a 43%,transparent 51%);
+}
+body :is(button,a):is(.solid,.dark,.accent,.light,.mint,.sourceAction)::after{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;border-radius:inherit;
+  background:radial-gradient(90px 55px at var(--gx,50%) var(--gy,40%),white,transparent);
+  opacity:0;transition:opacity .25s ease;transform:none;
+}
+body button.sourceAction,body.buying #serviceForm .dark{
+  background:linear-gradient(#106457,#04493f);border:1px solid #07483e;border-radius:15px;
+  color:white;font-size:16px;padding:13px 23px;min-height:50px;white-space:nowrap;
+}
+body .light{--reflection:.6;background:linear-gradient(#fff,#f1f5f8)}
+.portal .accent,.portal .accent:hover,#planPicker .dark{background:linear-gradient(#c04515,#a7350e)}
+.portal .sitefoot .brand:hover{color:var(--ink)}
+.portal .sitehead a.solid:hover,.portal a.solid:hover{color:white}
+.buying .sitehead a.solid:hover{color:var(--pine)}
+.portal .look>div:focus-within{outline:3px solid #ee9166;outline-offset:4px}
+.portal .sitehead .solid,.portal .look .accent,.portal .solid,body button.dark{min-height:44px}
+.portal .look .accent{min-height:49px}
+.portal .look input{min-width:0}
+.portal .look button{flex:none}
+.portal .planChoice{transition:border-color .18s,background .18s,box-shadow .2s}
+.portal .planChoice:has(:checked){background:linear-gradient(#fff,#fff7f2);border-color:#bd451b}
+.portal .planChoice:focus-within{outline:2px solid var(--orange);outline-offset:3px}
+.portal #dialogTitle{min-width:0;overflow-wrap:anywhere}
+.portal .contexts button{transition:color .22s,transform .36s var(--glass-spring)}
+.portal .contexts button:active{transform:scale(.95)}
+.portal .contexts::before{transition:transform .48s var(--glass-spring)}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  body :is(button,a):is(.solid,.dark,.accent,.light,.mint,.sourceAction):not(:disabled):hover{
+    transform:translateY(-2px) scale(1.022);filter:saturate(1.06);
+    box-shadow:inset 0 1px 1px #ffffff75,inset 0 -2px 3px #09172726,0 2px 3px #0a22261c,0 8px 19px #0a222620;
+  }
+  body :is(button,a):is(.solid,.dark,.accent,.light,.mint,.sourceAction):not(:disabled):hover::after{opacity:var(--reflection)}
+  :is(.sourceAction,.solid,.dark,.accent,.briefLink) svg:last-child{transition:translate .42s var(--glass-spring)}
+  :is(.sourceAction,.solid,.dark,.accent,.briefLink):hover svg:last-child{translate:2px 0}
+}
+@media(prefers-reduced-motion:no-preference){
+  body :is(button,a):is(.solid,.dark,.accent,.light,.mint,.sourceAction):not(:disabled):is(:active,:hover:active){
+    transform:translateY(1px) scale(.966);transition:transform .085s ease-out;box-shadow:inset 0 2px 5px #0a222634,0 1px 2px #0a222617
+  }
+  .buyIntro,.catalog,.buyingResults{animation:arrive .44s var(--ease-out) backwards}
+  .catalog{animation-delay:75ms}
+  .sampleProduct:active{transform:scale(.982)}
+}
+@media(max-width:990px) and (min-width:768px){
+  .crossing .look>div>svg,.crossing .look button svg{display:none}
+  .crossing .look>div{padding:7px 7px 7px 12px;gap:6px}
+  .portal .crossing .look .accent{padding-inline:11px;font-size:14px}
+  .portal .crossing .look input{font-size:14px}
+}
+@media(max-width:767px){
+  .portal .look>div:focus-within{outline:none}
+  .portal .look input:focus{outline:3px solid #ee9166;outline-offset:2px}
+  .portal .sitehead>.bound{gap:5px}
+}
+@media(prefers-reduced-motion:reduce){
+  body :is(button,a):is(.solid,.dark,.accent,.light,.mint,.sourceAction),.portal .sampleProduct :is(.glassArrow,.sampleImage),.portal .contexts button{transform:none!important;transition:none!important}
+  body :is(.solid,.dark,.accent,.light,.mint,.sourceAction)::after{display:none}
+}

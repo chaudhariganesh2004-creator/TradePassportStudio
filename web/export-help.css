@@ -1,0 +1,66 @@
+.askExport {
+  position:fixed;
+  z-index:24;
+  bottom:max(20px,env(safe-area-inset-bottom));
+  right:clamp(16px,2vw,32px);
+  min-height:48px;
+  border-radius:28px;
+  background:linear-gradient(#136356,#07483f);
+  border:1px solid #07473e;
+  color:white;
+  box-shadow:inset 0 1px 1px #ffffff50,0 5px 18px #012c2433;
+  padding:11px 18px;
+  font-size:14px;
+}
+.askExport:hover {background:#063e36}
+.portal:has(.askExport) .sitefoot {padding-bottom:90px}
+#tradeChat {
+  position:fixed;
+  inset:auto max(12px,2vw) max(12px,2vh) auto;
+  margin:0;
+  padding:0;
+  background:#f6f8f4;
+  color:#183b34;
+  width:min(420px,100% - 24px);
+  max-width:100%;
+  height:min(625px,100dvh - 36px);
+  max-height:100dvh;
+  border:1px solid #d7e2dc;
+  border-radius:22px;
+  overflow:hidden;
+  font:15px/1.5 "Instrument Sans","Segoe UI",sans-serif;
+  animation:none;
+}
+#tradeChat[open] {display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+#tradeChat::backdrop {background:#041e2338;backdrop-filter:none}
+#tradeChat header {display:flex;align-items:center;gap:4px;padding:16px 12px 16px 21px;background:#074f46;color:white}
+#tradeChat header div {margin-right:auto}
+#tradeChat h2 {color:white;letter-spacing:-.025em;font-size:20px;font-weight:620;margin:0}
+#tradeChat small {display:block;margin-top:4px;color:inherit;font-size:12px}
+#tradeChat button {padding:8px 11px;min-height:40px;font-size:14px;border-radius:14px}
+#tradeChat header button {color:white}
+#tradeChat header button:hover {background:#ffffff1c}
+#chatLog {padding:17px;overflow-y:auto;overflow-wrap:anywhere;overscroll-behavior:contain}
+#chatLog p {font:inherit;line-height:1.5;color:inherit}
+#chatLog .chatUser {width:fit-content;background:#0b574b;color:white;padding:10px 14px;border-radius:16px 16px 4px 16px;margin:14px 0 12px auto;max-width:92%}
+.chatReply {padding:14px 16px;background:white;border:1px solid #dbe4de;border-radius:16px 16px 16px 4px}
+#chatLog .chatTask,#chatLog a.out {display:flex;align-items:center;width:fit-content;color:#096054;gap:6px;text-decoration:none;font-weight:620;padding:2px 0;min-height:34px;margin-top:5px;text-align:left}
+#chatLog a.out {font-size:13px;text-decoration:underline;text-underline-offset:3px}
+.chatPrompts {display:flex;gap:7px;align-items:start;flex-direction:column;margin:12px 0 0}
+#chatLog .chatPrompts button {text-align:left;background:#fff;border:1px solid #b9d3c7;color:#10594b}
+#chatLog .chatPrompts button:hover {background:#e1eee7}
+#chatLog .chatTask:hover {text-decoration:underline}
+#chatForm {padding:13px 16px 15px;background:white;border-top:1px solid #dbe4de}
+#chatForm>div {display:flex;gap:5px;border-radius:17px;padding:4px;background:#fff;border:1px solid #b9c9c0}
+#chatForm>div:focus-within {outline:2px solid #378473}
+#chatForm #chatQuestion {padding:7px 9px;border:0;box-shadow:none;outline:none;min-width:0;flex:1;background:transparent;color:#183b34;font-size:16px;margin:0}
+#chatForm button {background:#074f46;color:#fff}
+#chatForm small {color:#52685d;text-align:center;margin-top:9px}
+@media(max-width:680px){
+  .askExport {width:50px;height:50px;padding:0;bottom:13px;right:13px}
+  .askExport span {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  #tradeChat {bottom:8px;right:8px;width:calc(100% - 16px);height:min(640px,100dvh - 16px)}
+  #tradeChat header {padding:12px}
+  #chatLog {padding:12px}
+  #chatForm small {font-size:11px}
+}

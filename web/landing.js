@@ -1,0 +1,222 @@
+'use strict';
+const publicPages={
+  home:'Trade intelligence & export finance readiness',exporters:'For exporters',importers:'For importers',
+  finance:'Trade finance',about:'About us',report:'Company report',results:'Supplier search',requests:'My requests'
+};
+const queries={exporters:'',importers:''};
+let audience='exporters',docCorrected=false;
+let revealObserver;
+
+function siteHeader(key){
+  const links=['exporters','importers','finance','about'];
+  return `<header class="sitehead" id="siteHead"><div class="bound">
+    ${brand}
+    <nav id="siteLinks" aria-label="Main">${links.map(k=>`<a href="#${k}" ${(key===k||key==='results'&&k==='importers')?'aria-current="page"':''}>${publicPages[k]}</a>`).join('')}</nav>
+    <a class="solid" id="myDesk" href="#${audience==='importers'?'requests':'overview'}">${audience==='importers'?'My requests':'My workspace'} ${icon('ArrowUpRight',17)}</a>
+    <button class="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="siteLinks" onclick="this.setAttribute('aria-expanded',$('siteLinks').classList.toggle('visible'))">${icon('Menu',24)}</button>
+  </div></header>`;
+}
+window.addEventListener('scroll',()=>{
+  $('siteHead')?.classList?.toggle('scrolled',(window.scrollY||0)>16);
+},{passive:true});
+
+function siteScreen(key){
+  if(['home','exporters','report','finance'].includes(key))audience='exporters';
+  if(['importers','results'].includes(key))audience='importers';
+  document.title=publicPages[key]+' | TradePassport';
+  const exporterHome = key === 'home' || key === 'exporters';
+  document.body.className = exporterHome ? 'portal buying exporting' : ['importers','results'].includes(key) ? 'portal buying' : 'portal';
+  const pages={home,exporters:home,importers:importerPage,finance:financePage,about:aboutPage,
+    report:companyReport,results:supplierResults,requests:requestList};
+  $('root').innerHTML=siteHeader(exporterHome ? 'exporters' : key)+`<main id="main">${pages[key]()}</main>
+    <footer class="bound sitefoot">${brand}<a href="#about">About us</a><a href="#requests">My requests</a>
+    ${audience==='importers'?'<a href="#importers">Supplier search</a>':`<a href="#overview">Invoice workspace ${icon('ArrowUpRight',16)}</a>`}</footer>
+    ${audience==='exporters' ? exportHelpLauncher() : ''}`;
+  $('siteHead')?.classList?.toggle('scrolled',(window.scrollY||0)>16);
+  revealObserver?.disconnect();
+  if(!exporterHome && 'IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    revealObserver=new IntersectionObserver(entries=>{
+      for(const entry of entries){
+        if(!entry.isIntersecting)continue;
+        entry.target.classList.add('arriving');
+        revealObserver.unobserve(entry.target);
+      }
+    },{threshold:.06});
+    document.querySelectorAll('#main > section').forEach(section=>revealObserver.observe(section));
+  }
+}
+
+function searchTrade(ev){
+  ev.preventDefault();
+  const val=$('lookup').value.trim();
+  if(!val){
+    const err=$('searchErr');
+    if(err){err.textContent=audience==='exporters'?'Enter the buyer’s legal company name first.':'Enter a product category you want to source from India.';err.hidden=false;}
+    $('lookup').focus();
+    return;
+  }
+  if(audience==='exporters'){
+    queries.exporters=val;
+    chooseService(val);
+  }else{
+    rememberCountry();
+    lookupProduct(val);
+  }
+}
+function lookupProduct(product){
+  setProduct(product);
+  navigate('results');
+}
+function switchAudience(role){
+  if(role!==audience)navigate(role);
+}
+
+function searchFocus(role){
+  switchAudience(role);
+  window.scrollTo({top:0,behavior:'smooth'});
+  setTimeout(()=>$('lookup')?.focus(),300);
+}
+
+function toggleDocLab(){docCorrected=!docCorrected;$('documents').outerHTML=documentSection()}
+function documentSection(){
+  const rows=docCorrected
+    ?[['Commercial invoice','Net 90 days · 2,000 m','Matched','good'],['Purchase order (CT-116-A)','Net 90 days (amended)','Matched','good'],['Packing list (PL-39-R)','2,000 m verified','Matched','good'],['Shipping bill & Courier AWB','USD 4,000 · AWB-DXB-7741','Ready','good']]
+    :[['Commercial invoice','Net 90 days · 2,000 m','Baseline','blue'],['Purchase order (CT-116)','Net 60 days (vs 90 d)','Term mismatch','amber'],['Packing list (PL-39)','1,900 m (vs 2,000 m)','Qty mismatch','amber'],['Shipping bill & Courier AWB','USD 4,000 · AWB-DXB-7741','Consistent','good']];
+  return `<section id="documents" class="bound sec"><div class="split">
+    <div><h2>Catch a mismatch before filing.</h2>
+    <p>Compare your Commercial Invoice against the Purchase Order, Packing List, Shipping Bill and Transport Evidence (AWB / BoL). Identify discrepancies before a bank or factor rejects the application.</p>
+    <div class="actions">${btn(docCorrected?'Show detected mismatches':'Preview after correction','toggleDocLab()','light small','RefreshCcw')}${btn('Open document check','financeStep(0)','solid','FileCheck2')}</div></div>
+    <div class="docLab"><div class="row"><b>Shipment ST-2048 · Document Check</b>${tag(docCorrected?'0 mismatches':'2 mismatches flagged',docCorrected?'good':'amber')}</div>
+    <div class="spaced">${rows.map(([doc,val,st,kind])=>`<div class="docRow"><b>${doc}</b><span>${val}</span><span>${docCorrected?'Authorised record confirmed':(kind==='amber'?'Obtain written amendment':'Checked')}</span>${tag(st,kind)}</div>`).join('')}</div></div>
+  </div></section>`;
+}
+
+function answers(){
+  const questions=[
+    ['How does overseas company research work?','You enter the importer’s legal name, registration country and optional website or licence number to prepare a structured verification request.'],
+    ['What information is required for an enquiry?','Start with the importer’s legal name for buyer intelligence, or your product specifications, MOQ and target delivery market for sourcing or buyer discovery.'],
+    ['How does supplier sourcing work?','Global importers can compare sample categories (Basmati rice, ceramic tiles, industrial pumps) by order size, lead time and inspection evidence, or request a tailored shortlist.'],
+    ['What does the sample report represent?','Harbourline Distribution Ltd is an illustrative fictional report demonstrating the format. User-entered companies never receive fabricated financial data or scores.'],
+    ['How does invoice finance comparison work?','Enter your invoice and two written bank or factor quotes to compare net spendable cash after packing-credit deductions, upfront fees and effective APR.'],
+    ['Where do my uploaded documents and drafts go?','Uploaded PDF/TXT files are parsed locally in your browser. Saved cases store confirmed fields on this computer in SQLite; buyer names stay masked until you consent.'],
+    ['What are the current platform capabilities?','This local workspace provides cross-document checking, $10,000 ITFS gap diagnostics, quote comparisons and draft exports. Live bank APIs and payments are offline.'],
+    ['Who makes the actual financing decision?','Your chosen AD bank, factor or regulated GIFT IFSC institution independently handles KYC, buyer underwriting, FEMA reporting and disbursement.']
+  ];
+  return `<section class="band"><div class="bound story" id="faq"><div><h2>Clear answers before you start.</h2>
+    <p>TradePassport prepares decisions and files locally without automated submissions or hidden charges.</p>
+    <div class="actions">${btn(audience==='importers'?'Return to supplier search':'Return to importer check',"searchFocus(audience)",'solid','ArrowUpRight')}</div></div>
+    <div>${questions.map(([q,a])=>`<details><summary>${q} ${icon('Plus',18)}</summary><p>${a}</p></details>`).join('')}</div></div></section>`;
+}
+
+function home(){
+  return `<section id="home" class="bound exportHero">
+    <div class="exportLead">
+      <h1>Know your buyer<br><em>before you ship.</em></h1>
+      <p>TradePassport helps Indian exporters check a buyer’s payment history, spot errors in shipping documents and compare invoice financing offers.</p>
+      <form novalidate onsubmit="searchTrade(event)">
+        <div class="buyerField">
+          ${icon('Search',21)}
+          <label for="lookup">Overseas buyer
+            <input id="lookup" maxlength="120" value="${e(queries.exporters)}"
+              placeholder="Enter the legal company name" aria-describedby="searchErr"
+              oninput="queries.exporters=this.value;$('searchErr').hidden=true">
+          </label>
+          <button type="submit" class="sourceAction">Check importer ${icon('ArrowRight',17)}</button>
+        </div>
+        <p id="searchErr" role="alert" hidden></p>
+      </form>
+      <div class="exportLinks">Still looking for customers?
+        <button type="button" onclick="openDiscoveryIntake()">Find new buyers ${icon('ArrowUpRight',15)}</button>
+      </div>
+    </div>
+    <aside class="buyerSample" aria-label="Fictional sample buyer report">
+      <img src="assets/export/port-view.jpg" alt="Container ship alongside cranes at a cargo terminal" fetchpriority="high">
+      <div class="reportPreview">
+        <span>Fictional buyer report</span>
+        <h2>Harbourline Distribution Ltd</h2>
+        <dl>
+          <div><dt>Agreed terms</dt><dd>45 days</dd></div>
+          <div><dt>Average payment</dt><dd>52 days</dd></div>
+          <div><dt>Disputed invoices</dt><dd>1</dd></div>
+        </dl>
+        <a href="#report">View sample report ${icon('ArrowUpRight',16)}</a>
+      </div>
+    </aside>
+  </section>
+  <section class="bound exportFlow" id="journey">
+    <h2 id="why">From first enquiry to payment</h2>
+    <div class="tradeTasks">
+      <article id="discovery">
+        ${icon('FileSearch',26)}
+        <h3>Agree on payment terms</h3>
+        <p>Review the buyer’s identity, trade references and any disputes. Get help following up on missing records and negotiating the order.</p>
+        <button onclick="chooseService(queries.exporters,1)">Get export assistance ${icon('ArrowRight',16)}</button>
+      </article>
+      <article id="documents">
+        ${icon('Files',26)}
+        <h3>Check shipment records</h3>
+        <p>Does the order say 60 days while the invoice says 90? Compare terms, quantities and buyer names across the shipment file.</p>
+        <button onclick="financeStep(0)">Check documents ${icon('ArrowRight',16)}</button>
+      </article>
+      <article id="estimator">
+        ${icon('Landmark',26)}
+        <h3>Compare cash after fees</h3>
+        <p>Compare bank and factoring quotes after fees and packing credit repayment. Prepare an application draft for your chosen provider.</p>
+        <a href="#finance">Explore invoice finance ${icon('ArrowRight',16)}</a>
+      </article>
+    </div>
+  </section>
+  <section id="faq" class="bound exportQuestions">
+    <h2>Before you start</h2>
+    <details><summary>What happens when I enter a buyer’s name? ${icon('Plus',18)}</summary>
+      <p>Choose a report or personal assistance, then add the buyer’s country and any registration details. This prototype saves a request draft locally. The sample report uses fictional data. A real credit assessment requires independent research.</p></details>
+    <details><summary>How can I explore financing through GIFT City? ${icon('Plus',18)}</summary>
+      <p>Review the available financing routes and ask each provider about invoice size, buyer acceptance and charges. Compare written quotes in the workspace. Your chosen provider reviews the application and decides whether to fund it.</p>
+      <a href="#providers">Review providers ${icon('ArrowRight',16)}</a></details>
+    <details id="sourcing"><summary>Can overseas importers find Indian suppliers here? ${icon('Plus',18)}</summary>
+      <p>Importers can compare sample suppliers by product, minimum order, dispatch time and inspection evidence, or prepare a sourcing brief.</p>
+      <a href="#importers">Find Indian suppliers ${icon('ArrowRight',16)}</a></details>
+  </section>`;
+}
+function intro(label,title,copy){
+  return `<div class="pageIntro"><div class="kicker">${label}</div><h1>${title}</h1><p>${copy}</p></div>`;
+}
+function aboutPage(){
+  return `<section class="bound split sec"><div>
+    ${intro('About TradePassport','A trade desk for small businesses.','TradePassport brings buyer research, sourcing and export finance preparation into one workspace for Indian MSMEs and international buyers.')}
+    <p>Our role starts with the three commercial questions behind an order: who is the legal buyer, what evidence supports the shipment, and how much cash will the invoice release after deductions?</p>
+    <div class="actions"><a class="solid" href="#exporters">Check an importer</a><a class="text" href="#importers">Source from India</a></div></div>
+    <picture><source srcset="assets/port.webp" type="image/webp"><img src="assets/port.png" loading="lazy" alt="Containers awaiting shipment at an export terminal"></picture></section>
+    <section class="band"><div class="bound story"><h2>How we support each stage</h2><div>
+    <p><strong>Before the sale.</strong> Prepare a buyer verification brief or define sourcing specifications and quality checks before agreeing to payment terms.</p>
+    <p><strong>While preparing shipment.</strong> Reconcile Invoice, Purchase Order, Packing List, Shipping Bill and Transport AWB/BoL records so discrepancies are resolved early.</p>
+    <p><strong>After dispatch.</strong> Compare written AD bank and GIFT IFSC factoring quotes on net usable cash, then export a consent-first application pack.</p></div></div></section>
+    ${answers()}`;
+}
+function financeStep(target){
+  if(!s)return restart(false);
+  go(s.docs[0]?target:0);
+}
+function financePage(){
+  return `<section class="bound split sec"><div>${intro('Trade finance','Turn invoices into working capital.','Check shipment documents, diagnose provider minimums, compare factoring and bill discounting quotes, and prepare an application draft.')}
+  <div class="actions">${btn(s?'Continue invoice':'Start an application','financeStep(0)','solid','FilePlus2')}
+  <a class="text" href="#providers">Financing providers ${icon('ArrowUpRight',16)}</a></div></div>
+  <div>${calculatorLanding()}</div></section>
+  <section class="band"><div class="bound calloutRow"><div><h2>Compare cash after deductions</h2><p>Review fees, interest and packing credit deductions across written quotes from banks and factors.</p></div>
+  ${s?.docs[0]?btn('Compare quotes','go(2)','solid','Scale'):btn('Compare sample quotes','startComparison()','solid','Scale')}</div></section>
+  ${documentSection()}${answers()}`;
+}
+function startComparison(){
+  switchBill(()=>{
+    s=seed(true);
+    meta={};
+    s.docs[1].days=s.docs[0].days;
+    s.docs[2].qty=s.docs[0].qty;
+    step=2;
+    meta.snapshot=snapshot();
+    navigate('workspace');
+  })
+}
+function guide(){
+  modal('Invoice workspace',`<p>Enter your USD invoice and review the fields against the purchase order, packing list and shipping bill. Record the transport reference and confirm any prior assignment.</p><p>Select a route and compare written quotes for the same invoice. Review the cash available today, then prepare an application draft to share with your chosen provider.</p>`);
+}

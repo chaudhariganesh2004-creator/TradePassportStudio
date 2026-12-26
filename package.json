@@ -1,0 +1,15 @@
+{
+  "name": "tradepassport-studio",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Trade partner research, sourcing and export finance workspace",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start": "node server/start.js",
+    "dev": "node --watch server/start.js",
+    "test": "node --test tests/*.test.js",
+    "build": "node scripts/build.js"
+  }
+}

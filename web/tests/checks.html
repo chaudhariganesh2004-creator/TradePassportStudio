@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>TradePassport local checks</title>
+<style>body{font:17px/1.65 system-ui,sans-serif;color:#09263e;margin:5% auto;padding:1rem;max-width:850px}li{color:#006552;margin:.45em}.fail{color:#a3311a}</style>
+<h1>TradePassport local checks</h1><p id="status">Running checks…</p><ol id="results"></ol>
+<script src="../finance.js"></script>
+<script src="../assets/pdf-reader.js"></script>
+<script>
+const pdfSample='JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSAvUmVzb3VyY2VzIDw8IC9Gb250IDw8IC9GMSA0IDAgUiA+PiA+PiAvQ29udGVudHMgNSAwIFIgPj4KZW5kb2JqCjQgMCBvYmoKPDwgL1R5cGUgL0ZvbnQgL1N1YnR5cGUgL1R5cGUxIC9CYXNlRm9udCAvSGVsdmV0aWNhID4+CmVuZG9iago1IDAgb2JqCjw8IC9MZW5ndGggMTkzID4+CnN0cmVhbQpCVCAvRjEgMTQgVGYgNDUgNzEwIFRkIDI0IFRMCihJbnZvaWNlIG51bWJlcjogU1QtMjA0OCkgVGogVCoKKEJ1eWVyOiBDcmVlayBQYWNpZmljIFRyYWRpbmcgTExDKSBUaiBUKgooVG90YWw6IFVTRCA0MDAwKSBUaiBUKgooUXVhbnRpdHk6IDIwMDAgdW5pdHMpIFRqIFQqCihQYXltZW50IHRlcm1zOiBOZXQgOTAgZGF5cykgVGogVCoKRVQKZW5kc3RyZWFtCmVuZG9iagp4cmVmCjAgNgowMDAwMDAwMDAwIDY1NTM1IGYgCjAwMDAwMDAwMDkgMDAwMDAgbiAKMDAwMDAwMDA1OCAwMDAwMCBuIAowMDAwMDAwMTE1IDAwMDAwIG4gCjAwMDAwMDAyNDEgMDAwMDAgbiAKMDAwMDAwMDMxMSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9Sb290IDEgMCBSIC9TaXplIDYgPj4Kc3RhcnR4cmVmCjU1NAolJUVPRgo=';
+(async()=>{
+const f=Finance;
+const results=document.getElementById('results');
+function test(label,ok){
+ const line=document.createElement('li');
+ line.textContent=(ok?'Pass · ':'Fail · ')+label;
+ if(!ok)line.className='fail';
+ results.append(line)
+}
+const d=f.example();
+test('Two document mismatches in the initial case',f.issues(d).length===2);
+d[1].days=90;d[2].qty=2000;
+test('No conflicts after both corrections',f.issues(d).length===0);
+const data={value:4000,fx:85,credit:25000,need:250000,days:90};
+const q=[{id:0,pct:80,rate:8,fee:1000,basis:360},{id:1,pct:90,rate:9,fee:2000,basis:360}];
+const run=()=>q.map(o=>f.quote(data,o));
+const [a,b]=run();
+test('Usable proceeds, interest, fees and later balance',a.cash===246000&&a.later===62560&&a.cost===6440&&b.cash===279000&&b.later===27115&&b.cost===8885);
+test('Both estimates reconcile with invoice value',run().every(o=>o.cash+o.later+o.cost+data.credit===o.face));
+test('Higher advance needed when target is 250,000',f.pick(run())===1);
+data.need=240000;
+test('Cheaper offer selected when target is 240,000',f.pick(run())===0);
+data.need=300000;
+test('No qualifying offer when both miss the target',f.pick(run())===null);
+test('Minimum financed at an 80% advance',!f.vtx(4000,80).passes&&f.vtx(12500,80).passes&&f.vtx(4000,80).required===12500);
+const sample=['Invoice number: ST-2048','Buyer: Creek Pacific Trading LLC','Total: USD 4000','Quantity: 2000 units','Payment terms: Net 90 days'].join('\n');
+const match=x=>Object.keys(x).length===5&&Object.keys(x).every(k=>d[0][k]===x[k]);
+test('Five fields extracted from TXT',match(f.extract(sample,0)));
+test('Mixed currency requires a manual check',f.extract(sample+'\nINR 340000',0).value==='');
+try{
+ const fixture=new Blob([Uint8Array.from(atob(pdfSample),x=>x.charCodeAt(0))],{type:'application/pdf'});
+ const raw=await readPDF(fixture);
+ const got=f.extract(raw,0);
+ test('Five fields extracted from the bundled fictional PDF',match(got));
+ if(!match(got))results.append(JSON.stringify(got))
+}catch(e){test('PDF reader · '+e.message,false)}
+const n=results.querySelectorAll('.fail').length;
+document.getElementById('status').textContent=n?n+' checks failed':'All '+results.children.length+' checks passed';
+})();
+</script>
+</html>

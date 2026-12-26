@@ -1,0 +1,295 @@
+'use strict';
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const vm=require('node:vm');
+
+// Exercise the real page templates and submit handlers with in-memory browser state.
+function portal(){
+  const read=file=>fs.readFileSync(path.join(__dirname,'../web',file),'utf8');
+  const nodes=new Map(),storage=new Map();
+  function element(id){
+    if(!nodes.has(id))nodes.set(id,{
+      innerHTML:'',open:false,showModal(){this.open=true},close(){this.open=false},
+      addEventListener(){},focus(){},scrollIntoView(){},querySelector:()=>({focus(){}}),
+      elements:{plan:{value:'0'}}
+    });
+    return nodes.get(id);
+  }
+  let hash='';
+  const context=vm.createContext({
+    document:{querySelector:element,getElementById:element,body:{}},
+    window:{addEventListener(){}},location:{
+      get hash(){return hash},
+      set hash(value){hash=value && !value.startsWith('#')?'#'+value:value},
+      protocol:'file:'
+    },scrollTo(){},
+    localStorage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)},
+    FormData:class extends Map{
+      constructor(form){super(form?.entriesForTest ?? [['subject','Blue & Co'],['country','Italy'],['details','New order']])}
+    },
+    clearTimeout,setTimeout(){},crypto,structuredClone,console
+  });
+  const run=script=>vm.runInContext(script,context);
+  for(const [,file] of read('index.html').matchAll(/<script src="([^"]+)"/g)){
+    if(file!=='assets/pdf-reader.js')run(read(file));
+  }
+  return {run,element,location:context.location,dialog:element('dialog'),root:element('root')};
+}
+
+test('Public routes have no price list, missing icons or broken inline handlers',()=>{
+  const {run,location,root}=portal();
+  for(const key of [...run('Object.keys(publicPages)'),'pricing','overview','providers','invoices']){
+    location.hash='#'+key;
+    run('render()');
+    assert.doesNotMatch(root.innerHTML,/undefined|₹499|₹999|₹5,999|#pricing/,key);
+    for(const [,script] of root.innerHTML.matchAll(/on\w+="([^"]+)"/g)){
+      new vm.Script('(function(){'+script+'})');
+    }
+  }
+});
+
+test('Exporter home shows a static sample and keeps the buyer form and assistant available',()=>{
+  const {run,root}=portal();
+  for (const key of ['home','exporters']) {
+    run("siteScreen('"+key+"')");
+    assert.doesNotMatch(root.innerHTML,/trade-photo-orbit|exportStage/);
+    assert.match(root.innerHTML,/Fictional buyer report/);
+    assert.match(root.innerHTML,/port-view\.jpg/);
+    assert.match(root.innerHTML,/openExportHelp\(\)/);
+    assert.match(root.innerHTML,/searchTrade\(event\)/);
+  }
+});
+
+test('Export help covers user questions, follows context and declines unsupported lookups',()=>{
+  const {run}=portal();
+  const answer=run('exportGuide.answer');
+  for(const [question,topic] of [
+    ['Do I need an IEC?', 'iec'],
+    ['What documents do I need for my first export?', 'documents'],
+    ['My invoice and PO differ', 'mismatch'],
+    ['How do I find new buyers?', 'discover'],
+    ['My buyer has not paid', 'late'],
+    ['How do I get a buyer report?', 'service'],
+    ['What is in a buyer report?', 'buyer'],
+    ['Should I allow 60 or 90 days?', 'terms'],
+    ['What is the difference between factoring and discounting?', 'factoring'],
+    ['Does the buyer need to accept my invoice?', 'acceptance'],
+    ['How do I check a foreign buyer?', 'buyer'],
+    ['Can I apply for factoring?', 'apply'],
+    ['What is the exchange rate today?', 'policy'],
+    ['Tell me about cricket', 'other']
+  ]) {
+    const result=answer(question);
+    assert.equal(result.topic,topic,question);
+    for(const next of result.next||[])assert.notEqual(answer(next,topic).topic,'other',next);
+  }
+  assert.equal(answer('How much?', 'buyer').topic,'service');
+  assert.equal(answer('How much?', 'factoring').topic,'cash');
+  assert.equal(answer('How much cash will I get?', 'buyer').topic,'cash');
+});
+
+test('Importer check opens pricing, preserves edits on return and saves local drafts',()=>{
+  const {run,element,dialog}=portal();
+  run("siteScreen('exporters')");
+  element('lookup').value='Blue & Co';
+  for(let index=0;index<3;index++){
+    assert.equal(dialog.open,false);
+    run('searchTrade({preventDefault(){}})');
+    assert.equal(dialog.open,true);
+    assert.match(dialog.innerHTML,/Blue &amp; Co/);
+    for(const price of ['₹499','₹999','₹5,999'])assert(dialog.innerHTML.includes(price));
+    element('planPicker').elements.plan.value=String(index);
+    const submitPlan=()=>element('planPicker').onsubmit({preventDefault(){}});
+    submitPlan();
+    assert.match(dialog.innerHTML,index===2?/Target market/:/Blue &amp; Co/);
+    element('backToPlans').onclick();
+    submitPlan();
+    assert.match(dialog.innerHTML,/New order/);
+    element('serviceForm').onsubmit({preventDefault(){},target:{}});
+    assert.equal(run('drafts().length'),index+1);
+    assert.equal(run('drafts()[0].name'),run('plans['+index+'][0]'));
+  }
+});
+
+test('Importers can compare suppliers or prepare a custom sourcing quote',()=>{
+  const {run,element,dialog,location,root}=portal();
+  run("siteScreen('importers')");
+  element('lookup').value='Pumps';
+  run('searchTrade({preventDefault(){}})');
+  assert.equal(location.hash,'#results');
+  assert.equal(dialog.open,false);
+  run("siteScreen('results')");
+  assert.match(root.innerHTML,/Flow curve/);
+  run('serviceRequest(3)');
+  assert.match(dialog.innerHTML,/Fee by quotation/);
+  assert.match(dialog.innerHTML,/Pumps/);
+  assert.doesNotMatch(dialog.innerHTML,/₹/);
+  run("closeModal();queries.importers='Custom product';siteScreen('results')");
+  assert.match(root.innerHTML,/custom shortlist/);
+});
+
+test('The importer route has its own product catalogue and no exporter workflow',()=>{
+  const {run,root}=portal();
+  run("siteScreen('importers')");
+  assert.match(root.innerHTML,/Source from/);
+  assert.match(root.innerHTML,/Deliver to/);
+  assert.equal(root.innerHTML.match(/class="sampleProduct"/g).length,3);
+  assert.doesNotMatch(root.innerHTML,/ship\.webp|Check importer|invoice financing|planPicker/i);
+  run("siteScreen('home')");
+  assert.match(root.innerHTML,/Check importer/);
+  assert.doesNotMatch(root.innerHTML,/sampleProduct/);
+});
+
+test('Filter by order size and lead time, including the boundary and zero matches',()=>{
+  const {run}=portal();
+  run("setProduct('Basmati rice');purchase.quantity='8';purchase.days='21'");
+  assert.equal(run("matchingSuppliers(purchase.category,0).length"),1);
+  assert.equal(run("matchingSuppliers(purchase.category,0)[0][0]"),'Karnal Grain Works');
+  run("purchase.days='20'");
+  assert.equal(run("matchingSuppliers(purchase.category,0).length"),0);
+  run("purchase.quantity='';purchase.days=''");
+  assert.equal(run("matchingSuppliers(purchase.category,1)[0][3]"),16);
+  assert.equal(run("matchingSuppliers(purchase.category,2)[0][2]"),'5 tonnes');
+});
+
+test('Only visible quality checks and the requested quantity go into a local sourcing brief',()=>{
+  const {run,element,dialog}=portal();
+  run("siteScreen('importers')");
+  element('lookup').value='Pumps';
+  element('destination').value='Netherlands';
+  run("searchTrade({preventDefault(){}});siteScreen('results');toggleEvidence(0,true);toggleEvidence(1,true)");
+  run("purchase.quantity='32';purchase.days='33';sourceBrief()");
+  assert.match(dialog.innerHTML,/Netherlands/);
+  assert.match(dialog.innerHTML,/32 units/);
+  assert.match(dialog.innerHTML,/33 days/);
+  assert.match(dialog.innerHTML,/Pressure test record/);
+  assert.doesNotMatch(dialog.innerHTML,/Flow curve|Amaravati|Kaveri/);
+  run("setProduct('Ceramic tiles')");
+  assert.equal(run("purchase.selected.size"),0);
+  assert.equal(run("purchase.quantity+purchase.days"),'');
+});
+
+test('Custom product and destination text stays escaped',()=>{
+  const {run,root,element}=portal();
+  run("siteScreen('importers')");
+  element('lookup').value='<blue & yellow>';
+  element('destination').value='A "port"';
+  run("searchTrade({preventDefault(){}});siteScreen('results')");
+  assert.match(root.innerHTML,/&lt;blue &amp; yellow&gt;/);
+  assert.match(root.innerHTML,/A &quot;port&quot;/);
+  assert.doesNotMatch(root.innerHTML,/<blue & yellow>/);
+});
+
+test('Deal simulator reconciles profit, deposit and conditional funding',()=>{
+  const {run}=portal();
+  const a=run("modelDeal(dealDefaults,'A')");
+  assert.equal(a.advance,11200);
+  assert.equal(a.cash,11100);
+  assert.equal(a.charges,268);
+  assert.equal(a.profit,2732);
+  const b=run("modelDeal(dealDefaults,'B')");
+  assert.equal(b.upfront,2800);
+  assert.equal(b.advance,8960);
+  assert.equal(b.minimumGap,1040);
+  assert.equal(b.cash,2800);
+  assert.equal(b.charges,0);
+  assert.equal(b.later,11200);
+  assert.equal(run("modelDeal({...dealDefaults,minimum:8960},'B').financed"),true);
+  const paid=run("modelDeal({...dealDefaults,depositB:100,minimum:0,credit:800},'B')");
+  assert.equal(paid.unpaid,0);
+  assert.equal(paid.cash,13200);
+  assert.equal(paid.charges,0);
+  for(const pct of [0,10,20,45,99,100]){
+    const result=run("modelDeal({...dealDefaults,minimum:0,credit:600,depositB:"+pct+"},'B')");
+    assert.equal(Math.round((result.cash+result.later+result.charges+600)*100),1400000);
+  }
+});
+
+test('Proposal questions use the selected option, hide costs and react to evidence',()=>{
+  const {run,root}=portal();
+  run("dealDraft.buyer='<Untrusted>';negotiateDeal('B');render()");
+  assert.match(root.innerHTML,/&lt;Untrusted&gt;/);
+  assert.doesNotMatch(root.innerHTML,/<Untrusted>/);
+  const letter=run("discussionMessage(discussion)");
+  assert.match(letter,/20% deposit/);
+  assert.match(letter,/45-day/);
+  assert.match(letter,/supplier references/);
+  assert.doesNotMatch(letter,/11,000|7,200|profit|shortfall|10,000/);
+  run('discussion.checks.references=true');
+  assert.doesNotMatch(run("discussionMessage(discussion)"),/supplier references/);
+  run("dealDraft.buyer='Another buyer';dealDraft.daysB=30");
+  const updated=run('discussionMessage(currentDiscussion())');
+  assert.match(updated,/Dear Another buyer/);
+  assert.match(updated,/30-day/);
+  assert.match(updated,/supplier references/);
+  run("s=seed(true);negotiateBill()");
+  assert.match(run('discussionMessage(discussion)'),/60 days/);
+  assert.match(run('discussionMessage(discussion)'),/1900/);
+});
+
+test('Passport reuse is opt-in and refuses samples, missing evidence, conflicts and prior claims',()=>{
+  const {run}=portal();
+  run(`s=seed(true);
+    s.docs[1].days=s.docs[0].days;s.docs[2].qty=s.docs[0].qty;
+    s.assigned="no";s.ack=true;
+    s.buyerChecks={registry:true,nameMatch:true,activityMatch:true};
+  `);
+  assert.equal(run('canReuseShipment(s)'),false);
+  run('s.demo=false');
+  assert.equal(run('canReuseShipment(s)'),true);
+  assert.equal(run('passportLines(new Map(),{iec:"EXAMPLE"},s).length'),0);
+  const lines=run('passportLines(new Map([["reuseProfile",1],["reuseShipment",1]]),{iec:"EXAMPLE"},s).join(" ")');
+  assert.match(lines,/EXAMPLE/);
+  assert.match(lines,/AWB-DXB-7741/);
+  assert.doesNotMatch(lines,/Creek Pacific/);
+  for(const change of ['s.assigned="yes"','s.buyerChecks.registry=false','s.docs[2].qty=15','s.transport.ref=""','s.ack=false','s.docs[1]=null']){
+    const state=run('structuredClone(s)');
+    run(change);
+    assert.equal(run('canReuseShipment(s)'),false);
+    run('s='+JSON.stringify(state));
+  }
+});
+
+test('Finance drafts use only the exporter and shipment details selected for this request',()=>{
+  const {run,element}=portal();
+  run(`s=seed(true);s.demo=false;s.consent=true;s.include=false;
+    s.docs[1].days=s.docs[0].days;s.docs[2].qty=s.docs[0].qty;
+    s.assigned="no";s.ack=true;
+    s.buyerChecks={registry:true,nameMatch:true,activityMatch:true};
+    localStorage.setItem(profileKey,JSON.stringify({business:"Test Company",email:"test@example.org",iec:"EXAMPLE",evidence:"Test",reviewed:"2026-12-26"}));
+  `);
+  const form=element('applyForm');
+  for(const profile of [true,false])for(const shipment of [true,false]){
+    const fields=form.elements={business:{value:'Manual'},contact:{value:'manual@example.org'},reuseProfile:{},product:{}};
+    run('applyForFinance()');
+    fields.reuseProfile.checked=true;
+    fields.reuseProfile.onchange();
+    if(!profile){
+      fields.reuseProfile.checked=false;
+      fields.reuseProfile.onchange();
+    }
+    form.entriesForTest=[['business',fields.business.value],['contact',fields.contact.value],['product','Factoring'],['institution','Example']];
+    if(profile)form.entriesForTest.push(['reuseProfile','on']);
+    if(shipment)form.entriesForTest.push(['reuseShipment','on']);
+    form.onsubmit({preventDefault(){}});
+    const draft=run('drafts()[0].lines.join(" ")');
+    assert.ok(draft.includes(profile?'Test Company':'Manual'));
+    assert.equal(draft.includes('EXAMPLE'),profile);
+    assert.equal(draft.includes('AWB-DXB-7741'),shipment);
+    assert.doesNotMatch(draft,/Creek Pacific/);
+  }
+});
+
+test('Planning screens render and their controls compile',()=>{
+  const {run,location,root}=portal();
+  for(const page of ['simulator','negotiation','passport']){
+    location.hash='#'+page;
+    run('render()');
+    assert.doesNotMatch(root.innerHTML,/undefined|NaN/);
+    for(const [,handler] of root.innerHTML.matchAll(/on\w+="([^"]+)"/g)){
+      new vm.Script('(function(){'+handler+'})');
+    }
+  }
+});

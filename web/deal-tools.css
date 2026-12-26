@@ -1,0 +1,88 @@
+/* Exporter planning and document reuse */
+.toolLinks,.dealLayout,.passportLayout{display:grid;gap:20px;align-items:start}
+.toolLinks{grid-template-columns:repeat(3,minmax(0,1fr));margin:24px 0;align-items:stretch}
+.toolLinks a{display:grid;gap:5px;align-content:start;border:1px solid #cbdcdb;border-radius:15px;background:linear-gradient(116deg,#fff,#eef6f3);padding:20px;box-shadow:0 3px 5px #0c253508}
+.toolLinks a:hover{border-color:var(--teal)}
+.toolLinks svg{color:var(--teal);margin-bottom:10px}
+.toolLinks b{font-size:18px;letter-spacing:-.025em}
+.toolLinks span{font-size:14px;color:var(--slate)}
+.dealLayout{grid-template-columns:minmax(330px,.88fr) minmax(410px,1.25fr)}
+.passportLayout{grid-template-columns:1fr 1.14fr}
+.toolTitle{margin:5px 0 24px;flex-wrap:wrap}
+.toolTitle p{margin-top:7px;max-width:75ch}
+.tools .dealInputs>label,.tools h3{margin-top:18px}
+.tools .dealInputs .formgrid,.termInputs{margin-top:12px;gap:12px}
+.dealInputs .formgrid label{display:flex;flex-direction:column;justify-content:flex-end}
+.tools .dealInputs label,.termInputs b{font-size:13px}
+.termInputs{display:grid;grid-template-columns:20px 1fr 1fr;align-items:center;gap:6px 12px}
+.tools .termInputs label{font-size:0}
+.termInputs input[type=number]{margin:0}
+.dealInputs input:invalid{border-color:#b4542d!important}
+.tools .dealInputs h3{border-top:1px solid var(--mist);padding-top:16px}
+.tools .muted{margin-top:15px}
+.dealFinding,.passportIdentity{
+  border-radius:16px;color:white;padding:23px 25px;overflow-wrap:anywhere;
+  background:radial-gradient(ellipse at 100% 0,#136b62 0,transparent 75%),linear-gradient(145deg,#092331,#0a3b40)
+}
+.dealFinding>span,.passportIdentity .row>span{color:#b5e9dc;letter-spacing:.095em;text-transform:uppercase;font-size:12px;font-weight:620}
+.studio .desk .dealFinding h2,.studio .desk .passportIdentity h2{font-size:clamp(23px,2vw,31px);line-height:1.15;letter-spacing:-.035em;margin:9px 0;color:white}
+.studio .dealFinding p,.studio .passportIdentity p{color:#e2f1ee;margin:10px 0 0;line-height:1.5}
+.studio .outcome{margin-top:16px;padding:8px 20px}
+.outcome table{table-layout:fixed}
+.outcome th,.outcome td{text-align:right;white-space:normal;padding:10px 5px;border-top:0;font-size:14px;line-height:1.36;overflow-wrap:anywhere}
+.outcome th:first-child{text-align:left;width:39%}
+.outcome thead th{background:white;color:var(--ink);font-size:15px}
+.outcome th small{display:block;font-size:12px;font-weight:460;color:var(--slate);margin-top:4px}
+.outcome tbody th{background:transparent;font-weight:510}
+.outcome tbody td{font-weight:610}
+.outcome .focusCash,.outcome .focusCash th{background:#e8f5f1;color:#075a4b;font-weight:650}
+.gapWarning{color:#974621}
+.planChoices{display:flex;gap:12px;justify-content:flex-end;margin-top:17px}
+.outcome summary{padding:16px 0;color:var(--teal);font-size:14px;font-weight:610}
+.outcome details p{font-size:14px!important;padding-bottom:10px}
+.dealLetter{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.58 "Instrument Sans",sans-serif;margin:18px 0 0;border-top:1px solid var(--mist);padding:18px 0 0}
+.dealLayout .row,.passportLayout .row,.passportSaved .row,.deskhead>.row{flex-wrap:wrap}
+.dealLayout>div,.passportLayout>section{min-width:0}
+.passportIdentity .pair{border-color:#ffffff30;color:white}
+.passportIdentity .pair span,.passportIdentity .pair b,.passportIdentity .text{color:white}
+.passportIdentity p{padding-bottom:14px}
+.passportIdentity .light{color:var(--ink)}
+.passportChecks{list-style:none;margin:14px 0;padding:0}
+.passportChecks li{display:flex;align-items:center;gap:10px;padding:6px 0;font-size:14px;color:var(--slate)}
+.passportChecks .done{color:var(--teal)}
+.passportSaved{margin-top:19px}
+.shipmentPick{margin-top:13px;border-top:1px solid var(--mist);padding-top:14px}
+.shipmentPick small,.reuseChoices small{display:block;font-size:13px;color:var(--slate)}
+.reuseChoices{margin:16px 0;border:1px solid #c6ded8;border-radius:12px;padding:0 15px 9px;background:#f5faf8;min-width:0}
+.reuseChoices legend{color:var(--teal);font-weight:630;font-size:14px}
+.reuseChoices .check{font-size:14px;overflow-wrap:anywhere}
+#applyForm>label{margin-bottom:10px}
+#applyForm input[readonly]{background:#eef4f0}
+@media(max-width:860px){
+ .dealLayout,.passportLayout{grid-template-columns:minmax(0,1fr)}
+ .toolLinks{gap:10px}
+ .toolLinks a{padding:15px}
+ .dealInputs .formgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:620px){
+ .toolLinks{grid-template-columns:1fr}
+ .toolLinks a{grid-template-columns:27px 1fr;align-items:center;gap:2px 10px}
+ .toolLinks svg{grid-row:span 2;margin:0}
+ .toolLinks b{font-size:16px}
+ .toolLinks span{font-size:13px}
+ .tools .panel,.tools .dealFinding,.passportIdentity{padding:17px}
+ .studio .outcome{padding:8px 10px}
+ .outcome td,.outcome th,.outcome thead th{font-size:13px;padding-inline:3px}
+ .outcome th:first-child{width:34%}
+ .planChoices{justify-content:space-between;gap:5px}
+ .planChoices button{padding-inline:10px;font-size:14px}
+ .studio .top:has(+.tools) .langpick{display:none}
+ .studio .top .row{min-width:0}
+ .studio .top .row b{font-size:13px}
+ .deskhead{flex-wrap:wrap}
+}
+@media(max-width:380px){
+ .studio .top .row:last-child button.dark{padding:7px;font-size:12px}
+ .tools .actions{gap:9px}
+ .tools .actions button{padding-inline:11px}
+}
