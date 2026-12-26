@@ -24,7 +24,7 @@
 
 /* Glossy Primary & Secondary Controls */
 .portal .solid{background:linear-gradient(180deg,var(--ocean-mid),var(--navy));color:var(--ice);padding:12px 21px;border:1px solid rgba(255,255,255,.14);border-radius:10px;font-size:15px;font-weight:590;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 4px 12px rgba(6,27,45,.15)}
-.portal .solid:hover{background:linear-gradient(180deg,var(--pine),var(--ocean));transform:translateY(-1px)}
+.portal .solid:hover{background:linear-gradient(180deg,var(--primary),var(--ocean));transform:translateY(-1px)}
 .portal .sitehead .solid{padding:10px 18px;border-radius:30px;background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
 .portal .sitehead .solid:hover{background:rgba(255,255,255,.2)}
 .portal .accent,#planPicker .dark{
@@ -32,7 +32,7 @@
   border-radius:10px;padding:12px 22px;font-size:15px;font-weight:600;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.36),0 6px 16px rgba(0,72,63,.28);
 }
-.portal .accent:hover,#planPicker .dark:hover{background:linear-gradient(180deg,var(--pine),var(--pine-dark));transform:translateY(-1px)}
+.portal .accent:hover,#planPicker .dark:hover{background:linear-gradient(180deg,var(--primary),var(--primary-dark));transform:translateY(-1px)}
 .portal :is(.solid,.accent,button):active{transform:translateY(1px) scale(.99)}
 
 /* Cinematic Hero & Sliding Role Rail */

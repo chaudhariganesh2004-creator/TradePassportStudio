@@ -22,9 +22,9 @@
 .tools .muted{margin-top:15px}
 .dealFinding,.passportIdentity{
   border-radius:16px;color:white;padding:23px 25px;overflow-wrap:anywhere;
-  background:radial-gradient(ellipse at 100% 0,#136b62 0,transparent 75%),linear-gradient(145deg,var(--navy),var(--pine-dark))
+  background:radial-gradient(ellipse at 100% 0,#365dbc 0,transparent 75%),linear-gradient(145deg,var(--navy),var(--primary-dark))
 }
-.dealFinding>span,.passportIdentity .row>span{color:#b5e9dc;letter-spacing:.095em;text-transform:uppercase;font-size:12px;font-weight:620}
+.dealFinding>span,.passportIdentity .row>span{color:#a5d7ff;letter-spacing:.095em;text-transform:uppercase;font-size:12px;font-weight:620}
 .studio .desk .dealFinding h2,.studio .desk .passportIdentity h2{font-size:clamp(23px,2vw,31px);line-height:1.15;letter-spacing:-.035em;margin:9px 0;color:white}
 .studio .dealFinding p,.studio .passportIdentity p{color:#e2f1ee;margin:10px 0 0;line-height:1.5}
 .studio .outcome{margin-top:16px;padding:8px 20px}
@@ -51,8 +51,8 @@
 .passportChecks li{display:flex;align-items:center;gap:10px;padding:6px 0;font-size:14px;color:var(--slate)}
 .passportChecks .done{color:var(--teal)}
 .passportRoles{display:inline-flex;gap:3px;padding:4px;background:#dfebe5;border-radius:12px;margin:0 0 20px}
-.passportRoles a{padding:10px 22px;font-size:15px;font-weight:600;border-radius:9px;color:var(--pine-dark)}
-.passportRoles a[aria-current]{background:var(--pine);color:white}
+.passportRoles a{padding:10px 22px;font-size:15px;font-weight:600;border-radius:9px;color:var(--primary-dark)}
+.passportRoles a[aria-current]{background:var(--primary);color:white}
 .passportId{display:inline-block;letter-spacing:.09em;color:#b4f7e3;margin:4px 0;font-size:16px}
 .passportNext{margin:18px 0 25px;gap:8px 26px}
 .passportLayout{align-items:stretch;grid-template-columns:repeat(2,minmax(0,1fr))}

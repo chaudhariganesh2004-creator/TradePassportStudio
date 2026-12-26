@@ -57,10 +57,14 @@ test('Exporter home shows a static sample and keeps the buyer form and assistant
     assert.doesNotMatch(root.innerHTML,/trade-photo-orbit|exportStage/);
     assert.match(root.innerHTML,/Fictional buyer report/);
     assert.match(root.innerHTML,/assets\/ship\.webp/);
-    assert.match(root.innerHTML,/assets\/ship\.png/);
+    assert.match(root.innerHTML,/assets\/export\/harbour-sunset\.png/);
     for(const route of ['simulator','negotiation','passport','importer-passport']){
       assert.ok(root.innerHTML.includes('href="#'+route+'"'));
     }
+    const launcher=run('exportHelpLauncher()');
+    assert.match(launcher,/aria-label="Ask about exports"/);
+    assert.match(launcher,/<svg /);
+    assert.equal(launcher.replace(/<[^>]+>/g,'').trim(),'');
     assert.match(root.innerHTML,/openExportHelp\(\)/);
     assert.match(root.innerHTML,/searchTrade\(event\)/);
   }
@@ -371,4 +375,27 @@ test('Service drafts reuse only the selected role and omit self check data',()=>
     assert.doesNotMatch(lines,/7321|10000|DEMO-123|Sample Trader|Sample licence/);
     assert.doesNotMatch(lines,index===3?/TP-EX-/:/TP-IM-/);
   }
+});
+
+test('Homepage preview reconciles the order and leaves edited simulator values alone',()=>{
+ const {run,root}=portal();
+ run("dealDraft.value=8200; siteScreen('home')");
+ assert.match(root.innerHTML,/20% deposit · 45 days/);
+ for(const side of ['A','B']){
+   const example=run(`exampleBreakdown('${side}')`);
+   const result=run(`modelDeal(dealDefaults,'${side}')`);
+   assert.equal(result.cash+result.later+result.charges,14000);
+   assert.ok(example.includes(run(`usd(${result.cash})`)));
+ }
+ assert.equal(run('dealDraft.value'),8200);
+});
+
+test('Workspace navigation exposes accessible controls and active routes',()=>{
+ const {run,root}=portal();
+ for(const key of ['overview','negotiation','passport','simulator','invoices','providers']){
+   run(`location.hash='${key}';render()`);
+   assert.match(root.innerHTML,/aria-label="Close menu"/);
+   assert.match(root.innerHTML,/aria-controls="side" aria-expanded="false"/);
+   assert.ok(root.innerHTML.includes(`aria-current="page" href="#${key}"`));
+ }
 });

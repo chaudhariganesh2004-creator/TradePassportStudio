@@ -20,17 +20,17 @@ body button.sourceAction,body.buying #serviceForm .dark{
   color:white;font-size:16px;padding:13px 23px;min-height:50px;white-space:nowrap;
 }
 body .light{--reflection:.6;background:linear-gradient(#fff,#f1f5f8)}
-.portal .accent,.portal .accent:hover,#planPicker .dark{background:linear-gradient(var(--accent-hi),var(--pine))}
+.portal .accent,.portal .accent:hover,#planPicker .dark{background:linear-gradient(var(--accent-hi),var(--primary))}
 .portal .sitefoot .brand:hover{color:var(--ink)}
 .portal .sitehead a.solid:hover,.portal a.solid:hover{color:white}
-.buying .sitehead a.solid:hover{color:var(--pine)}
-.portal .look>div:focus-within{outline:3px solid var(--pine);outline-offset:4px}
+.buying .sitehead a.solid:hover{color:var(--primary)}
+.portal .look>div:focus-within{outline:3px solid var(--primary);outline-offset:4px}
 .portal .sitehead .solid,.portal .look .accent,.portal .solid,body button.dark{min-height:44px}
 .portal .look .accent{min-height:49px}
 .portal .look input{min-width:0}
 .portal .look button{flex:none}
 .portal .planChoice{transition:border-color .18s,background .18s,box-shadow .2s}
-.portal .planChoice:has(:checked){background:linear-gradient(#fff,var(--teal-bg));border-color:var(--pine)}
+.portal .planChoice:has(:checked){background:linear-gradient(#fff,var(--teal-bg));border-color:var(--primary)}
 .portal .planChoice:focus-within{outline:2px solid var(--accent);outline-offset:3px}
 .portal #dialogTitle{min-width:0;overflow-wrap:anywhere}
 .portal .contexts button{transition:color .22s,transform .36s var(--glass-spring)}
@@ -61,7 +61,7 @@ body .light{--reflection:.6;background:linear-gradient(#fff,#f1f5f8)}
 }
 @media(max-width:767px){
   .portal .look>div:focus-within{outline:none}
-  .portal .look input:focus{outline:3px solid var(--pine);outline-offset:2px}
+  .portal .look input:focus{outline:3px solid var(--primary);outline-offset:2px}
   .portal .sitehead>.bound{gap:5px}
 }
 @media(prefers-reduced-motion:reduce){
@@ -71,22 +71,34 @@ body .light{--reflection:.6;background:linear-gradient(#fff,#f1f5f8)}
 
 /* Shared public pages, workspace and service forms */
 body.portal{background:var(--paper)}
-.portal .sitehead,.portal .sitehead.scrolled{background:#f8faf7f5;border-color:var(--mist);box-shadow:none;color:var(--ink)}
+.portal .sitehead,.portal .sitehead.scrolled{background:#fbfcfff5;border-color:var(--mist);box-shadow:none;color:var(--ink)}
 .portal .sitehead :is(.brand,.navToggle,nav a){color:var(--ink)}
-.portal .sitehead nav a:is(:hover,[aria-current]){color:var(--pine);text-decoration-color:var(--pine)}
+.portal .sitehead nav a:is(:hover,[aria-current]){color:var(--primary);text-decoration-color:var(--primary)}
 .portal .sitehead .solid,.portal .solid,.portal .accent,body button.dark,
 body button.sourceAction,#planPicker .dark,body.buying #serviceForm .dark,.banner .mint{
- background:var(--pine);border:1px solid var(--pine);color:white;border-radius:11px;box-shadow:0 2px 4px #073d3612
+ background:var(--primary);border:1px solid var(--primary);color:white;border-radius:11px;box-shadow:0 2px 4px #10244812
 }
 body #myDesk{border-radius:30px}
-body #myDesk:hover,.portal .solid:hover,body button.dark:enabled:hover,.portal button.sourceAction:hover{background:var(--pine-dark);color:white}
+body #myDesk:hover,.portal .solid:hover,body button.dark:enabled:hover,.portal button.sourceAction:hover{background:var(--primary-dark);color:white}
 body :is(button,a):is(.solid,.dark,.accent,.light,.mint,.sourceAction)::before{display:none}
-body :is(button,a):is(.solid,.dark,.accent,.light,.mint,.sourceAction):not(:disabled):hover{transform:none;box-shadow:0 2px 6px #073d3620}
+body :is(button,a):is(.solid,.dark,.accent,.light,.mint,.sourceAction):not(:disabled):hover{transform:none;box-shadow:0 2px 6px #10244820}
 body .light{background:white}
 body .brand svg{width:1.65em;height:1.65em}
-.logobox .brand svg{outline:1px solid #77c8b3;border-radius:9px}
+.logobox .brand svg{outline:1px solid #809fff;border-radius:9px}
 .portal .sitefoot{flex-wrap:wrap}
-.portal input[type=checkbox]{min-height:18px;accent-color:var(--pine)}
-.portal .planChoice:has(:checked){background:var(--teal-bg);border-color:var(--pine)}
+.portal input[type=checkbox]{min-height:18px;accent-color:var(--primary)}
+.portal .planChoice:has(:checked){background:var(--teal-bg);border-color:var(--primary)}
 @media(max-width:540px){.portal #myDesk{font-size:13px;padding:8px 12px;min-height:40px}}
 @media(max-width:375px){.portal #myDesk{padding-inline:9px}.portal #myDesk svg{display:none}}
+
+.portal #myDesk{background:var(--navy);border-color:var(--navy)}
+.portal .financeIntro{padding-block:clamp(34px,4vw,65px);gap:5%}
+.financeIntro .financePhoto{display:block;width:100%;aspect-ratio:2.55;object-fit:cover;margin-top:28px;border-radius:17px}
+.financeIntro .pageIntro h1{font:400 clamp(44px,4.9vw,74px)/1.01 Georgia,serif;letter-spacing:-.05em}
+.financeIntro .calculator .eyebrow{color:#ac421a}
+.financeIntro .calcbox input[type=range]{accent-color:#ffb266}
+.portal .financeIntro .calcbox button{background:#ffc081;color:var(--navy);border-color:transparent}
+.portal .financeIntro .calcbox button:hover{background:#ffd3a8}
+.buying .buyIntro{background:radial-gradient(ellipse at 50% 0,#e9eeff,transparent 70%)}
+.portal .sitefoot{gap:14px 24px}
+@media(max-width:940px){.portal .financeIntro{gap:32px}}

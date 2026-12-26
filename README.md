@@ -48,6 +48,10 @@ This is a single-user prototype. Service and application drafts use local browse
 
 The prototype has no live banking connections, independent buyer verification, automated underwriting, sanction checks or external submissions. All example companies and quotes are fictional. The comparison models factoring advances and is separate from provider screening. A provider must confirm product fit, amounts, recourse and final terms.
 
+## Interface
+
+Hover over the workspace navigation or focus a link with Tab to expand it. On a phone, use Menu and close with the X or Escape. The home page preview compares the simulator’s two default payment plans without changing your current inputs.
+
 ## Development
 
 Run commands from the project root.
@@ -55,7 +59,7 @@ Run commands from the project root.
 - npm start launches the local service at http://127.0.0.1:4387/
 - npm run dev restarts Node on server changes. Reload the browser to see web changes.
 - npm test runs the Node tests for finance, case validation, API, persistence and installer behavior.
-- npm run build checks the scripts and assembles the app under dist.
+- npm run build checks the portal scripts and assembles the app under dist.
 - Open /tests/checks.html on the running service to run the browser PDF, text and finance checks.
 
 The Windows launcher uses 4388 so a development instance on 4387 can remain open independently. If a port is busy, stop the other server or set TP_PORT to a free local port.

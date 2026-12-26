@@ -5,26 +5,52 @@ function shell(page,content){
  document.body.className='work studio';
  document.title=pageTitle+' | TradePassport';
  $('root').innerHTML=`<div class="layout">
- <aside id="side"><div class="logobox">${brand}${btn('','toggleSide()','sideclose','X')}</div>
+ <aside id="side" aria-label="Workspace navigation">
+ <div class="logobox">${brand}<button class="sideclose" aria-label="Close menu" onclick="toggleSide(false)">${icon('X',23)}</button></div>
  <div class="navsection">Workspace</div>
- ${nav.map(([key,ic,label])=>`<a class="navitem ${key===page?'current':''}" href="#${key}">${icon(ic)}${label}</a>`).join('')}
- ${s?`<a class="navitem ${page==='workspace'?'current':''}" href="#workspace">${icon('FolderOpen')}Current bill</a>`:''}
+ ${nav.map(([key,ic,label])=>`<a class="navitem ${key===page?'current':''}" ${key===page?'aria-current="page"':''} href="#${key}">${icon(ic)}<span>${label}</span></a>`).join('')}
+ ${s?`<a class="navitem ${page==='workspace'?'current':''}" href="#workspace">${icon('FolderOpen')}<span>Current bill</span></a>`:''}
  <div class="navsection">Trade services</div>
- <a class="navitem" href="#requests">${icon('ClipboardList')}My requests</a>
- <a class="navitem" href="#exporters">${icon('Globe2')}Buyer reports</a>
- <a class="navitem" href="#importers">${icon('Package')}Find suppliers</a>
- <button class="navitem" onclick="openExportHelp()" aria-haspopup="dialog">${icon('CircleHelp')}Ask about exports</button>
- <button class="navitem" onclick="glossary()">${icon('Languages')}Plain-terms guide</button>
- <div class="sidebottom"><a class="navitem" href="#home">${icon('ArrowUpRight')}Home</a>
+ <a class="navitem" href="#requests">${icon('ClipboardList')}<span>My requests</span></a>
+ <a class="navitem" href="#exporters">${icon('Globe2')}<span>Buyer reports</span></a>
+ <a class="navitem" href="#importers">${icon('Package')}<span>Find suppliers</span></a>
+ <button class="navitem" onclick="toggleSide(false);openExportHelp()" aria-haspopup="dialog">${icon('CircleHelp')}<span>Ask about exports</span></button>
+ <button class="navitem" onclick="toggleSide(false);glossary()">${icon('Languages')}<span>Plain-terms guide</span></button>
+ <div class="sidebottom"><a class="navitem" href="#home">${icon('ArrowUpRight')}<span>Home</span></a>
  <div class="local">${icon('Database',17)}<div><b>${online?'Local database':'Storage unavailable'}</b><small>${online?'Private to this computer':'Launch with Node.js'}</small></div></div></div>
  </aside>
- <button aria-label="Close menu" class="scrim" onclick="toggleSide()"></button>
  <div class="working">
- <header class="top row"><div class="row"> <button class="hamb" aria-label="Menu" onclick="toggleSide()">${icon('Menu')}</button><span class="crumb">Export desk ${icon('ChevronRight',15)}</span> <b>${pageTitle}</b></div>
+ <header class="top row"><div class="row"> <button id="openSidebar" class="hamb" aria-controls="side" aria-expanded="false" aria-label="Menu" onclick="toggleSide(true)">${icon('Menu')}</button><span class="crumb">Export desk ${icon('ChevronRight',15)}</span> <b>${pageTitle}</b></div>
  <div class="row">${langPicker()}${page==='workspace'?btn('Guide','guide()','text','BookOpen'):''}${btn('New bill','restart(false)','dark small','Plus')}</div></header>
  ${content}</div></div>`;
 }
-function toggleSide(){document.body.classList.toggle('sideOpen')}
+function toggleSide(open){
+ const side=$('side');
+ if(!side || (!open && !document.body.classList.contains('sideOpen')))return;
+ const trigger=$('openSidebar');
+ document.body.classList.toggle('sideOpen',open);
+ trigger.setAttribute('aria-expanded',String(open));
+ side.nextElementSibling.inert=open;
+ if(open)side.querySelector('.sideclose').focus({preventScroll:true});
+ else trigger.focus({preventScroll:true});
+}
+window.addEventListener('keydown',event=>{
+ if(!document.body.classList.contains('sideOpen'))return;
+ if(event.key==='Escape'){toggleSide(false);return}
+ if(event.key!=='Tab')return;
+ const links=$('side').querySelectorAll('a,button');
+ if(event.shiftKey && document.activeElement===links[0]){
+   event.preventDefault();links[links.length-1].focus();
+ }else if(!event.shiftKey && document.activeElement===links[links.length-1]){
+   event.preventDefault();links[0].focus();
+ }
+});
+window.addEventListener('click',event=>{
+ if(event.target.closest?.('#side a') && document.body.classList.contains('sideOpen'))toggleSide(false);
+});
+window.matchMedia?.('(min-width:768px)').addEventListener('change',event=>{
+ if(event.matches)toggleSide(false);
+});
 function statusFor(x){
  if(x.assigned==='yes')return ['Prior claim','amber'];
  if(Finance.issues(x.docs).length)return ['Review needed','amber'];

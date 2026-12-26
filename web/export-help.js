@@ -169,9 +169,13 @@ const exportGuide = (() => {
 })();
 
 function exportHelpLauncher() {
-  return `<button class="askExport" aria-haspopup="dialog" onclick="openExportHelp()">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 1-8 8H9l-6 3 1.7-6A8.5 8.5 0 1 1 20 11Z"/><path d="M8 9h8m-8 4h5"/></svg>
-    <span>Ask about exports</span>
+  return `<button type="button" class="askExport" aria-label="Ask about exports" aria-haspopup="dialog" aria-controls="tradeChat" onclick="openExportHelp()">
+    <svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true" fill="currentColor">
+      <path d="M18 5v5" stroke="currentColor" stroke-width="2.5"/>
+      <circle cx="18" cy="4.5" r="2.6" fill="#ffca78"/>
+      <path d="M12 9h12a8 8 0 0 1 8 8v5a8 8 0 0 1-8 8H14l-7 4 .8-5.2A8 8 0 0 1 4 22v-5a8 8 0 0 1 8-8Z"/>
+      <path d="M12.5 16v2.5m11-2.5v2.5M14 23q4 3.5 8 0" fill="none" stroke="var(--primary-dark)" stroke-width="2.6" stroke-linecap="round"/>
+    </svg>
   </button>`;
 }
 

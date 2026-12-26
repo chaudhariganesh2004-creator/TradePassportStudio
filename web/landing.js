@@ -108,20 +108,79 @@ function answers(){
     <div>${questions.map(([q,a])=>`<details><summary>${q} ${icon('Plus',18)}</summary><p>${a}</p></details>`).join('')}</div></div></section>`;
 }
 
+function toolArtwork(page){
+  const drawings={
+    simulator:`<g transform="rotate(-9 40 42)">
+      <rect x="12" y="10" width="53" height="65" rx="9" fill="#3466d9"/>
+      <rect x="16" y="6" width="53" height="65" rx="9" fill="#fff" stroke="#aec7ff"/>
+      <path stroke="#9cb8fe" stroke-width="4" stroke-linecap="round" d="M26 17h21"/>
+      <path d="M26 55V44m11 11V38m11 17V42m11 13V30" stroke="#4a77eb" stroke-width="6" stroke-linecap="round"/>
+      <path d="m25 36 12-9 11 4 15-12" stroke="#1a47af" stroke-width="2.6" fill="none"/>
+    </g><circle cx="65" cy="61" r="14" fill="#ffb54b" stroke="#fca137" stroke-width="2"/>
+    <path d="M70 56c-9-4-13 4-5 5s3 9-5 5m5-14v18" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/>`,
+    negotiation:`<g transform="rotate(8 43 42)"><path d="M36 19h34q10 0 10 11v20q0 10-10 10h-2l2 12-17-12H36q-11 0-11-10V30q0-11 11-11" fill="#cb5333"/>
+    <path d="M41 30h26M42 39h19" stroke="white" stroke-linecap="round" stroke-width="4"/></g>
+    <g transform="rotate(-9 34 49)"><path d="M17 30h31q10 0 10 10v16q0 10-10 10H29L13 76l2-10Q5 66 5 56V40Q5 30 17 30" fill="#fff" stroke="#f8bda0" stroke-width="1.5"/>
+    <path d="M20 48h.1m10.9 0h.1m11 0h.1" stroke="#ee7640" stroke-linecap="round" stroke-width="6"/></g>
+    <path d="M19 2q0 13 12 13-12 0-12 12 0-12-12-12 12 0 12-13" fill="#ef7624"/>`,
+    passport:`<g transform="rotate(10 42 42)">
+      <rect x="14" y="6" width="53" height="70" rx="8" fill="#0b594f"/>
+      <rect x="15" y="9" width="54" height="64" rx="7" fill="#fff"/>
+      <rect x="12" y="6" width="55" height="64" rx="7" fill="#087a72"/>
+      <path d="M19 7v62" stroke="#0a625c" stroke-width="2"/>
+      <g fill="none" stroke="#f8d68c" stroke-width="1.8"><circle cx="42" cy="35" r="14"/><ellipse cx="42" cy="35" rx="6" ry="14"/>
+      <path d="M28 35h28m-26-7h24M30 42h24M31 56h22"/></g>
+    </g><circle cx="64" cy="61" r="14" fill="#fff"/><path d="m57 61 5 5 9-11" stroke="#078070" stroke-linecap="round" stroke-linejoin="round" stroke-width="4" fill="none"/>`
+  };
+  return `<svg aria-hidden="true" viewBox="0 0 86 84" class="toolArt">${drawings[page]}</svg>`;
+}
+
 function tradeShortcuts(){
   const tools=[
-    ['simulator','Calculator','Export deal simulator','Compare terms, fees and profit.'],
-    ['negotiation','FilePenLine','Buyer negotiation copilot','Draft questions and buyer replies.'],
-    ['passport','ShieldCheck','Reusable trade passport','Create an ID and review payments.']
+    ['simulator','Export deal simulator','Compare terms, fees and profit.'],
+    ['negotiation','Buyer negotiation copilot','Draft questions and buyer replies.'],
+    ['passport','Reusable trade passport','Create an ID and review payments.']
   ];
-  return `<nav class="tradeShortcuts" aria-label="Trade tools">${tools.map(([page,ic,title,detail])=>`
-    <a href="#${page}"><span class="toolIcon">${icon(ic,24)}</span>
-      <span><strong>${title}</strong><small>${detail}</small></span>${icon('ArrowUpRight',19)}</a>`).join('')}</nav>`;
+  return `<nav class="tradeShortcuts" aria-label="Trade tools">${tools.map(([page,title,detail])=>`
+    <a href="#${page}">${toolArtwork(page)}
+      <span><strong>${title}</strong><small>${detail}</small></span>${icon('ArrowUpRight',18)}</a>`).join('')}</nav>`;
+}
+
+function exampleBreakdown(side){
+  const result=modelDeal(dealDefaults,side);
+  const {value,minimum,advance}=dealDefaults;
+  const portions=[['Cash at dispatch',result.cash],['Later payment',result.later],['Financing cost',result.charges]];
+  return `<div class="row"><span>Cash at dispatch</span><b>${usd(result.cash)}</b></div>
+    <div class="cashStrip" aria-hidden="true">${portions.map(([,v])=>`<i style="width:${100*v/value}%"></i>`).join('')}</div>
+    <div class="stripKey">${portions.map(([key,v])=>`<span>${key}<b>${usd(v)}</b></span>`).join('')}</div>
+    <p>${result.financed?
+      `The ${advance}% advance is ${usd(result.advance)}. A ${usd(dealDefaults.fee)} fee comes out at dispatch. Interest comes out of the final payment.`:
+      `The ${usd(result.upfront)} deposit leaves a potential advance of ${usd(result.advance)}, below the assumed ${usd(minimum)} minimum. Only the deposit is available at dispatch.`}</p>`;
+}
+function selectExample(button,side){
+  button.parentElement.querySelectorAll('button').forEach(el=>el.setAttribute('aria-pressed',String(el===button)));
+  $('cashExample').innerHTML=exampleBreakdown(side);
+}
+function dealExample(){
+  return `<section class="exampleBand"><div class="bound homeSplit">
+    <div><div class="kicker">Simulator preview</div><h2>What changes with a deposit?</h2>
+      <p>Try two payment plans for a fictional $14,000 order. The example assumes an 80% advance, a $10,000 minimum advance and 9% annual interest.</p>
+      <a class="text" href="#simulator">Adjust the assumptions ${icon('ArrowRight',16)}</a>
+    </div>
+    <div class="exampleWidget">
+      <div class="exampleOptions" role="group" aria-label="Sample payment terms">
+        <button aria-pressed="true" onclick="selectExample(this,'A')">No deposit · 60 days</button>
+        <button aria-pressed="false" onclick="selectExample(this,'B')">20% deposit · 45 days</button>
+      </div>
+      <div id="cashExample" aria-live="polite">${exampleBreakdown('A')}</div>
+    </div>
+  </div></section>`;
 }
 
 function home(){
   return `<section id="home" class="bound exportHero">
     <div class="exportLead">
+      <div class="tradeLabel">${icon('Globe2',17)} International trade desk</div>
       <h1>Know your buyer<br><em>before you ship.</em></h1>
       <p>Research overseas buyers, negotiate payment terms and compare financing for your next export order.</p>
       <form novalidate onsubmit="searchTrade(event)">
@@ -141,8 +200,8 @@ function home(){
       </div>
     </div>
     <aside class="buyerSample" aria-label="Fictional sample buyer report">
-      <img src="assets/ship.webp" alt="A loaded container ship crossing deep teal waters" fetchpriority="high"
-        onerror="this.onerror=null;this.src='assets/ship.png'">
+      <img src="assets/export/harbour-sunset.png" alt="A container ship leaving a busy port at sunset" fetchpriority="high"
+        onerror="this.onerror=null;this.src='assets/ship.webp'">
       <a href="#report" class="reportPreview">
         <span class="row">Fictional buyer report ${icon('ArrowUpRight',18)}</span>
         <h2>Harbourline Distribution Ltd</h2>
@@ -192,6 +251,7 @@ function home(){
       </article>
     </div>
   </section>
+  ${dealExample()}
   <section class="bound sourcingStory homeSplit">
     <div>
       <div class="kicker">For importers</div>
@@ -238,9 +298,10 @@ function financeStep(target){
   go(s.docs[0]?target:0);
 }
 function financePage(){
-  return `<section class="bound split sec"><div>${intro('Trade finance','Turn invoices into working capital.','Check shipment documents, diagnose provider minimums, compare factoring and bill discounting quotes, and prepare an application draft.')}
+  return `<section class="bound split sec financeIntro"><div>${intro('Trade finance','Turn invoices into working capital.','Check your documents and compare written offers from banks and factors before preparing a financing draft.')}
   <div class="actions">${btn(s?'Continue invoice':'Start an application','financeStep(0)','solid','FilePlus2')}
-  <a class="text" href="#providers">Financing providers ${icon('ArrowUpRight',16)}</a></div></div>
+  <a class="text" href="#providers">Financing providers ${icon('ArrowUpRight',16)}</a></div>
+  <img class="financePhoto" src="assets/export/finance-desk.png" alt="An exporter reviewing shipment paperwork overlooking a container terminal"></div>
   <div>${calculatorLanding()}</div></section>
   <section class="band"><div class="bound calloutRow"><div><h2>Compare cash after deductions</h2><p>Review fees, interest and packing credit deductions across written quotes from banks and factors.</p></div>
   ${s?.docs[0]?btn('Compare quotes','go(2)','solid','Scale'):btn('Compare sample quotes','startComparison()','solid','Scale')}</div></section>

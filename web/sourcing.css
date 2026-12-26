@@ -1,17 +1,17 @@
 /* Sourcing catalogue */
 .buying{color:var(--ink);background:var(--paper)}
 .buying .bound{width:min(90%,1220px)}
-.buying .sitehead{color:var(--ink);background:#f8faf7f5;border-color:var(--rule);backdrop-filter:blur(16px)}
+.buying .sitehead{color:var(--ink);background:#fbfcfff5;border-color:var(--rule);backdrop-filter:blur(16px)}
 .buying .sitehead.scrolled{box-shadow:0 3px 18px #143c3010}
 .buying .brand,.buying .brand:hover,.buying .sitehead nav a,.buying .navToggle{color:var(--ink)}
-.buying .sitehead nav a:hover,.buying .sitehead nav a[aria-current],.buying a:hover{color:var(--pine);text-decoration-color:var(--pine)}
-.buying .sitehead .solid,.buying .sitehead .solid:hover{color:var(--pine);background:linear-gradient(#fff,#e5eee8);border-color:#bdcfc6;box-shadow:0 2px 4px #15362512,inset 0 1px white}
+.buying .sitehead nav a:hover,.buying .sitehead nav a[aria-current],.buying a:hover{color:var(--primary);text-decoration-color:var(--primary)}
+.buying .sitehead .solid,.buying .sitehead .solid:hover{color:var(--primary);background:linear-gradient(#fff,#e5eee8);border-color:#bdcfc6;box-shadow:0 2px 4px #15362512,inset 0 1px white}
 
 .buying .sitefoot{color:var(--ink);border-color:var(--rule)}
 .buyIntro{text-align:center;padding:clamp(48px,5vw,84px) 0 clamp(32px,3.6vw,66px)}
 .buyIntro h1,.customBrief h1,.compareTitle h1,.buyNotes h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:1.04}
 .buyIntro h1{font-size:clamp(60px,6.7vw,104px);letter-spacing:-.058em}
-.buyIntro h1 em{color:var(--pine);font-weight:400}
+.buyIntro h1 em{color:var(--primary);font-weight:400}
 .buyIntro>p{font-size:clamp(17px,1.35vw,20px);margin:17px auto 32px;color:var(--dim);max-width:68ch}
 .buyIntro .buySearch{max-width:850px;margin:auto}
 .buyFields{display:grid;align-items:center;grid-template-columns:1.45fr 1fr auto;padding:10px;border-radius:24px;background:#fff;box-shadow:0 10px 24px #1538280d,0 2px 5px #1538280d,inset 0 -2px 4px #344e4005;border:1px solid #cbd5ce;text-align:left}
@@ -19,16 +19,16 @@
 .buyFields label{display:flex;align-items:center;padding:1px 20px;gap:14px;min-width:0}
 .buyFields span{font-size:14px;display:block;min-width:0;flex:1}
 .buyFields label+label{border-left:1px solid var(--rule)}
-.buyFields svg{color:var(--pine);flex:none}
+.buyFields svg{color:var(--primary);flex:none}
 .buying .buyFields input{background:none;border:none;border-radius:0;min-height:26px;margin:0;padding:0;outline:none;box-shadow:none;font-size:16px;color:var(--ink)}
-.buyFields label:focus-within span{color:var(--pine);text-decoration:underline;text-underline-offset:3px}
+.buyFields label:focus-within span{color:var(--primary);text-decoration:underline;text-underline-offset:3px}
 .buyFields input::placeholder{color:#687973;opacity:1}
 .buyFields .sourceAction{min-height:59px}
 .buyFields button svg{color:white}
 .buying #searchErr{color:#932f0a;margin:10px auto;text-align:center}
 .briefLink{font-size:15px;font-weight:450;margin-top:14px;color:var(--dim);gap:5px;padding:6px 4px;flex-wrap:wrap}
 .briefLink b{display:inline-flex;align-items:center;gap:4px}
-.briefLink b,.briefLink svg,.returnLink,.clearNeeds{color:var(--pine);font-weight:600}
+.briefLink b,.briefLink svg,.returnLink,.clearNeeds{color:var(--primary);font-weight:600}
 .briefLink:hover b,.clearNeeds:hover,.returnLink:hover{text-decoration:underline;text-underline-offset:4px}
 .catalogTitle{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:21px;gap:10px}
 .catalogTitle h2{font-size:clamp(24px,2.15vw,32px);letter-spacing:-.035em}
@@ -52,7 +52,7 @@
 .buyNotes>div>p,.customBrief p{margin:20px 0 26px;font-size:18px}
 .buyNotes article,.buyDisclosure,.evidenceHint{display:flex;align-items:flex-start;gap:19px}
 .buyNotes article+article{margin-top:22px;padding-top:22px;border-top:1px solid var(--rule)}
-.buyNotes article svg,.buyDisclosure svg,.evidenceHint svg{color:var(--pine);flex:none;margin-top:3px}
+.buyNotes article svg,.buyDisclosure svg,.evidenceHint svg{color:var(--primary);flex:none;margin-top:3px}
 .buyDisclosure{padding-bottom:40px;gap:10px}
 .buyDisclosure p{font-size:15px;max-width:none;margin:0}
 .buyingResults{padding:22px 0 68px}
@@ -69,9 +69,9 @@
 .supplyRow h3{font-size:19px;line-height:1.28}
 .supplyRow b,.supplyRow small{display:block}
 .supplyRow p{font-size:14px;color:var(--dim)}
-.supplyRow label{display:flex;gap:9px;align-items:center;min-height:44px;cursor:pointer;color:var(--pine)}
-.supplyRow:has(:checked){border-color:var(--pine);background:#f1faf6}
-.supplyRow input{accent-color:var(--pine);margin:0;width:19px;height:19px}
+.supplyRow label{display:flex;gap:9px;align-items:center;min-height:44px;cursor:pointer;color:var(--primary)}
+.supplyRow:has(:checked){border-color:var(--primary);background:#f1faf6}
+.supplyRow input{accent-color:var(--primary);margin:0;width:19px;height:19px}
 .nextBrief{padding:22px 0}
 .evidenceHint{padding:24px;background:#e7eee7;border-radius:14px;margin:16px 0}
 .evidenceHint p{max-width:none}

@@ -1,11 +1,11 @@
 *{box-sizing:border-box}
 :root{
-  --pine:#006555;--pine-dark:#06483f;--ink:#112e2b;--slate:#506661;--dim:var(--slate);
-  --navy:#073d36;--ocean:#0b4942;--ocean-mid:#10554c;
-  --paper:#f8faf7;--porcelain:#f1f6f4;--bg:var(--porcelain);--ice:#fff;--mist:#d8e4df;--line:var(--mist);--rule:var(--mist);
-  --accent:var(--pine);--accent-hi:#087764;--accent-lo:var(--pine-dark);
-  --teal:var(--pine);--sea:var(--pine);--teal-bg:#e3f3ed;--mint:#78e1be;
-  --amber:#8E4D0B;--amber-bg:#FFF3DF;--blue:var(--pine-dark);--blue-bg:var(--teal-bg);--red:#9E3422;
+  --primary:#254fce;--primary-dark:#163990;--ink:#122347;--slate:#536079;--dim:var(--slate);
+  --navy:#102448;--ocean:#173360;--ocean-mid:#203e74;
+  --paper:#fbfcff;--porcelain:#f2f5fb;--bg:var(--porcelain);--ice:#fff;--mist:#dfe5f1;--line:var(--mist);--rule:var(--mist);
+  --accent:var(--primary);--accent-hi:#426beb;--accent-lo:var(--primary-dark);
+  --teal:#057465;--sea:#057465;--teal-bg:#def5ee;--mint:#78e1be;
+  --amber:#8E4D0B;--amber-bg:#FFF3DF;--blue:var(--primary-dark);--blue-bg:#e9efff;--red:#9E3422;
   --ease-out:cubic-bezier(.22,1,.36,1);--ease-spring:cubic-bezier(.2,.85,.25,1);
   font:16px/1.58 "Instrument Sans","Segoe UI Variable","Segoe UI",system-ui,sans-serif;
   color:var(--ink);background:var(--ice);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;
@@ -36,9 +36,9 @@ h3{font-size:20px;letter-spacing:-.025em}
 
 /* Core Tactile & Glossy Buttons */
 .dark{background:linear-gradient(180deg,var(--ocean-mid),var(--navy));color:var(--ice);border-color:rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 4px 12px rgba(6,27,45,.16)}
-.dark:enabled:hover{background:linear-gradient(180deg,var(--pine),var(--ocean));transform:translateY(-1px)}
+.dark:enabled:hover{background:linear-gradient(180deg,var(--primary),var(--ocean));transform:translateY(-1px)}
 .dark:enabled:active{transform:translateY(1px) scale(.99)}
-.light{background:var(--ice);border-color:#bfd3cc;color:var(--ink);box-shadow:0 1px 3px rgba(6,27,45,.05)}
+.light{background:var(--ice);border-color:#cbd4e6;color:var(--ink);box-shadow:0 1px 3px rgba(6,27,45,.05)}
 .light:hover,.small:not(.dark):not(.accent):hover{background:var(--porcelain);border-color:#9EB1C2}
 .mint{background:var(--teal);color:var(--ice)}
 .mint:hover{background:#0B5852}
