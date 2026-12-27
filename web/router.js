@@ -14,16 +14,41 @@ function openApp(){navigate('overview')}
 function render(){
  closeModal();scrollTo({top:0,left:0,behavior:'instant'});
  const key=location.hash.replace(/^#/,'');
- if(key==='pricing'){if(typeof history!=='undefined')history.replaceState(null,'','#exporters');return siteScreen('exporters');}
+ if(!studioReady)return;
+ if(!member&&!['login','register'].includes(key)){resumePage='';pendingRequest=null;}
+ const sections={workflow:'journey',financing:'estimator',positioning:'discovery',faq:'faq',estimator:'estimator',discovery:'discovery',sourcing:'sourcing',documents:'documents',why:'why'};
+ if(!key||Object.hasOwn(sections,key)||['home','markets','exporters','importers','finance','about','results','pricing'].includes(key)){
+   siteScreen(Object.hasOwn(sections,key)||key==='pricing'?'exporters':key||'home');
+   if(Object.hasOwn(sections,key))$(sections[key])?.scrollIntoView();
+   return;
+ }
+ if(key==='buyers')return directoryScreen(key);
+ if(key==='report'||key.startsWith('buyer/'))return reportScreen(key==='report'?'harbourline':key.slice(6));
+ if(!member)return accessScreen(localStudio&&key==='register');
+ if(key==='personal'||key==='company'||!member.profile.complete){
+   return profileScreen(key==='company'&&member.profile.name?'company':'personal');
+ }
+ if(['login','register','overview'].includes(key)){
+   personalDashboard();
+   if(pendingRequest){
+     const args=pendingRequest;
+     pendingRequest=null;
+     serviceRequest(...args);
+   }
+   return;
+ }
+ if(key==='reviews'||key.startsWith('review/')){
+   if(member.role!=='exporter')return personalDashboard();
+   return key==='reviews'?reviewList():reviewScreen(key.slice(7));
+ }
+ if(key==='saved-reports')return directoryScreen(key);
  if(key==='simulator')return dealScreen();
  if(key==='negotiation')return negotiationScreen();
  if(key==='passport')return passportScreen();
  if(key==='importer-passport')return passportScreen('importer');
  if(key==='workspace'&&s)return workspace();
  if(['overview','workspace','invoices','providers'].includes(key))return dashboard(key==='workspace'?'overview':key);
- const sections={workflow:'journey',financing:'estimator',positioning:'discovery',faq:'faq',estimator:'estimator',discovery:'discovery',sourcing:'sourcing',documents:'documents',why:'why'};
- siteScreen(Object.hasOwn(publicPages,key)?key:'home');
- if(Object.hasOwn(sections,key))$(sections[key])?.scrollIntoView();
+ siteScreen(key==='requests'?key:'home');
 }
 function switchBill(next){
  if(s?.docs[0]&&isDirty()){
@@ -40,7 +65,7 @@ function begin(demo,defaults={}){
  s={...seed(demo),...defaults};step=0;meta={};if(demo)meta.snapshot=snapshot();
  go(0)
 }
-function restart(demo){switchBill(()=>begin(demo))}
+function restart(demo){if(!member)return navigate('login');switchBill(()=>begin(demo))}
 function loadCase(index){
  switchBill(()=>{
    const item=saved[index];
@@ -53,7 +78,9 @@ function loadCase(index){
  })
 }
 async function api(method='GET',data){
- const response=await fetch('/api/cases',{method,headers:{'Content-Type':'application/json'},body:data?JSON.stringify(data):undefined});
+ if(!localStudio)throw Error('Run Start.cmd to save invoice cases in SQLite.');
+ const response=await fetch('/api/cases',{method,headers:{'Content-Type':'application/json','X-Account':member?.id||''},body:data?JSON.stringify(data):undefined});
+ if(response.status===401){leaveAccount();throw Error('Sign in again.')}
  const result=await response.json();
  if(!response.ok)throw Error(result.error||'The local service is unavailable.');
  return result
@@ -91,11 +118,16 @@ function deleteCase(i){
 window.addEventListener('hashchange',render);
 window.addEventListener('beforeunload',ev=>{if(s?.docs[0]&&isDirty()){ev.preventDefault();ev.returnValue=true}});
 async function startStudio(){
- render();
- if(location.protocol==='file:')return;
  try{
-   saved=await api();online=true;
-   if(["#overview","#invoices","#providers","#passport"].includes(location.hash) && !$('dialog').open)render();
- }catch{}
+   if(localStudio)member=await accountAPI('session');
+   else{
+     const role=sessionStorage.getItem('tp.preview');
+     if(Object.hasOwn(demoProfiles,role))member=previewMember(role);
+   }
+   await loadWorkspace();
+ }catch{member=null}
+ studioReady=true;
+ render();
 }
+window.addEventListener('pageshow',ev=>{if(ev.persisted)location.reload()});
 startStudio();

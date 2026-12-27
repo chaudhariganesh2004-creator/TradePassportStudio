@@ -62,24 +62,30 @@ function normalize(x){
 function ledger(filename){
   const db=new DatabaseSync(filename);
   db.exec('PRAGMA busy_timeout=3000; CREATE TABLE IF NOT EXISTS cases (id TEXT PRIMARY KEY, revision INTEGER, updated TEXT, body TEXT NOT NULL)');
-  const select=db.prepare('SELECT * FROM cases ORDER BY updated DESC');
-  const insert=db.prepare('INSERT INTO cases VALUES (?,1,?,?)');
-  const update=db.prepare('UPDATE cases SET body=?,updated=?,revision=revision+1 WHERE id=? AND revision=?');
-  const remove=db.prepare('DELETE FROM cases WHERE id=? AND revision=?');
+  if(!db.prepare('PRAGMA table_info(cases)').all().some(c=>c.name==='owner')){
+    db.exec("ALTER TABLE cases ADD COLUMN owner TEXT NOT NULL DEFAULT 'legacy'");
+  }
+  db.exec('CREATE INDEX IF NOT EXISTS owner_cases ON cases(owner,updated)');
+  const session=require('./accounts').accounts(db);
+  const select=db.prepare('SELECT id,revision,updated,body FROM cases WHERE owner=? ORDER BY updated DESC');
+  const insert=db.prepare('INSERT INTO cases(id,revision,updated,body,owner) VALUES (?,1,?,?,?)');
+  const update=db.prepare('UPDATE cases SET body=?,updated=?,revision=revision+1 WHERE id=? AND revision=? AND owner=?');
+  const remove=db.prepare('DELETE FROM cases WHERE id=? AND revision=? AND owner=?');
   const conflict=()=>{throw Object.assign(new Error('This case changed in another window. Reload before saving.'),{status:409})};
   return {
-    list(){return select.all().map(({body,...meta})=>({...meta,data:JSON.parse(body)}))},
-    save(x){
+    session,
+    list(owner='legacy'){return select.all(owner).map(({body,...meta})=>({...meta,data:JSON.parse(body)}))},
+    save(x,owner='legacy'){
       const data=normalize(x?.data),id=x.id||randomUUID(),updated=new Date().toISOString();
       if(x.id){
         check(typeof id==='string'&&Number.isSafeInteger(x.revision));
-        if(!update.run(JSON.stringify(data),updated,id,x.revision).changes)conflict()
-      }else insert.run(id,updated,JSON.stringify(data));
+        if(!update.run(JSON.stringify(data),updated,id,x.revision,owner).changes)conflict()
+      }else insert.run(id,updated,JSON.stringify(data),owner);
       return {id,updated,revision:x.id?x.revision+1:1,data};
     },
-    delete(x){
+    delete(x,owner='legacy'){
       check(x && typeof x.id==='string' && Number.isSafeInteger(x.revision));
-      if(!remove.run(x.id,x.revision).changes)conflict();
+      if(!remove.run(x.id,x.revision,owner).changes)conflict();
       return {deleted:true};
     },
     close(){db.close()}

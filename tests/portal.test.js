@@ -6,7 +6,7 @@ const path=require('node:path');
 const vm=require('node:vm');
 
 // Exercise the real page templates and submit handlers with in-memory browser state.
-function portal(){
+function portal(authenticated=true){
   const read=file=>fs.readFileSync(path.join(__dirname,'../web',file),'utf8');
   const nodes=new Map(),storage=new Map();
   function element(id){
@@ -35,6 +35,7 @@ function portal(){
   for(const [,file] of read('index.html').matchAll(/<script src="([^"]+)"/g)){
     if(file!=='assets/pdf-reader.js')run(read(file));
   }
+  if(authenticated)run("member=previewMember('exporter');member.profile.complete=true;studioReady=true");
   return {run,element,location:context.location,dialog:element('dialog'),root:element('root')};
 }
 
@@ -126,27 +127,122 @@ test('Export help covers user questions, follows context and declines unsupporte
   assert.equal(answer('How much cash will I get?', 'buyer').topic,'cash');
 });
 
-test('Importer check opens pricing, preserves edits on return and saves local drafts',()=>{
-  const {run,element,dialog}=portal();
+test('Visitors can open the landing page, country data and sample reports without a session',()=>{
+  const {run,root,location}=portal(false);
+  for(const key of ['','home','markets','buyers','buyer/creek','report','finance','importers','exporters','about','results']){
+    location.hash=key;run('render()');
+    assert.match(root.innerHTML,/id="myDesk" href="#login"/,key);
+    assert.doesNotMatch(root.innerHTML,/class="accessPane"|undefined/,key);
+    if(!key||key==='home'){
+      assert.match(root.innerHTML,/Try exporter demo/);
+      assert.match(root.innerHTML,/Try importer demo/);
+    }
+    if(key==='markets')assert.match(root.innerHTML,/data-code="IND"/);
+    if(key==='buyer/creek')assert.match(root.innerHTML,/Creek Pacific Trading LLC/);
+  }
+  run("serviceRequest(3)");
+  assert.equal(location.hash,'#login');
+  assert.equal(run('drafts().length'),0);
+});
+
+test('Sign-in restores a sourcing request without saving or sending it',()=>{
+  const {run,dialog}=portal(false);
+  run("serviceRequest(3,'','',{country:'Japan',details:'Sample request'});render()");
+  run("member=previewMember('importer');resumeWorkspace();render()");
+  assert.match(dialog.innerHTML,/Sample request/);
+  assert.match(dialog.innerHTML,/Japan/);
+  assert.equal(run('drafts().length'),0);
+  assert.equal(run('pendingRequest'),null);
+});
+
+test('Projected coastlines never span the entire map at the date line',()=>{
+  const {run}=portal(false);
+  for(const [country,path] of Object.entries(run('marketShapes'))){
+    for(const ring of path.split('Z').filter(Boolean)){
+      const deltas=ring.split('l')[1].split(' ').map(p=>Number(p.split(',')[0]));
+      assert.ok(deltas.every(dx=>Math.abs(dx)<600),country);
+      assert.ok(Math.abs(deltas.reduce((a,b)=>a+b,0))<600,country);
+    }
+  }
+});
+
+test('Country classes distinguish zero, change and missing values',()=>{
+  const {run}=portal(false);
+  assert.equal(run("marketMetric(economies.get('SGP'),'credit')"),'Class 0');
+  assert.equal(run("marketMetric(economies.get('USA'),'credit')"),'Benchmark market');
+  assert.equal(run("marketMetric(economies.get('ARE'),'growth')"),'6.56%');
+  assert.equal(run("marketChange(economies.get('CMR'))"),'6 → 7');
+  assert.equal(run("marketMetric(['XX','Example',null,null,null,'missing'],'growth')"),'No data');
+  assert.equal(run('economies.size'),218);
+  run("compareMarket('ARE');compareMarket('CAN');compareMarket('SGP')");
+  assert.equal(run('marketState.comparison.join()'),'IND,ARE,CAN');
+});
+
+test('Demo profiles open populated, role-specific dashboards and preserve deletions',async()=>{
+  const {run,root}=portal(false);
+  await run("member=previewMember('exporter');loadWorkspace()");
+  run("location.hash='overview';render()");
+  assert.match(root.innerHTML,/Vitrana Ceramics/);
+  assert.equal(run("readPassport('exporter').person"),'Anika Patel');
+  assert.equal(run('member.reviews.length'),1);
+  assert.equal(run('member.reports.length'),2);
+  assert.match(run('drafts()[0].subject'),/Creek/);
+  await run("updateAccount('reports',{buyer:'creek',save:false})");
+  await run("updateAccount('reports',{buyer:'strand',save:false})");
+  await run("member=previewMember('importer');loadWorkspace()");
+  run("render()");
+  assert.match(root.innerHTML,/Find suppliers in India/);
+  assert.equal(run("readPassport('importer').person"),'Omar Malik');
+  assert.equal(run('member.reports.length'),0);
+  assert.match(run('drafts()[0].subject'),/Dubai/);
+  await run("member=previewMember('exporter');loadWorkspace()");
+  assert.equal(run('member.reports.length'),0);
+});
+
+test('Sign in comes before protected screens, followed by personal and business setup',()=>{
+  const {run,root}=portal(false);
+  for(const page of ['requests','saved-reports','passport','reviews','personal','company','invoices','overview']){
+    run("location.hash='"+page+"';render()");
+    assert.match(root.innerHTML,/Try a demo account/);
+    assert.doesNotMatch(root.innerHTML,/creditPaper/);
+  }
+  run("member=previewMember('exporter');member.demo=false;member.profile.complete=false;render()");
+  assert.match(root.innerHTML,/Full name/);
+  run("location.hash='company';render()");
+  assert.match(root.innerHTML,/Vitrana Ceramics/);
+  run("member.profile.complete=true;location.hash='overview';render()");
+  assert.match(root.innerHTML,/Check an overseas buyer/);
+  run("member=previewMember('importer');member.profile.complete=true;render()");
+  assert.match(root.innerHTML,/Find suppliers in India/);
+  assert.doesNotMatch(root.innerHTML,/New bill/);
+});
+
+test('Importer searches bypass plans and show only matching fictional records',()=>{
+  const {run,element,dialog,root,location}=portal();
   run("siteScreen('exporters')");
   element('lookup').value='Blue & Co';
-  for(let index=0;index<3;index++){
+  run('searchTrade({preventDefault(){}});render()');
+  assert.equal(location.hash,'#buyers');
+  assert.equal(dialog.open,false);
+  assert.match(root.innerHTML,/Blue &amp; Co/);
+  assert.match(root.innerHTML,/cannot assess/);
+  assert.doesNotMatch(root.innerHTML,/riskReadout|planPicker/);
+  run("findBuyer('tiles');render()");
+  assert.match(root.innerHTML,/Creek Pacific/);
+  assert.match(root.innerHTML,/Strand Building/);
+  assert.doesNotMatch(root.innerHTML,/Harbourline/);
+  for(const b of run('buyerDirectory')){
+    element('lookup').value=b.name;
+    run("audience='exporters';searchTrade({preventDefault(){}});render()");
+    assert.equal(location.hash,'#buyer/'+b.id);
     assert.equal(dialog.open,false);
-    run('searchTrade({preventDefault(){}})');
-    assert.equal(dialog.open,true);
-    assert.match(dialog.innerHTML,/Blue &amp; Co/);
-    for(const price of ['₹499','₹999','₹5,999'])assert(dialog.innerHTML.includes(price));
-    element('planPicker').elements.plan.value=String(index);
-    const submitPlan=()=>element('planPicker').onsubmit({preventDefault(){}});
-    submitPlan();
-    assert.match(dialog.innerHTML,index===2?/Target market/:/Blue &amp; Co/);
-    element('backToPlans').onclick();
-    submitPlan();
-    assert.match(dialog.innerHTML,/New order/);
-    element('serviceForm').onsubmit({preventDefault(){},target:{}});
-    assert.equal(run('drafts().length'),index+1);
-    assert.equal(run('drafts()[0].name'),run('plans['+index+'][0]'));
+    assert.ok(root.innerHTML.includes(b.actual+' days'));
+    assert.match(root.innerHTML,/Fictional demo data/);
+    assert.doesNotMatch(root.innerHTML,/planPicker|₹499|₹999|₹5,999/);
   }
+  run("modelBuyer('creek')");
+  assert.equal(run('dealDraft.daysA'),60);
+  assert.equal(run('dealDraft.buyer'),'Creek Pacific Trading LLC');
 });
 
 test('Importers can compare suppliers or prepare a custom sourcing quote',()=>{
@@ -159,7 +255,7 @@ test('Importers can compare suppliers or prepare a custom sourcing quote',()=>{
   run("siteScreen('results')");
   assert.match(root.innerHTML,/Flow curve/);
   run('serviceRequest(3)');
-  assert.match(dialog.innerHTML,/Fee by quotation/);
+  assert.doesNotMatch(dialog.innerHTML,/Fee by quotation|planPicker/);
   assert.match(dialog.innerHTML,/Pumps/);
   assert.doesNotMatch(dialog.innerHTML,/₹/);
   run("closeModal();queries.importers='Custom product';siteScreen('results')");
@@ -294,7 +390,7 @@ test('Finance drafts use only the exporter and shipment details selected for thi
     s.docs[1].days=s.docs[0].days;s.docs[2].qty=s.docs[0].qty;
     s.assigned="no";s.ack=true;
     s.buyerChecks={registry:true,nameMatch:true,activityMatch:true};
-    localStorage.setItem(profileKey,JSON.stringify({business:"Test Company",email:"test@example.org",iec:"EXAMPLE",evidence:"Test",reviewed:"2026-12-26"}));
+    localStorage.setItem(memberKey(profileKey),JSON.stringify({business:"Test Company",email:"test@example.org",iec:"EXAMPLE",evidence:"Test",reviewed:"2026-12-26"}));
   `);
   const form=element('applyForm');
   for(const profile of [true,false])for(const shipment of [true,false]){

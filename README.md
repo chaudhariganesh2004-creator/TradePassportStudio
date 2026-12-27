@@ -11,6 +11,28 @@ A local Node.js and SQLite portal for Indian exporters and international importe
 
 Use Node.js 22.13 or later with built-in SQLite support. No npm install, keys, subscriptions or internet access are required. External reference links need a connection. Opening web/index.html directly cannot start the API.
 
+## Evaluator walkthrough
+
+Start with **Start.cmd** for the full local version. You can create a personal account using a test email and a unique password of at least ten characters. The two demo buttons need no password.
+
+The company homepage, market map, sample buyer reports, supplier catalogue and finance information work without an account. Sign in for private work. A new personal account still requires personal and company details. Use fictional information in all demos. Anyone using the same browser profile can reopen them.
+
+1. Choose **Try exporter demo** on the homepage. Anika at Vitrana Ceramics opens directly with saved reports, a repeat order review, a passport and a request draft. The local SQLite version also includes a sample invoice.
+2. In the dashboard, search for **Ceramic tiles** or **UAE**. Choose **Creek Pacific Trading LLC**. The fictional record compares the agreed 60 days with an average payment of 63 days. Open the explanation for the illustrative risk level.
+3. Open another buyer such as **Harbourline Distribution Ltd**. **Save report** adds a reference to your dashboard. **Download** saves a text summary. **Print / PDF** opens the browser print dialog. **Compare payment terms** uses the selected buyer and credit period in the simulator. The remaining figures are editable examples.
+4. Use the account initial at the top right to sign out. Choose **Try importer demo** to open Omar's sourcing desk for Creek Pacific Trading LLC. Review his saved sourcing brief in **My requests**. Search for **Ceramic tiles** to compare suppliers including Vitrana Ceramics, then prepare a local sourcing brief.
+5. Sign back into either demo to resume. Use the account initial to edit personal or company details. Changes to a private profile do not change the public sample directory.
+
+Open **Market map** to compare up to three economies. Select a country on the map or in the full country list. Switch between OECD export-credit classifications and World Bank GDP growth. Choose **Save market** while signed in to track it in this browser. Country data is a dated snapshot, separate from all fictional buyer signals. See THIRD-PARTY.txt for sources. There is no Coface connection or live monitoring.
+
+For a browser-only demo, open web/index.html or use the static site. Only the two demo roles are available there. Browser storage must be enabled. Personal registration, server sessions and SQLite invoice saving require the local server.
+
+## Review a repeat order
+
+On the exporter dashboard choose **Review an order** and **Try the example**, or open **Creek Pacific Trading LLC** and choose **Review this order**. Change the proposed deposit from $2,800 to $3,000 to see buyer exposure fall to $15,000. With an assumed 80% advance on the unpaid balance, potential financing is still $1,200 below the $10,000 example minimum. Confirm written terms with each provider.
+
+Use **New review** for a redacted order without sample financial data. A missing limit stays unknown. Save a dated snapshot for follow-up. These records use SQLite by account in the local version and browser storage in the static preview. Each snapshot is independent. The next-check date flags it in the dashboard without sending reminders. Delete old snapshots only when you no longer need them. The private review includes internal figures. The buyer and financier drafts omit your internal credit ceiling. Always review a draft before sharing it.
+
 ## Design files
 
 See [the editable Figma screens](https://www.figma.com/design/dFqQXoDrBti7fqIRGpm5ww/TradePassport?node-id=1-2) for the original design study, mobile view and exporter service dialog. The new importer catalogue is in web/sourcing.js and web/sourcing.css. The full working pages are in web/. See DESIGN.md for the colour, type, layout and motion decisions.
@@ -18,15 +40,15 @@ See [the editable Figma screens](https://www.figma.com/design/dFqQXoDrBti7fqIRGp
 ## Using the portal
 
 - **Home** links directly to the export deal simulator, buyer negotiation copilot and reusable trade passport. Choose **For importers** for the product catalogue.
-- **For exporters** lets visitors preview a fictional report for free. Enter an overseas buyer’s legal name and select **Check importer** to see the ₹499 report, ₹999 assisted order and ₹5,999 six-month buyer discovery options. Continue to a local draft or change the service without losing the buyer’s name.
+- **For exporters** searches five fictional companies. A matching legal name opens its creditworthiness summary without a pricing step. Other searches show matches or offer a research request draft. No live credit lookup runs.
 - **For importers** opens a dedicated sourcing catalogue. Choose a sample product or enter a product and optional destination. Filter examples by order quantity and maximum lead time. Select quality checks to include in a local sourcing brief. Other products open a custom brief.
 - **Trade finance** includes a gross advance estimator, a provider directory and an invoice workspace. Add a USD invoice, compare shipment fields, check provider requirements, then compare two to twenty written quotes. Select a quote to review and prepare an application draft.
 - **My requests** lists service requests and application drafts in this browser. You can review, download or delete each draft. No payment or application is transmitted.
-- **My workspace** holds saved invoice cases. Use New bill and Add invoice to try the sample PDF. Upload labelled text PDFs or TXT up to 5 MB. Extraction covers the first three PDF pages. Enter scanned or complex records manually. Use consistent units and review the extracted values.
+- **Invoices** holds saved invoice cases. Use New bill and Add invoice to try the sample PDF. Upload labelled text PDFs or TXT up to 5 MB. Extraction covers the first three PDF pages. Enter scanned or complex records manually. Use consistent units and review the extracted values.
 
 ## Compare financing routes
 
-Open **My workspace** and choose **Compare financing routes**. Change the payment period on the $4,000 sample invoice to see how interest affects the final payment. The comparison uses fictional terms for bank discounting and export factoring. Changing the period leaves the working invoice unchanged.
+Open **My dashboard** and choose **Compare financing**. Change the payment period on the $4,000 sample invoice to see how interest affects the final payment. The comparison uses fictional terms for bank discounting and export factoring. Changing the period leaves the working invoice unchanged.
 
 Select **Apply for trade finance** below the comparison. Enter a new invoice, review the current bill if available, or choose a sample scenario and an enquiry destination. Review the figures, then choose **Prepare application** to complete the local draft. Saved drafts appear in **My requests**. Nothing is sent to a provider.
 
@@ -52,7 +74,9 @@ Each service draft has its own opt in. Buyer services use the exporter ID, sourc
 
 ## Scope and privacy
 
-This is a single-user prototype. Service and application drafts use local browser storage on the current origin. Original uploaded documents stay in browser memory. Confirmed fields, including buyer name, are saved only on request to unencrypted data/tradepassport.sqlite in the current project. Other local users or applications may have access. Use fictional or redacted inputs. Each installation has a separate database. The installer and release omit personal data.
+The local prototype stores accounts, company profiles, saved report references and saved invoice cases in data/tradepassport.sqlite. Passwords are salted and hashed with scrypt. Local sessions last up to eight hours. Demo roles are stored separately and reopened through a browser cookie. Anyone using that browser can reopen the demos. Clearing the cookie removes access to those particular demo records.
+
+Saved markets, trade passport self-checks and service drafts use account-specific browser storage on the current origin. They do not follow you to another browser. Pre-login invoice cases and browser entries are preserved but are not assigned to a new account. Original documents stay in browser memory. The database and browser storage are not encrypted by the application. Use fictional or redacted information. No application is sent to a lender. No database is included in the release.
 
 The prototype has no live banking connections, independent buyer verification, automated underwriting, sanction checks or external submissions. All example companies and quotes are fictional. The comparison models factoring advances and is separate from provider screening. A provider must confirm product fit, amounts, recourse and final terms.
 
@@ -68,7 +92,6 @@ Run commands from the project root.
 - npm run dev restarts Node on server changes. Reload the browser to see web changes.
 - npm test runs the Node tests for finance, case validation, API, persistence and installer behavior.
 - npm run build checks the portal scripts and assembles the app under dist.
-- Open /tests/checks.html on the running service to run the browser PDF, text and finance checks.
 
 The Windows launcher uses 4388 so a development instance on 4387 can remain open independently. If a port is busy, stop the other server or set TP_PORT to a free local port.
 

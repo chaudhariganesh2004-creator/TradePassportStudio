@@ -36,7 +36,7 @@ function importerPage(){
     </button>`).join('')}</div>
   </section>
   <section class="buyNotes bound"><div><h2>What goes into a sourcing brief?</h2>
-    <p>TradePassport helps overseas buyers specify exactly what an Indian supplier needs to deliver. Sourcing fees depend on the product and checks requested.</p>
+    <p>TradePassport helps overseas buyers specify exactly what an Indian supplier needs to deliver.</p>
     <button class="sourceAction" onclick="sourceBrief(true)">Prepare my brief ${icon('ArrowRight',18)}</button></div>
     <div>${[
       ['Package','Product and quantity','Include the grade, dimensions, quantity and packaging you need.'],
@@ -82,7 +82,7 @@ function supplierResults(){
       `<div class="customBrief"><h1>${product?'Request a custom shortlist for “'+e(product)+'”':'What would you like to source?'}</h1>
       <p>${product?'This product has no sample profiles. Specify the quantity, grade, inspection evidence and delivery schedule you need.':'Choose a sample product or describe your own requirements.'}</p>
       <button class="sourceAction" onclick="sourceBrief(true)">Start sourcing brief ${icon('ArrowRight',17)}</button></div>`}
-    <p class="scopeNote">Fee by quotation. Briefs are saved locally. Sample suppliers are for comparison only.</p>
+    <p class="scopeNote">Briefs are saved locally. Sample suppliers are for comparison only.</p>
   </section>`;
 }
 

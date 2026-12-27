@@ -250,3 +250,27 @@ stack.jpg  https://images.unsplash.com/photo-1592963219385-53b52b371dd1
 port.png  https://images.unsplash.com/photo-1678182451047-196f22a4143e
 wheat.png  https://images.unsplash.com/photo-1663025293688-322e16b6cb66
 air.png  https://images.unsplash.com/photo-1577657706460-6d350df2fde5
+
+Market map sources
+
+World Bank, World Development Indicators, NY.GDP.MKTP.KD.ZG
+Annual GDP growth, 2024. Economies selected and values rounded to two decimal places.
+https://api.worldbank.org/v2/country/all/indicator/NY.GDP.MKTP.KD.ZG?date=2024&format=json&per_page=400
+https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+
+OECD, Country Risk Classifications of the Participants to the Arrangement on Officially Supported Export Credits
+Snapshot valid 16 October 2026. Current and previous classifications joined by economy.
+https://www.oecd.org/content/dam/oecd/en/topics/policy-sub-issues/country-risk-classification/cre-crc-current-english.pdf
+https://www.oecd.org/en/topics/country-risk-classification.html
+These classifications inform minimum premiums for officially supported export credits.
+The Participants neither endorse nor encourage other uses. No endorsement is implied.
+Benchmark, unclassified and absent categories are separate from category zero.
+
+Map geometry adapted from Natural Earth 1:110m, public domain.
+https://www.naturalearthdata.com/
+Generalised, projected and rounded for display, with date-line crossings split.
+Source data obtained through world-atlas 2.0.2, Michael Bostock.
+https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-110m.json
+world-atlas software, Copyright 2013-2019 Michael Bostock, ISC
+https://github.com/topojson/world-atlas/blob/master/LICENSE

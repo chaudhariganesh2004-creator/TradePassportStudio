@@ -91,10 +91,13 @@ test('Local service validates input, keeps database files private and serves the
  const server=app(':memory:');
  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));t.after(()=>server.close());
  const u='http://127.0.0.1:'+server.address().port;
- const send=(body,origin=u)=>fetch(u+'/api/cases',{method:'POST',headers:{origin,'content-type':'application/json'},body:JSON.stringify(body)});
+ const login=await fetch(u+'/api/demo',{method:'POST',headers:{origin:u,'content-type':'application/json'},body:JSON.stringify({role:'exporter'})});
+ const headers={cookie:login.headers.getSetCookie().map(x=>x.split(';')[0]).join('; '),'x-account':(await login.json()).id};
+ assert.equal((await fetch(u+'/api/cases')).status,401);
+ const send=(body,origin=u)=>fetch(u+'/api/cases',{method:'POST',headers:{...headers,origin,'content-type':'application/json'},body:JSON.stringify(body)});
  assert.equal((await fetch(u+'/')).status,200);assert.equal((await fetch(u+'/data/tradepassport.sqlite')).status,404);
  assert.equal((await send({})).status,422);assert.equal((await send({data:sample()},'https://example.org')).status,403);
- assert.equal((await send({data:sample()})).status,200);assert.equal((await (await fetch(u+'/api/cases')).json()).length,1);
+ assert.equal((await send({data:sample()})).status,200);assert.equal((await (await fetch(u+'/api/cases',{headers})).json()).length,1);
 });
 test('Installer handles spaces and refuses to replace an existing installation',()=>{
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'tp-install-'));

@@ -1,18 +1,18 @@
 'use strict';
 const publicPages={
   home:'Trade intelligence & export finance readiness',exporters:'For exporters',importers:'For importers',
-  finance:'Trade finance',about:'About us',report:'Company report',results:'Supplier search',requests:'My requests'
+  markets:'Market map',finance:'Trade finance',about:'About us',report:'Company report',results:'Supplier search',requests:'My requests'
 };
 const queries={exporters:'',importers:''};
 let audience='exporters',docCorrected=false;
 let revealObserver;
 
 function siteHeader(key){
-  const links=['exporters','importers','finance','about'];
+  const links=['exporters','importers','markets','finance','about'];
   return `<header class="sitehead" id="siteHead"><div class="bound">
     ${brand}
     <nav id="siteLinks" aria-label="Main">${links.map(k=>`<a href="#${k}" ${(key===k||key==='results'&&k==='importers')?'aria-current="page"':''}>${publicPages[k]}</a>`).join('')}</nav>
-    <a class="solid" id="myDesk" href="#${audience==='importers'?'requests':'overview'}">${audience==='importers'?'My requests':'My workspace'} ${icon('ArrowUpRight',17)}</a>
+    <a class="solid" id="myDesk" href="#${member?'overview':'login'}">${member?'My dashboard':'Sign in'} ${icon('ArrowUpRight',17)}</a>
     <button class="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="siteLinks" onclick="this.setAttribute('aria-expanded',$('siteLinks').classList.toggle('visible'))">${icon('Menu',24)}</button>
   </div></header>`;
 }
@@ -25,16 +25,20 @@ function siteScreen(key){
   if(['importers','results'].includes(key))audience='importers';
   document.title=publicPages[key]+' | TradePassport';
   const exporterHome = key === 'home' || key === 'exporters';
-  document.body.className = exporterHome ? 'portal buying exporting' : ['importers','results'].includes(key) ? 'portal buying' : 'portal';
-  const pages={home,exporters:home,importers:importerPage,finance:financePage,about:aboutPage,
+  document.body.className = key==='markets' ? 'portal buying' : exporterHome ? 'portal buying exporting' : ['importers','results'].includes(key) ? 'portal buying' : 'portal';
+  const pages={home:companyHome,markets:()=>marketExplorer(true),exporters:home,importers:importerPage,finance:financePage,about:aboutPage,
     report:companyReport,results:supplierResults,requests:requestList};
-  $('root').innerHTML=siteHeader(exporterHome ? 'exporters' : key)+`<main id="main">${pages[key]()}</main>
+  $('root').innerHTML=siteHeader(key)+`<main id="main">${pages[key]()}</main>
     <footer class="bound sitefoot">${brand}<a href="#about">About us</a><a href="#${audience==='importers'?'importer-passport':'passport'}">Trade passport</a><a href="#requests">My requests</a>
     ${audience==='importers'?'<a href="#importers">Supplier search</a>':`<a href="#overview">Invoice workspace ${icon('ArrowUpRight',16)}</a>`}</footer>
     ${exportHelpLauncher()}`;
   $('siteHead')?.classList?.toggle('scrolled',(window.scrollY||0)>16);
+  const shipVideo=document.querySelector?.('.heroShipVideo');
+  if(shipVideo&&typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches){
+    shipVideo.pause?.();
+  }
   revealObserver?.disconnect();
-  if(!exporterHome && 'IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  if(key!=='markets'&&!exporterHome && 'IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
     revealObserver=new IntersectionObserver(entries=>{
       for(const entry of entries){
         if(!entry.isIntersecting)continue;
@@ -177,11 +181,11 @@ function dealExample(){
   </div></section>`;
 }
 
-function home(){
-  return `<section id="home" class="bound exportHero">
+function home(compact=false){
+  return `<section id="${compact?'buyerSearch':'home'}" class="bound exportHero">
     <div class="exportLead">
       <div class="tradeLabel">${icon('Globe2',17)} International trade desk</div>
-      <h1>Know your buyer<br><em>before you ship.</em></h1>
+      ${compact?'<h2>Check an overseas buyer</h2>':'<h1>Know your buyer<br><em>before you ship.</em></h1>'}
       <p>Research overseas buyers, negotiate payment terms and compare financing for your next export order.</p>
       <form novalidate onsubmit="searchTrade(event)">
         <div class="buyerField">
@@ -200,8 +204,11 @@ function home(){
       </div>
     </div>
     <aside class="buyerSample" aria-label="Fictional sample buyer report">
-      <img src="assets/export/harbour-sunset.png" alt="A container ship leaving a busy port at sunset" fetchpriority="high"
-        onerror="this.onerror=null;this.src='assets/ship.webp'">
+      <video class="heroShipVideo" autoplay muted loop playsinline preload="auto" poster="assets/export/harbour-sunset.png" aria-label="A container ship leaving a busy port at sunset">
+        <source src="assets/export/harbour-sunset.webm" type="video/webm">
+        <img src="assets/export/harbour-sunset.png" alt="A container ship leaving a busy port at sunset" fetchpriority="high"
+          onerror="this.onerror=null;this.src='assets/ship.webp'">
+      </video>
       <a href="#report" class="reportPreview">
         <span class="row">Fictional buyer report ${icon('ArrowUpRight',18)}</span>
         <h2>Harbourline Distribution Ltd</h2>
@@ -269,7 +276,7 @@ function home(){
     <details><summary>Where is my passport stored? ${icon('Plus',18)}</summary>
       <p>Your ID and self check stay in this browser on this device. Use sample data because other people using this browser can see it. Removing the passport or clearing site data deletes the ID. Existing drafts keep copies you chose to include.</p></details>
     <details><summary>What happens when I enter a buyer’s name? ${icon('Plus',18)}</summary>
-      <p>Choose a report or personal assistance, then add the buyer’s country and any registration details. This prototype saves a request draft locally. The sample report uses fictional data. A real credit assessment requires independent research.</p></details>
+      <p>Search fictional importer records by name, country or product. Open a sample report directly or draft a research request for a company outside the directory.</p></details>
     <details><summary>How can I explore financing through GIFT City? ${icon('Plus',18)}</summary>
       <p>Review the available financing routes and ask each provider about invoice size, buyer acceptance and charges. Compare written quotes in the workspace. Your chosen provider reviews the application and decides whether to fund it.</p>
       <a href="#providers">Review providers ${icon('ArrowRight',16)}</a></details>
@@ -294,6 +301,7 @@ function aboutPage(){
     ${answers()}`;
 }
 function financeStep(target){
+  if(!member)return navigate('login');
   if(!s)return restart(false);
   go(s.docs[0]?target:0);
 }

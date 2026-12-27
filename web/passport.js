@@ -3,8 +3,9 @@
 const profileKey='tradepassport.exporter.v1';
 const passportKeys={exporter:profileKey,importer:'tradepassport.importer.v1'};
 function readPassport(role){
+  if(!member)return null;
   try {
-    const p=JSON.parse(localStorage.getItem(passportKeys[role])||'null');
+    const p=JSON.parse(localStorage.getItem(memberKey(passportKeys[role]))||'null');
     const valid=k=>typeof p[k]==='string' && p[k].trim() && p[k].length<=100;
     if(!p || !['business','email','iec','evidence','reviewed'].every(valid) || !Number.isFinite(Date.parse(p.reviewed)))return null;
     // Earlier exporter records remain usable until their owner completes the new review.
@@ -56,7 +57,8 @@ function recordName(name){
   return String(name??'').normalize('NFKC').toLowerCase().trim().replace(/\s+/g,' ');
 }
 function editPassport(role){
-  const p=readPassport(role)||{}, exporting=role==='exporter';
+  const a=member?.role===role?member.profile:{};
+  const p=readPassport(role)||{person:a.name,business:a.company,email:a.email,country:a.country,iec:a.registration}, exporting=role==='exporter';
   modal(exporting?'Exporter passport':'Importer passport',`<form id="identityForm">
     <p>Use fictional or redacted details. Anyone using this browser can access the saved profile. Do not enter personal ID numbers or bank details.</p>
     <div class="formgrid">
@@ -108,7 +110,7 @@ function editPassport(role){
       if(!validCredit(profile.credit))return fail('Enter both figures in each pair. Late payments cannot exceed total payments due.');
       if(!data.has('consent'))return fail('Confirm the identity check and local storage first.');
       profile.id=p.id||'TP-'+(exporting?'EX-':'IM-')+crypto.randomUUID().replaceAll('-','').slice(0,12).toUpperCase();
-      try {localStorage.setItem(passportKeys[role],JSON.stringify(profile));}
+      try {localStorage.setItem(memberKey(passportKeys[role]),JSON.stringify(profile));}
       catch {return fail('Browser storage is unavailable. Your details were not saved.');}
       closeModal();
       passportScreen(role);
@@ -119,7 +121,7 @@ function deletePassport(role){
   modal('Remove '+role+' passport?',`<p>This removes this profile, its local ID and credit self check. Existing invoices and drafts keep their own records.</p>
     <div class="actions">${btn('Cancel','closeModal()','light')}<button class="dark" id="removeProfile">Remove passport</button></div>`,()=>{
     $('removeProfile').onclick=()=>{
-      try {localStorage.removeItem(passportKeys[role]);}
+      try {localStorage.removeItem(memberKey(passportKeys[role]));}
       catch {return showMessage('Unable to access browser storage.');}
       closeModal();
       passportScreen(role);

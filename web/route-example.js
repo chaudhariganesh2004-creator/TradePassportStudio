@@ -63,6 +63,7 @@ function routeBreakdown(sample){
     </details>`;
 }
 function routeApplication(){
+  if(!member)return navigate('login');
   const sample=routeCase();
   modal('Apply for trade finance',`<p>Choose a bill to review before preparing a local draft. No application will be sent.</p>
     <div class="stack">

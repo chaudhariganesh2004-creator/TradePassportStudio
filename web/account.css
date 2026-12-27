@@ -1,0 +1,159 @@
+/* Account entry and profile */
+.accessPage{display:grid;grid-template-columns:52% 48%;min-height:100dvh;background:white}
+.accessPane{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;padding:clamp(24px,4vh,52px) 10%;gap:32px}
+.access h1,.access h2{font:400 clamp(41px,4.4vw,68px)/1.04 Georgia,serif;letter-spacing:-.05em}
+.loginBox{align-self:center;width:min(100%,455px)}
+.loginBox>p,.profileBody p,.accountDesk p,.accountDesk small,.accountDesk dt{color:var(--slate)}
+.loginBox h1+p{margin-top:10px;font-size:17px}
+.access form{display:grid;gap:16px;margin:24px 0 15px}
+.access label{display:grid;gap:6px;font-size:14px;font-weight:600;min-width:0}
+.access :is(input,select),.accountSearch input{font-weight:400;font-size:16px;width:100%;padding:11px 14px;border-radius:10px;min-height:47px;border:1px solid #cdd6e7;background:white}
+.access input[readonly]{background:var(--porcelain);color:var(--slate)}
+.access .dark,.accountSearch .dark{border-radius:11px;background:linear-gradient(#426df1,#1c43c1);box-shadow:0 2px 4px #1537ba2b,inset 0 1px 1px #ffffff51;color:#fff;border:1px solid #1946c1;min-height:47px}
+.access .dark:hover,.accountSearch .dark:hover{filter:brightness(1.08)}
+.loginLink{text-align:center;color:var(--slate);font-size:15px}
+.loginLink a,.editCompany{color:var(--primary);font-weight:650}
+.demoTitle{display:flex;gap:18px;align-items:center;justify-content:center;color:var(--slate);font-size:14px;margin:28px 0 18px}
+.demoTitle:before,.demoTitle:after{content:"";height:1px;background:var(--line);flex:1}
+.demoButtons{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.demoButtons button{position:relative;border:1px solid #d4deef;border-radius:14px;background:linear-gradient(148deg,#fff,#f4f7fd);padding:16px;align-items:start;flex-direction:column;gap:12px;color:var(--ink);text-align:left;line-height:1.4;box-shadow:0 4px 10px #0d205707}
+.demoButtons button:hover{border-color:var(--primary);background:#f1f5ff}
+.demoButtons button>svg{position:absolute;top:18px;right:15px;color:var(--slate)}
+.demoButtons strong,.demoButtons small{display:block}
+.demoButtons small{font-weight:450;color:var(--slate);margin-top:3px}
+.demoIcon,.companyMonogram{display:grid;place-items:center;background:#e3ebff;color:#224ec7;border-radius:11px;width:40px;height:40px}
+.demoButtons button+button .demoIcon{background:#dcf5ed;color:var(--teal)}
+.accessHint,.accessFoot,.profileBody small{font-size:13px;color:var(--slate)}
+.accessHint{margin-top:15px;text-align:center}
+.accessFoot,.editCompany,.accessRoute span,.filterChips,.accountSearch,.accountSearch label,.buyerRow>span:last-child{display:flex;align-items:center;gap:9px}
+.accessPhoto{background:linear-gradient(180deg,#07172e69,transparent 54%,#060f29a6),url('assets/export/containers.jpg') center/cover;display:flex;flex-direction:column;justify-content:space-between;margin:16px 16px 16px 0;border-radius:26px;padding:clamp(36px,5vw,85px);color:white}
+.accessKicker{font-weight:650;letter-spacing:.14em;text-transform:uppercase;font-size:12px;color:var(--primary)}
+.accessPhoto .accessKicker{color:#d4e7fa}
+.accessPhoto h2{margin-top:24px;line-height:1.07;color:white}
+.accessRoute{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:15px 24px;border:1px solid #ffffff47;background:#0a1e3a99;backdrop-filter:blur(18px);padding:24px 28px;border-radius:18px;max-width:480px}
+.accessRoute small{display:block;color:#dfe9f8}
+.accessRoute b{font-size:24px;letter-spacing:-.04em}
+.accessRoute span:before,.accessRoute span:after{content:"";flex:1;border-top:1px dashed #ffffff84}
+.accessRoute p{grid-column:1/-1;border-top:1px solid #ffffff47;padding-top:12px;font-size:14px;color:white}
+#loginError,#profileStatus{color:var(--red);font-size:14px}
+#loginError:empty,#profileStatus:empty,.access [hidden]{display:none}
+.profilePage{background:linear-gradient(130deg,#edf2ff,transparent 55%),var(--paper);min-height:100dvh;padding:0 5% 48px}
+.profilePage header{height:92px}
+.profileBody{max-width:1000px;margin:6vh auto 0;display:grid;grid-template-columns:2fr 3fr;gap:8%;align-items:start}
+.profileBody aside{padding-top:34px}
+.profileBody aside h1{margin:18px 0 30px}
+.profileBody nav{display:grid;gap:13px}
+.profileBody nav>*{display:flex;align-items:center;gap:15px;font-size:15px;color:var(--slate)}
+.profileBody nav b,.avatarBtn{display:grid;place-items:center;width:34px;height:34px;border:1px solid #cad5eb;border-radius:50%;color:var(--slate);font-size:14px}
+.profileBody [aria-current]{font-weight:650;color:var(--primary)}
+.profileBody [aria-current] b{background:var(--primary);border-color:transparent;color:white}
+.access #profileForm{margin:0;padding:clamp(22px,3vw,40px);border-radius:22px;box-shadow:0 14px 45px #112b620b;background:white}
+#profileForm h2{font-size:34px}
+#profileForm h2+p{margin-top:-9px}
+#profileForm .row button{margin-left:auto}
+.avatarBtn{color:var(--primary);background:#edf3ff;font-weight:700;text-transform:uppercase;padding:0;min-height:34px;flex-shrink:0}
+#side .navitem{min-height:39px;padding-block:8px}
+#side .sidebottom{padding-top:10px}
+#side .navsection{margin-top:15px}
+/* Personal home and research */
+.accountDesk{overflow-wrap:anywhere}
+.accountTitle{margin:3px 0 26px;gap:15px;flex-wrap:wrap}
+.accountTitle h1{margin:7px 0 9px}
+.editCompany{border:1px solid #d1dcef;border-radius:25px;padding:9px 16px;background:white;font-size:14px}
+.accountGrid{display:grid;grid-template-columns:minmax(0,1.96fr) minmax(280px,1fr);gap:22px;align-items:start}
+.tradeEntry{padding:clamp(22px,2.5vw,40px);border-radius:21px;background:linear-gradient(98deg,#071c43fa 6%,#102552cc 56%,#0f235245),url('assets/export/port-view.jpg') center/cover;color:white}
+.tradeEntry.sourcingEntry{background-image:linear-gradient(98deg,#063b3cfa,#082c36bd 65%,#0c232535),url('assets/export/warehouse.jpg')}
+.studio .desk .tradeEntry h2{font:400 clamp(29px,2.6vw,44px)/1.15 Georgia,serif;color:white;letter-spacing:-.04em}
+.tradeEntry p{color:#e8f1ff;margin:8px 0 24px;font-size:15px}
+.accountSearch{background:white;border:1px solid #d7e0ed;border-radius:15px;padding:5px;color:var(--ink);box-shadow:0 3px 12px #0925560a}
+.accountSearch label{flex:1;min-width:0;flex-direction:row;gap:0;margin:0;padding-left:11px}
+.accountSearch label svg{flex:none;color:var(--slate)}
+.accountSearch input{padding-inline:10px;border:0;box-shadow:none}
+.accountSearch .dark{white-space:nowrap}
+.tradeEntry .quickSample{display:inline-flex;align-items:center;gap:6px;background:none;border:0;color:#fff;font-weight:500;padding:0;margin-top:16px;min-height:24px;font-size:14px;text-align:left}
+.quickSample:hover,.editCompany:hover,.accountDesk .text:hover{text-decoration:underline}
+.studio .accountSteps,.studio .buyerList{padding:22px 24px 7px}
+.accountDesk .panel h2{font-size:20px;letter-spacing:-.03em;margin:0}
+.studio .accountSteps h2{margin-bottom:15px}
+.accountAction,.buyerRow{display:grid;grid-template-columns:25px minmax(0,1fr) auto;align-items:center;text-align:left;gap:12px;padding:17px 0;border:0;border-top:1px solid var(--line);background:none;border-radius:0;font-size:15px;width:100%;color:var(--ink)}
+.accountAction svg{color:var(--primary)}
+.accountAction svg:last-child{color:var(--slate)}
+.accountDesk strong{font-weight:650}
+.accountDesk small{display:block;font-size:13px;margin-top:3px;font-weight:400;line-height:1.4}
+.accountAction:hover strong,.buyerRow:hover strong{color:var(--primary)}
+.accountDesk .buyerList{margin-top:21px}
+.buyerList p{font-size:14px;margin:6px 0 18px}
+.buyerRow{grid-template-columns:auto minmax(0,2fr) minmax(0,1fr) auto;line-height:1.4}
+.buyerRow>span:last-child{color:var(--primary);font-size:14px;font-weight:600}
+.companyMonogram{font-weight:600;font-size:14px}
+.directorySearch .accountSearch{max-width:740px}
+.filterChips{flex-wrap:wrap;margin-top:16px}
+.filterChips [aria-pressed="true"]{background:var(--navy);border-color:transparent;color:white}
+.studio .reportDesk{max-width:940px}
+.reportActions{flex-wrap:wrap;margin:0 0 22px;gap:12px}
+.reportActions .actions{margin:0}
+.studio .creditPaper{padding:clamp(23px,3vw,45px)}
+.studio .creditPaper h1{font-size:clamp(34px,3.4vw,50px);margin:12px 0 9px}
+.riskReadout{display:flex;align-items:center;gap:18px;border-radius:12px;padding:18px 20px;background:#fff4de;color:#794207;margin:26px 0}
+.riskReadout.red{background:#fff0ed;color:var(--red)}
+.riskReadout.green{background:#e5f9f1;color:#006250}
+.riskReadout strong{white-space:nowrap}
+.riskReadout p{color:inherit;font-size:15px}
+.creditNumbers{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:28px 0;padding-bottom:28px;border-bottom:1px solid var(--line)}
+.creditNumbers dt{font-size:14px}
+.creditNumbers dd{margin:4px 0 0;font-size:clamp(21px,2vw,30px);font-weight:600;letter-spacing:-.04em}
+.creditPaper .creditNote{font-size:13px;line-height:1.6;margin-top:26px;border-top:1px solid var(--line);padding-top:18px}
+.creditPaper .riskMethod{margin:10px 0 0;font-size:14px}
+.creditPaper .riskMethod summary{color:var(--primary);font-weight:600}
+.creditPaper .riskMethod p{margin-top:9px}
+.reportActions .actions{flex-wrap:wrap}
+.buyerList .actions{margin-bottom:18px}
+@media(max-width:1120px){
+ .accessPane{padding-inline:7%}
+ .accountGrid{grid-template-columns:1fr}
+ .accountSteps{margin-top:0}
+}
+@media(max-width:860px){
+ .accessPhoto{display:none}
+ .accessPage{display:block}
+ .accessPane{max-width:560px;padding:26px 5%;min-height:100dvh;margin:auto}
+ .profileBody{grid-template-columns:1fr;gap:24px;margin-top:0;max-width:570px}
+ .profileBody aside{padding:0}
+ .profileBody aside h1{display:none}
+ .profileBody nav{display:flex;gap:16px;margin-top:12px}
+ .profileBody nav>*{gap:6px;font-size:13px}
+ .profileBody nav b{width:26px;height:26px;flex:none}
+ .profileBody nav>*:last-child{display:none}
+ .studio .top .langpick{display:none}
+}
+@media(max-width:620px){
+ #toast{left:12px;transform:none;max-width:calc(100% - 90px);font-size:14px;padding:11px 13px}
+ .demoButtons{gap:9px}
+ .demoButtons button{padding:13px 10px;font-size:14px}
+ .demoButtons small{font-size:12px}
+ .accessPane{gap:22px}
+ .profilePage .brand{font-size:19px}
+ .access #profileForm{gap:13px;padding:19px}
+ .access .formgrid{grid-template-columns:1fr}
+ .accountSearch{flex-direction:column;gap:2px}
+ .accountSearch>*{width:100%}
+ .accountDesk .buyerRow{grid-template-columns:auto minmax(0,1fr) auto;font-size:14px}
+ .buyerRow>span:nth-child(3){display:none}
+ .buyerRow>span:last-child{font-size:12px;gap:3px}
+ .studio .accountSteps,.studio .buyerList{padding:19px 15px 6px}
+ .creditNumbers{grid-template-columns:1fr 1fr}
+ .riskReadout{display:block}
+ .studio .top .crumb{display:none}
+ .studio .top .dark{padding-inline:10px;font-size:13px}
+ .studio .top{gap:5px}
+ .studio .top .row{gap:6px;font-size:13px}
+ .studio .reportActions .actions{gap:6px}
+ .reportActions button{font-size:13px;padding-inline:10px}
+ .reportNext button{width:100%}
+}
+@media print{
+ .reportActions,.reportNext,.askExport,.avatarBtn{display:none!important}
+ body.studio{background:white}
+ .studio .creditPaper{box-shadow:none;border:none;padding:0}
+ .creditPaper .creditNote{color:#333}
+}

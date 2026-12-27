@@ -1,26 +1,36 @@
 'use strict';
 function shell(page,content){
- const nav=[['overview','LayoutDashboard','Overview'],['simulator','Calculator','Deal simulator'],['negotiation','FilePenLine','Negotiation'],['passport','ShieldCheck','Trade passport'],['invoices','Files','Invoices'],['providers','Landmark','Financing routes']];
- const pageTitle=page==='workspace'?'Bill workspace':nav.find(([key])=>key===page)[2];
+ if(!member){
+   document.body.className='portal publicResearch';
+   document.title=(page==='report'?'Buyer report':'Importer directory')+' | TradePassport';
+   $('root').innerHTML=siteHeader('exporters')+'<div class="studio">'+content+'</div>'+exportHelpLauncher();
+   return;
+ }
+ const importing=member?.role==='importer';
+ const nav=[['overview','LayoutDashboard','Overview'],['reviews','ClipboardCheck','Order reviews'],['buyers','Search','Find importers'],['saved-reports','FileCheck','Saved reports'],['simulator','Calculator','Deal simulator'],['negotiation','FilePenLine','Negotiation'],['passport','ShieldCheck','Trade passport'],['invoices','Files','Invoices'],['providers','Landmark','Financing routes']];
+ const visible=importing?[nav[0],['importers','Package','Find suppliers'],['importer-passport','ShieldCheck','Trade passport']]:nav;
+ const pageTitle=page==='workspace'?'Bill workspace':page==='report'?'Buyer report':nav.find(([key])=>key===page)[2];
  document.body.className='work studio';
  document.title=pageTitle+' | TradePassport';
  $('root').innerHTML=`<div class="layout">
  <aside id="side" aria-label="Workspace navigation">
- <div class="logobox">${brand}<button class="sideclose" aria-label="Close menu" onclick="toggleSide(false)">${icon('X',23)}</button></div>
+ <div class="logobox">${brand.replace('#home','#overview')}<button class="sideclose" aria-label="Close menu" onclick="toggleSide(false)">${icon('X',23)}</button></div>
  <div class="navsection">Workspace</div>
- ${nav.map(([key,ic,label])=>`<a class="navitem ${key===page?'current':''}" ${key===page?'aria-current="page"':''} href="#${key}">${icon(ic)}<span>${label}</span></a>`).join('')}
+ ${visible.map(([key,ic,label])=>`<a class="navitem ${key===page?'current':''}" ${key===page?'aria-current="page"':''} href="#${key}">${icon(ic)}<span>${label}</span></a>`).join('')}
  ${s?`<a class="navitem ${page==='workspace'?'current':''}" href="#workspace">${icon('FolderOpen')}<span>Current bill</span></a>`:''}
  <div class="navsection">Trade services</div>
+ <a class="navitem" href="#markets">${icon('Globe')}<span>Market map</span></a>
  <a class="navitem" href="#requests">${icon('ClipboardList')}<span>My requests</span></a>
- <a class="navitem" href="#exporters">${icon('Globe2')}<span>Buyer reports</span></a>
- <a class="navitem" href="#importers">${icon('Package')}<span>Find suppliers</span></a>
+ <a class="navitem" href="#personal">${icon('UserRound')}<span>Personal details</span></a>
+ <a class="navitem" href="#company">${icon('Building2')}<span>Company details</span></a>
+ ${importing?'':'<a class="navitem" href="#importers">'+icon('Package')+'<span>Find suppliers</span></a>'}
  <button class="navitem" onclick="toggleSide(false);glossary()">${icon('Languages')}<span>Plain-terms guide</span></button>
- <div class="sidebottom"><a class="navitem" href="#home">${icon('ArrowUpRight')}<span>Home</span></a>
- <div class="local">${icon('Database',17)}<div><b>${online?'Local database':'Storage unavailable'}</b><small>${online?'Private to this computer':'Launch with Node.js'}</small></div></div></div>
+ <div class="sidebottom"><button class="navitem" onclick="signOut()">${icon('ArrowLeft')}<span>Sign out</span></button><a class="navitem" href="#home">${icon('ArrowUpRight')}<span>Home</span></a>
+ <div class="local">${icon('Database',17)}<div><b>${online?'Local database':'Browser preview'}</b><small>${online?'SQLite on this computer':'Launch with Start.cmd'}</small></div></div></div>
  </aside>
  <div class="working" data-page="${page}">
  <header class="top row"><div class="row"> <button id="openSidebar" class="hamb" aria-controls="side" aria-expanded="false" aria-label="Menu" onclick="toggleSide(true)">${icon('Menu')}</button><a href="#overview" class="crumb">My workspace ${icon('ChevronRight',15)}</a> <b>${pageTitle}</b></div>
- <div class="row">${langPicker()}${page==='workspace'?btn('Guide','guide()','text','BookOpen'):''}${btn('New bill','restart(false)','dark small','Plus')}</div></header>
+ <div class="row">${langPicker()}${page==='workspace'?btn('Guide','guide()','text','BookOpen'):''}${importing?'':btn('New bill','restart(false)','dark small','Plus')}<button class="avatarBtn" aria-label="Account and sign out" onclick="accountMenu()">${e(member?.profile.name?.[0]||'T')}</button></div></header>
  ${content}${exportHelpLauncher()}</div></div>`;
 }
 function toggleSide(open){

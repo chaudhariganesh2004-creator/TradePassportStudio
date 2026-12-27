@@ -1,0 +1,44 @@
+.reviewLayout{display:grid;grid-template-columns:minmax(345px,.92fr) minmax(0,1.2fr);gap:24px;align-items:start}
+.reviewTop{margin-bottom:21px;flex-wrap:wrap}
+.reviewDesk .jumpReview{display:none}
+@media(max-width:945px){.reviewDesk .jumpReview{display:inline-flex;margin-top:8px}}
+.reviewLayout .panel,.reviewDesk .reviewRecords,.reviewDesk .reviewExample{padding:clamp(18px,2vw,29px)}
+.studio .reviewInputs{display:grid;gap:15px;min-width:0}
+.studio .reviewInputs h2:not(:first-of-type){border-top:1px solid var(--line);padding-top:20px;margin-top:4px}
+.reviewInputs .formgrid{gap:13px;grid-template-columns:repeat(2,minmax(0,1fr));margin:0}
+.reviewInputs label{min-width:0;font-size:14px;margin:0}
+.reviewInputs :is(input,select){width:100%;min-width:0;font-size:16px}
+.reviewInputs input[readonly]{background:#f4f7fd}
+.reviewDesk small a{color:var(--primary);text-decoration:underline;text-underline-offset:3px}
+.reviewDesk small{line-height:1.55}
+.reviewDesk .reviewLead{background:linear-gradient(115deg,#11284e,#1c4274);border-radius:19px;padding:clamp(22px,2.5vw,36px);color:#fff}
+.reviewLead .accessKicker{color:#b3d4ff}
+.studio .reviewLead h2{font:400 clamp(29px,2.6vw,40px)/1.14 Georgia,serif;color:white;letter-spacing:-.045em;margin:14px 0}
+.reviewDesk .reviewLead p{color:#e7efff}
+.exposureMath{display:flex;align-items:center;justify-content:space-between;gap:9px;color:#cedef8;font-size:13px;margin-top:22px;padding-top:20px;border-top:1px solid #ffffff38}
+.exposureMath b{display:block;font-size:clamp(18px,1.5vw,25px);color:#fff;letter-spacing:-.02em}
+.studio .reviewDecision{margin-top:18px}
+.studio .reviewDecision h2{margin-bottom:15px}
+.reviewDesk .reviewDecision p,.reviewEmpty p,.reviewExample p,.reviewRecords p{margin-top:12px;font-size:15px}
+.reviewDecision h3{margin:19px 0 4px;padding-top:18px;border-top:1px solid var(--line);font-size:16px}
+.reviewDecision ul{padding-left:19px;font-size:15px;color:var(--amber)}
+.reviewDecision .actions{flex-wrap:wrap}
+.reviewDesk .reviewDecision .reviewFoot{font-size:13px}
+.studio .reviewExample,.reviewRecord{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.studio .reviewRecords{margin-top:20px}
+.reviewRecord{margin-top:16px;padding-top:17px;border-top:1px solid var(--line)}
+.reviewRecord a{flex:1;min-width:165px}
+.reviewRecord a:hover{color:var(--primary)}
+.reviewRecord span{font-size:14px}
+.dueReview,.reviewDesk .reviewDecision .dueReview{color:var(--amber);font-weight:650}
+@media(min-width:1000px) and (min-height:930px){#reviewResult{position:sticky;top:84px}}
+@media(max-width:945px){.reviewLayout{grid-template-columns:minmax(0,1fr)}.reviewInputs .formgrid{align-items:end}}
+@media(max-width:540px){
+ .reviewInputs .formgrid{grid-template-columns:minmax(0,1fr)}
+ .reviewInputs label{line-height:1.35}
+ .reviewRecord a{flex-basis:100%}
+ .reviewDecision .actions button{width:100%}
+ .exposureMath{gap:5px;font-size:12px}
+ .exposureMath b{font-size:16px}
+ .reviewTop{gap:10px}
+}

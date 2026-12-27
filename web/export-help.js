@@ -76,7 +76,7 @@ const exportGuide = (() => {
       action:'discovery', next:['How do I check a buyer?']
     },
     service: {
-      text:'Enter the buyer’s legal company name to review the report and assistance options and fees. Add their country and any registration details to prepare a draft. The local prototype saves your request on this device. There is no live order or charge.',
+      text:'Open Find importers and choose a sample company for an instant demo report. Add their country and any registration details to prepare a draft. The local prototype saves your request on this device. There is no live order or charge.',
       action:'buyer', next:['What is in a buyer report?', 'How do I find new buyers?']
     },
     factoring: {

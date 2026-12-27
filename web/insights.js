@@ -29,6 +29,7 @@ function quickCalc(){
  $('quickMinHint').textContent=`Estimated net cash today (interest ₹${q.interest.toLocaleString('en-IN')} settled later + ₹1,000 fee + ₹25,000 PCFC). ${usd(t.financing)} advance ${t.passes?'meets':'is below'} Vayana’s $10,000 minimum.`;
 }
 function startEstimate(){
+ if(!member)return navigate('login');
  if(!$('quickUsd').reportValidity())return;
  const amount=+$('quickUsd').value,rate=+$('ratio').value;
  switchBill(()=>{begin(false);s.percent=rate;s.prefill=amount;});
